@@ -8,7 +8,7 @@
   var reduced = matchMedia('(prefers-reduced-motion:reduce)');
   var mobile = matchMedia('(max-width:760px)');
   var frame = 0, active = -1, staticMode = false, lastStatic = null;
-  var sectionTop = 0, sectionHeight = 1, hold = 0, step = 1, travel = 1;
+  var sectionTop = 0, sectionHeight = 1, hold = 0, step = 1, travel = 1, lastPosition = -1;
 
   function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
   function setActive(index) {
@@ -32,7 +32,11 @@
   function paint() {
     frame = 0;
     if (staticMode) { setActive(Math.max(0, active)); return; }
+    // Earlier pinned sections can change height after a responsive layout update.
+    sectionTop = section.getBoundingClientRect().top + scrollY;
     var position = clamp((scrollY - sectionTop - hold) / step, 0, cards.length - 1);
+    if (position === lastPosition) return;
+    lastPosition = position;
     cards.forEach(function (card, i) {
       var relative = i - position;
       var depth = Math.max(0, -relative);
@@ -57,7 +61,7 @@
     else section.style.setProperty('--process-scroll-height', sectionHeight + 'px');
     sectionTop = section.getBoundingClientRect().top + scrollY;
     travel = stack.getBoundingClientRect().height + (mobile.matches ? 64 : 82);
-    lastStatic = null;
+    lastStatic = null; lastPosition = -1;
     if (staticMode) cards.forEach(function (card) { card.style.visibility = 'visible'; });
     paint();
   }
@@ -68,6 +72,7 @@
       setActive(index);
       cards[index].scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block: 'center'});
     } else {
+      sectionTop = section.getBoundingClientRect().top + scrollY;
       window.scrollTo({top: sectionTop + hold + step * index, behavior: 'smooth'});
     }
   }
@@ -83,7 +88,7 @@
     event.preventDefault(); choose(index, true);
   });
   window.addEventListener('scroll', function () {
-    if (!staticMode && scrollY >= sectionTop - innerHeight && scrollY <= sectionTop + sectionHeight + innerHeight) queue();
+    if (!staticMode) queue();
   }, {passive: true});
   window.addEventListener('resize', measure, {passive: true});
   if (reduced.addEventListener) reduced.addEventListener('change', measure);
