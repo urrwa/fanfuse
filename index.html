@@ -567,6 +567,18 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 #studio-footer::before{background-color:var(--studio-page-bg)!important}
 </style>
 <link rel="stylesheet" href="studio-possibility.css?v=portrait-v1">
+<style id="selected-film-player-style">
+#selected-film-player{position:fixed;inset:0;margin:auto;width:min(1100px,calc(100vw - 48px));max-width:none;max-height:calc(100svh - 48px);padding:0;border:1px solid rgba(255,243,176,.3);border-radius:12px;background:#28211e;color:#fff3b0;overflow:auto}
+#selected-film-player::backdrop{background:rgba(11,10,9,.88);backdrop-filter:blur(8px)}
+#selected-film-player .selected-film-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 18px;border-bottom:1px solid rgba(255,243,176,.18)}
+#selected-film-player h3{margin:0;font:500 18px/1.4 'Inter',sans-serif;color:#fff3b0}
+#selected-film-player .selected-film-close{display:grid;place-items:center;width:44px;height:44px;padding:0;flex-shrink:0;border:1px solid rgba(255,243,176,.35);border-radius:50%;background:transparent;color:#fff3b0;font-size:28px;line-height:1;cursor:pointer}
+#selected-film-player video{display:block;width:100%;height:auto;max-height:70svh;aspect-ratio:16/9;object-fit:contain;background:#000}
+#selected-film-player .selected-film-status{margin:0;padding:16px 18px;font-size:14px;line-height:1.6;color:#fff3b0}
+#selected-film-player .selected-film-direct{display:inline-block;margin:14px 18px 18px;color:#fff3b0;font:400 12px/1.6 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px}
+#selected-film-player button:focus-visible,#selected-film-player a:focus-visible{outline:2px solid #ff4d23;outline-offset:4px}
+@media(max-width:600px){#selected-film-player{width:calc(100vw - 24px);max-height:calc(100svh - 24px)}#selected-film-player .selected-film-header{padding:10px 12px}#selected-film-player h3{font-size:16px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stats">Skip to content</a>
@@ -615,7 +627,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
           <li><a class="nav-overlay-link" href="#services"><span>What we do</span></a></li>
           <li><a class="nav-overlay-link" href="#how"><span>The process</span></a></li>
           <li><a class="nav-overlay-link" href="#tiers"><span>Creator tiers</span></a></li>
-          <li><a class="nav-overlay-link" href="#spots"><span>Signature spots</span></a></li>
+          <li><a class="nav-overlay-link" href="#showcase"><span>Selected films</span></a></li>
           <li><a class="nav-overlay-link" href="#faq"><span>FAQ</span></a></li>
           <li><a class="nav-overlay-link" href="#cta"><span>Apply now</span></a></li>
       </ul>
@@ -668,7 +680,6 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
   </div>
 
   <div class="hero-brand-composition" aria-hidden="true">
-    <span class="hero-brand-monogram">F</span>
     <span class="hero-brand-name">fanfuse</span>
     <span class="hero-brand-descriptor">STUDIOS</span>
   </div>
@@ -768,7 +779,6 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
       </article>
       <article class="possibility-panel possibility-identity">
         <div class="possibility-identity-heading"><span class="possibility-panel-kicker">Unmistakably you</span><h3>A personal<em>brand.</em></h3></div>
-        <span class="possibility-brand-symbol" aria-hidden="true">F</span>
         <p>Positioning and creative direction that feel unmistakably like you.</p>
       </article>
       <article class="possibility-panel possibility-partnerships">
@@ -1029,100 +1039,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </section>
 
 <!-- ── 7. SIGNATURE SPOTS ── -->
-<section id="spots" class="section-dark" aria-labelledby="spots-heading" aria-roledescription="carousel">
-  <header class="spots-header">
-    <h2 class="spots-heading" id="spots-heading">Somewhere extraordinary.</h2>
-    <p class="spots-subtitle">Signature spots. A fresh perspective for every story.</p>
-  </header>
-  <div class="spots-viewport" tabindex="0" aria-label="Destination films" aria-describedby="spots-help">
-    <div class="spots-track">
-      <button class="spot-film" type="button" data-spot-index="0" data-spot-name="Dubai" data-local-src="film-dubai.mp4" data-drive-id="1m9iJ899wXC1gZygqlw1u0wg93xUJF7oy" aria-label="Play Dubai film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-dubai.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:54% 50%;--real-focal-mobile:54% 50%" decoding="async" srcset="fast-spot-dubai-960w.webp 960w, fast-spot-dubai-1440w.webp 1440w, fast-spot-dubai.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Dubai</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="1" data-spot-name="Miami" data-local-src="film-miami.mp4" data-drive-id="1xeP3WibcsJOJRdqscJqp7PnXPCz98Ns2" aria-label="Play Miami film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-miami.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:60% 50%;--real-focal-mobile:60% 50%" decoding="async" srcset="fast-spot-miami-960w.webp 960w, fast-spot-miami-1440w.webp 1440w, fast-spot-miami.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Miami</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="2" data-spot-name="Bali" data-local-src="film-bali.mp4" data-drive-id="14pW_hiqAi9cAakGwpQX3cQzsnVQFpIcM" aria-label="Play Bali film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-bali.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:32% 50%;--real-focal-mobile:32% 50%" decoding="async" srcset="fast-spot-bali-960w.webp 960w, fast-spot-bali-1440w.webp 1440w, fast-spot-bali.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Bali</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="3" data-spot-name="Marbella" data-local-src="film-marbella.mp4" data-drive-id="1zZ3W4rShIaZ4kPu1s_maYxmFkkag8Rq_" aria-label="Play Marbella film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-marbella.webp" alt="" loading="lazy" width="2048" height="1080" style="--real-focal-desktop:50% 50%;--real-focal-mobile:50% 50%" decoding="async" srcset="fast-spot-marbella-960w.webp 960w, fast-spot-marbella-1440w.webp 1440w, fast-spot-marbella.webp 2048w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Marbella</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="4" data-spot-name="Barcelona" data-local-src="film-barcelona.mp4" data-drive-id="1u5chk-BdQmFJcn5l7VGz-C1urNkAbpG1" aria-label="Play Barcelona film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-barcelona.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:76% 50%;--real-focal-mobile:76% 50%" decoding="async" srcset="fast-spot-barcelona-960w.webp 960w, fast-spot-barcelona-1440w.webp 1440w, fast-spot-barcelona.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Barcelona</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="5" data-spot-name="Costa Rica" data-local-src="film-costa-rica.mp4" data-drive-id="1DkFNjV0D9fOy5JqQQvFZp-gwO4InrTP1" aria-label="Play Costa Rica film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-costa-rica.webp" alt="" loading="lazy" width="1280" height="720" style="--real-focal-desktop:62% 50%;--real-focal-mobile:62% 50%" decoding="async" srcset="fast-spot-costa-rica-960w.webp 960w, fast-spot-costa-rica.webp 1280w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Costa Rica</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="6" data-spot-name="Puerto Vallarta" data-local-src="film-puerto-vallarta.mp4" data-drive-id="1bwuJyjOFRdTh2C1iyooqlJ-q7nN1HIl_" aria-label="Play Puerto Vallarta film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-puerto-vallarta.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:64% 50%;--real-focal-mobile:64% 50%" decoding="async" srcset="fast-spot-puerto-vallarta-960w.webp 960w, fast-spot-puerto-vallarta-1440w.webp 1440w, fast-spot-puerto-vallarta.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Puerto Vallarta</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="7" data-spot-name="Mallorca" data-local-src="film-mallorca.mp4" data-drive-id="1XtK6BqZvuGHvHU5-pQbXBSA8ZftAP0Y7" aria-label="Play Mallorca film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-mallorca.webp" alt="" loading="lazy" width="2048" height="1080" style="--real-focal-desktop:40% 50%;--real-focal-mobile:40% 50%" decoding="async" srcset="fast-spot-mallorca-960w.webp 960w, fast-spot-mallorca-1440w.webp 1440w, fast-spot-mallorca.webp 2048w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Mallorca</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="8" data-spot-name="Elenite" data-local-src="film-elenite.mp4" data-drive-id="1tqLgdiXOkcYVhOWB75-7j6aalyTlCsi1" aria-label="Play Elenite film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-elenite.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:37% 50%;--real-focal-mobile:37% 50%" decoding="async" srcset="fast-spot-elenite-960w.webp 960w, fast-spot-elenite-1440w.webp 1440w, fast-spot-elenite.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Elenite</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="9" data-spot-name="Ibiza" data-local-src="film-ibiza.mp4" data-drive-id="1C-U_gbR1pJOa-HMgChO6Mem4rRY8jkih" aria-label="Play Ibiza film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-ibiza.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:29% 50%;--real-focal-mobile:29% 50%" decoding="async" srcset="fast-spot-ibiza-960w.webp 960w, fast-spot-ibiza-1440w.webp 1440w, fast-spot-ibiza.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Ibiza</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="10" data-spot-name="Bodrum" data-local-src="film-bodrum.mp4" data-drive-id="1YWWaN47sim35ZVafP9c7H4Nhek-qGwHJ" aria-label="Play Bodrum film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-bodrum.webp" alt="" loading="lazy" width="2048" height="1080" style="--real-focal-desktop:40% 50%;--real-focal-mobile:40% 50%" decoding="async" srcset="fast-spot-bodrum-960w.webp 960w, fast-spot-bodrum-1440w.webp 1440w, fast-spot-bodrum.webp 2048w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Bodrum</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="11" data-spot-name="St Tropez" data-local-src="film-st-tropez.mp4" data-drive-id="1zTYmJZ_snvIM3qpGa8uZ1SaqhOEqSKnM" aria-label="Play St Tropez film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-st-tropez.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:45% 50%;--real-focal-mobile:45% 50%" decoding="async" srcset="fast-spot-st-tropez-960w.webp 960w, fast-spot-st-tropez-1440w.webp 1440w, fast-spot-st-tropez.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">St Tropez</span></span>
-      </button>
-      <button class="spot-film" type="button" data-spot-index="12" data-spot-name="Valencia" data-local-src="film-valencia.mp4" data-drive-id="1oCvgVWPlPHErWk07UtrVuGI-ZnFmlu08" aria-label="Play Valencia film" aria-haspopup="dialog" aria-controls="spots-player">
-        <img src="fast-spot-valencia.webp" alt="" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:52% 50%;--real-focal-mobile:52% 50%" decoding="async" srcset="fast-spot-valencia-960w.webp 960w, fast-spot-valencia-1440w.webp 1440w, fast-spot-valencia.webp 1920w" sizes="(max-width:600px) 230vw, (max-width:1000px) 130vw, 70vw">
-        <span class="spot-film-content"><span class="spot-play" aria-hidden="true"><svg viewBox="0 0 18 22"><path d="M2 1 17 11 2 21Z"/></svg></span><span class="spot-film-name">Valencia</span></span>
-      </button>
-    </div>
-  </div>
-  <div class="spots-controls">
-    <div class="spots-direction-controls">
-      <button class="spots-arrow" type="button" data-spot-direction="-1" aria-label="Previous destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-      <button class="spots-arrow" type="button" data-spot-direction="1" aria-label="Next destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
-    </div>
-    <div class="spots-dots" role="group" aria-label="Choose a destination">
-      <button class="spots-dot" type="button" data-spot-dot="0" aria-label="Show Dubai" aria-current="true" tabindex="0"></button>
-      <button class="spots-dot" type="button" data-spot-dot="1" aria-label="Show Miami" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="2" aria-label="Show Bali" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="3" aria-label="Show Marbella" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="4" aria-label="Show Barcelona" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="5" aria-label="Show Costa Rica" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="6" aria-label="Show Puerto Vallarta" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="7" aria-label="Show Mallorca" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="8" aria-label="Show Elenite" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="9" aria-label="Show Ibiza" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="10" aria-label="Show Bodrum" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="11" aria-label="Show St Tropez" aria-current="false" tabindex="-1"></button>
-      <button class="spots-dot" type="button" data-spot-dot="12" aria-label="Show Valencia" aria-current="false" tabindex="-1"></button>
-    </div>
-    <button class="spots-autoplay" type="button" aria-label="Pause automatic sliding">Pause</button>
-  </div>
-  <p class="spots-sr" id="spots-help">Use the left and right arrow keys to explore destinations. Select a film to play it.</p>
-  <p class="spots-sr spots-status" aria-live="off" aria-atomic="true">Dubai, destination 1 of 13</p>
-  <dialog class="spots-player" id="spots-player" aria-labelledby="spots-player-title">
-    <div class="spots-player-header">
-      <h3 class="spots-player-title" id="spots-player-title">Destination film</h3>
-      <button class="spots-player-close" type="button" aria-label="Close destination film">&#215;</button>
-    </div>
-    <div class="spots-player-frame"></div>
-    <a class="spots-player-link" href="film-dubai.mp4" target="_blank" rel="noopener noreferrer">Open film in a new tab</a>
-  </dialog>
-</section>
+
 
 <!-- ── 8. THE LIFESTYLE ── -->
 <section id="lifestyle" class="section-dark" aria-labelledby="creator-life-heading"><div class="section-inner">
@@ -1273,11 +1190,11 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
     </nav>
     <nav class="footer-column" aria-label="Featured destinations">
       <h3>Destinations</h3>
-      <a href="#spots" data-footer-spot="Dubai">Dubai</a>
-      <a href="#spots" data-footer-spot="Bali">Bali</a>
-      <a href="#spots" data-footer-spot="Marbella">Marbella</a>
-      <a href="#spots" data-footer-spot="Ibiza">Ibiza</a>
-      <a href="#spots">All destinations</a>
+      <a href="#showcase" data-footer-spot="Dubai">Dubai</a>
+      <a href="#showcase" data-footer-spot="Bali">Bali</a>
+      <a href="#showcase" data-footer-spot="Marbella">Marbella</a>
+      <a href="#showcase" data-footer-spot="Ibiza">Ibiza</a>
+      <a href="#showcase">All films</a>
     </nav>
     <div class="footer-column footer-contact">
       <h3>Let's connect</h3>
@@ -1710,252 +1627,47 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
   }
 })();
 </script>
-<script id="spots-interaction">
-
-// One set of destination cards, rotated after each step for a seamless, clone-free loop.
+<div id="film-player-host">
+  <dialog id="selected-film-player" aria-labelledby="selected-film-title">
+    <div class="selected-film-header"><h3 id="selected-film-title">Destination film</h3><button class="selected-film-close" type="button" aria-label="Close destination film">&#215;</button></div>
+    <div class="selected-film-frame"></div>
+    <a class="selected-film-direct" href="film-dubai.mp4" target="_blank" rel="noopener noreferrer">Open film in a new tab</a>
+  </dialog>
+</div>
+<script id="selected-film-interaction">
 (function(){
-  var section=document.getElementById('spots');
-  if(!section)return;
-  var viewport=section.querySelector('.spots-viewport');
-  var track=section.querySelector('.spots-track');
-  var cards=Array.prototype.slice.call(section.querySelectorAll('.spot-film'));
-  var dots=Array.prototype.slice.call(section.querySelectorAll('.spots-dot'));
-  var autoplayButton=section.querySelector('.spots-autoplay');
-  var status=section.querySelector('.spots-status');
-  var dialog=section.querySelector('.spots-player');
-  var closeButton=section.querySelector('.spots-player-close');
-  var frameHost=section.querySelector('.spots-player-frame');
-  var playerTitle=section.querySelector('.spots-player-title');
-  var playerLink=section.querySelector('.spots-player-link');
-  if(!viewport||!track||cards.length!==dots.length||!cards.length||!dialog)return;
-  var reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
-  var active=0,target=0,busy=false,direction=0,autoTimer=0,finishTimer=0,startFrame=0,resizeFrame=0,cachedCardWidth=0,cachedViewportWidth=0;
-  var userPaused=false,hovered=false,focused=false,inView=false,pointerHeld=false,modalOpen=false;
-  var pointer=null,suppressClickUntil=0,opener=null,openerIndex=0,savedScroll=null,savedStyles=null;
-  function wrap(index){return (index%cards.length+cards.length)%cards.length;}
-  function cardWidth(){return cachedCardWidth||cachedViewportWidth/4||1;}
-  function stopAuto(){window.clearTimeout(autoTimer);autoTimer=0;}
-  function isPaused(){return userPaused||reduced.matches||hovered||focused||!inView||document.hidden||pointerHeld||modalOpen;}
-  function scheduleAuto(){
-    stopAuto();
-    if(!busy&&!isPaused())autoTimer=window.setTimeout(function(){request(wrap(active+1));},3800);
-  }
-  function updateAutoplay(){
-    autoplayButton.disabled=reduced.matches;
-    autoplayButton.textContent=reduced.matches?'Autoplay off':userPaused?'Resume':'Pause';
-    autoplayButton.setAttribute('aria-label',reduced.matches?'Automatic sliding is off for reduced motion':userPaused?'Resume automatic sliding':'Pause automatic sliding');
-    status.setAttribute('aria-live',isPaused()?'polite':'off');
-    scheduleAuto();
-  }
-  function updateCards(){
-    var visibleCount=Math.min(cards.length,Math.ceil(cachedViewportWidth/cardWidth()-.01));
-    var visible=Array.prototype.slice.call(track.children,0,visibleCount);
-    var restoreCardFocus=null;
-    cards.forEach(function(card){
-      var show=visible.indexOf(card)!==-1;
-      if(!show&&card.contains(document.activeElement)&&!modalOpen)restoreCardFocus=visible[0];
-      card.tabIndex=show?0:-1;
-      card.setAttribute('aria-hidden',String(!show));
-      card.inert=!show;
-    });
-    dots.forEach(function(dot,index){dot.setAttribute('aria-current',String(index===active));dot.tabIndex=index===active?0:-1;});
-    status.textContent=cards[active].getAttribute('data-spot-name')+', destination '+(active+1)+' of '+cards.length;
-    if(restoreCardFocus)restoreCardFocus.focus({preventScroll:true});
-  }
-  function cancelMotion(){
-    window.clearTimeout(finishTimer);finishTimer=0;
-    if(startFrame)window.cancelAnimationFrame(startFrame);startFrame=0;
-    track.style.transition='none';track.style.transform='translate3d(0,0,0)';
-    track.classList.remove('is-sliding');busy=false;
-  }
-  function jumpTo(index){
-    var previousFocus=document.activeElement;
-    var hadCardFocus=!modalOpen&&cards.some(function(card){return card.contains(previousFocus);});
-    cancelMotion();active=target=wrap(index);
-    for(var i=0;i<cards.length;i++)track.appendChild(cards[wrap(active+i)]);
-    updateCards();
-    if(hadCardFocus)(previousFocus.inert?track.firstElementChild:previousFocus).focus({preventScroll:true});
-    scheduleAuto();
-  }
-  function shortestDirection(from,to){return wrap(to-from)<=cards.length/2?1:-1;}
-  function finishStep(){
-    if(!busy)return;
-    var previousFocus=document.activeElement;
-    var hadCardFocus=!modalOpen&&cards.some(function(card){return card.contains(previousFocus);});
-    window.clearTimeout(finishTimer);finishTimer=0;
-    if(startFrame)window.cancelAnimationFrame(startFrame);startFrame=0;
-    track.style.transition='none';
-    if(direction>0)track.appendChild(track.firstElementChild);
-    active=wrap(active+direction);
-    track.style.transform='translate3d(0,0,0)';
-    track.classList.remove('is-sliding');busy=false;
-    updateCards();
-    if(hadCardFocus&&(document.activeElement!==previousFocus||previousFocus.inert))track.firstElementChild.focus({preventScroll:true});
-    if(active!==target)step(shortestDirection(active,target));
-    else scheduleAuto();
-  }
-  function step(nextDirection){
-    if(busy)return;
-    busy=true;direction=nextDirection;
-    stopAuto();
-    var distance=cardWidth();
-    track.style.transition='none';
-    if(direction<0){
-      track.insertBefore(track.lastElementChild,track.firstElementChild);
-      track.style.transform='translate3d('+(-distance)+'px,0,0)';
-    }else track.style.transform='translate3d(0,0,0)';
-    track.classList.add('is-sliding');
-    startFrame=window.requestAnimationFrame(function(){
-      startFrame=window.requestAnimationFrame(function(){
-        startFrame=0;
-        if(!busy)return;
-        track.style.transition='transform 500ms cubic-bezier(.22,.61,.36,1)';
-        track.style.transform=direction<0?'translate3d(0,0,0)':'translate3d('+(-distance)+'px,0,0)';
-        finishTimer=window.setTimeout(finishStep,560);
-      });
-    });
-  }
-  function request(index){
-    target=wrap(index);stopAuto();
-    if(reduced.matches){jumpTo(target);return;}
-    if(!busy&&active!==target)step(shortestDirection(active,target));
-    else if(!busy)scheduleAuto();
-  }
-  track.addEventListener('transitionend',function(event){if(event.target===track&&event.propertyName==='transform')finishStep();});
-  section.querySelectorAll('[data-spot-direction]').forEach(function(button){
-    button.addEventListener('click',function(){request(target+Number(button.getAttribute('data-spot-direction')));});
-  });
-  dots.forEach(function(dot,index){dot.addEventListener('click',function(){request(index);});});
-  autoplayButton.addEventListener('click',function(){userPaused=!userPaused;updateAutoplay();});
-  section.addEventListener('keydown',function(event){
-    if(modalOpen||event.altKey||event.ctrlKey||event.metaKey)return;
-    var destination;
-    if(event.key==='ArrowRight')destination=wrap(target+1);
-    else if(event.key==='ArrowLeft')destination=wrap(target-1);
-    else if(event.key==='Home')destination=0;
-    else if(event.key==='End')destination=cards.length-1;
-    else return;
-    focused=true;updateAutoplay();
-    event.preventDefault();request(destination);
-    if(event.target.classList.contains('spots-dot'))dots[destination].focus({preventScroll:true});
-  });
-  section.addEventListener('pointerenter',function(event){if(event.pointerType==='mouse'){hovered=true;updateAutoplay();}});
-  section.addEventListener('pointerleave',function(event){if(event.pointerType==='mouse'){hovered=false;updateAutoplay();}});
-  function keyboardFocusInside(){
-    var el=document.activeElement;
-    if(!el||!section.contains(el))return false;
-    try{return el.matches(':focus-visible');}catch(_){return true;}
-  }
-  section.addEventListener('focusin',function(){focused=keyboardFocusInside();updateAutoplay();});
-  section.addEventListener('focusout',function(){window.setTimeout(function(){focused=keyboardFocusInside();updateAutoplay();},0);});
-  section.addEventListener('pointerdown',function(event){
-    if(event.pointerType==='touch'||event.pointerType==='pen'){focused=false;updateAutoplay();}
-  },{passive:true});
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&busy)jumpTo(target);updateAutoplay();});
-  function measure(){
-    resizeFrame=0;
-    var width=viewport.clientWidth;
-    if(width===cachedViewportWidth)return;
-    cachedViewportWidth=width;cachedCardWidth=cards[0].getBoundingClientRect().width||width/4;
-    if(busy)jumpTo(target);else updateCards();
-    updateAutoplay();
-  }
-  window.addEventListener('resize',function(){if(!resizeFrame)resizeFrame=window.requestAnimationFrame(measure);},{passive:true});
-  if(reduced.addEventListener)reduced.addEventListener('change',function(){jumpTo(target);updateAutoplay();});
-  function updateVisibility(){var rect=section.getBoundingClientRect();inView=rect.bottom>0&&rect.top<window.innerHeight;updateAutoplay();}
-  if('IntersectionObserver' in window){
-    var observer=new IntersectionObserver(function(entries){inView=entries[0].isIntersecting;updateAutoplay();},{threshold:.15});
-    observer.observe(section);
-  }else window.addEventListener('scroll',updateVisibility,{passive:true});
-  viewport.addEventListener('pointerdown',function(event){
-    if(event.isPrimary===false||event.button>0)return;
-    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};pointerHeld=true;stopAuto();
-  });
-  viewport.addEventListener('pointermove',function(event){
-    if(!pointer||pointer.id!==event.pointerId)return;
-    var dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
-    if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){pointer=null;pointerHeld=false;scheduleAuto();return;}
-    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.25){
-      pointer.horizontal=true;
-      if(viewport.setPointerCapture)viewport.setPointerCapture(event.pointerId);
-      if(event.cancelable)event.preventDefault();
-    }
-  },{passive:false});
-  function endPointer(event){
-    if(!pointer||pointer.id!==event.pointerId){pointerHeld=false;scheduleAuto();return;}
-    var dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
-    if(pointer.horizontal&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.25){
-      suppressClickUntil=Date.now()+450;request(target+(dx<0?1:-1));
-    }
-    pointer=null;pointerHeld=false;scheduleAuto();
-  }
-  viewport.addEventListener('pointerup',endPointer);
-  viewport.addEventListener('pointercancel',function(){pointer=null;pointerHeld=false;scheduleAuto();});
-  window.addEventListener('pointerup',endPointer);
-  window.addEventListener('pointercancel',function(){pointer=null;pointerHeld=false;scheduleAuto();});
-  function finishPlayer(){
-    if(!modalOpen)return;
-    modalOpen=false;
-    frameHost.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();});
-    frameHost.replaceChildren();
-    document.documentElement.style.overflow=savedStyles.rootOverflow;
-    document.body.style.overflow=savedStyles.bodyOverflow;
-    document.body.style.paddingRight=savedStyles.bodyPadding;
-    var behavior=document.documentElement.style.scrollBehavior;
-    document.documentElement.style.scrollBehavior='auto';
-    window.scrollTo(savedScroll.x,savedScroll.y);
-    document.documentElement.style.scrollBehavior=behavior;
-    jumpTo(openerIndex);
-    if(opener&&opener.isConnected)opener.focus({preventScroll:true});
-    updateAutoplay();
-  }
-  function closePlayer(){if(dialog.open)dialog.close();finishPlayer();}
-  function openPlayer(card,trigger){
-    if(modalOpen)return;
-    var label=card.getAttribute('data-spot-name');
-    var url=card.getAttribute('data-local-src')||'https://drive.google.com/file/d/'+card.getAttribute('data-drive-id')+'/preview';
-    if(typeof dialog.showModal!=='function'){window.open(url,'_blank','noopener');return;}
-    opener=trigger||card;openerIndex=Number(card.getAttribute('data-spot-index'));
-    savedScroll={x:window.scrollX,y:window.scrollY};
-    savedStyles={rootOverflow:document.documentElement.style.overflow,bodyOverflow:document.body.style.overflow,bodyPadding:document.body.style.paddingRight};
-    var scrollbar=Math.max(0,window.innerWidth-document.documentElement.clientWidth);
-    var padding=parseFloat(window.getComputedStyle(document.body).paddingRight)||0;
-    modalOpen=true;jumpTo(openerIndex);stopAuto();
-    playerTitle.textContent=label;
-    playerLink.href=url;
-    var film=document.createElement('video');
-    film.className='studio-native-film';film.controls=true;film.playsInline=true;film.preload='metadata';
-    film.setAttribute('aria-label',label+' destination film');
-    film.poster=card.querySelector('img').getAttribute('src');film.src=url;
-    film.addEventListener('playing',function(){film.setAttribute('data-playback','playing');});
-    var status=document.createElement('p');status.className='studio-player-status';status.hidden=true;status.setAttribute('role','status');
-    status.textContent='This film could not load. Please use the direct film link below.';
-    film.addEventListener('error',function(){status.hidden=false;});
-    frameHost.replaceChildren(film,status);
-    var playing=film.play();if(playing&&playing.catch)playing.catch(function(){});
-    dialog.showModal();
-    document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
-    if(scrollbar)document.body.style.paddingRight=(padding+scrollbar)+'px';
-    closeButton.focus({preventScroll:true});updateAutoplay();
-  }
-  cards.forEach(function(card){card.addEventListener('click',function(event){
-    if(Date.now()<suppressClickUntil){event.preventDefault();return;}
-    openPlayer(card);
-  });});
-  document.querySelectorAll('[data-film-spot]').forEach(function(button){button.addEventListener('click',function(){var card=cards.find(function(item){return item.getAttribute('data-spot-name')===button.getAttribute('data-film-spot');});if(card)openPlayer(card,button);});});
-  closeButton.addEventListener('click',closePlayer);
-  dialog.addEventListener('cancel',function(event){event.preventDefault();closePlayer();});
-  dialog.addEventListener('close',function(){if(!dialog.open)finishPlayer();});
-  dialog.addEventListener('click',function(event){
-    if(event.target!==dialog)return;
-    var rect=dialog.getBoundingClientRect();
-    if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closePlayer();
-  });
-  section.classList.add('spots-ready');
-  cachedViewportWidth=viewport.clientWidth;cachedCardWidth=cards[0].getBoundingClientRect().width||cachedViewportWidth/4;
-  jumpTo(0);updateVisibility();updateAutoplay();
+'use strict';
+var films={"Dubai":{"src":"film-dubai.mp4","poster":"fast-spot-dubai.webp"},"Bali":{"src":"film-bali.mp4","poster":"fast-spot-bali.webp"},"Marbella":{"src":"film-marbella.mp4","poster":"fast-spot-marbella.webp"},"Ibiza":{"src":"film-ibiza.mp4","poster":"fast-spot-ibiza.webp"}};
+var dialog=document.getElementById('selected-film-player');if(!dialog)return;
+var host=dialog.querySelector('.selected-film-frame'),title=dialog.querySelector('#selected-film-title'),direct=dialog.querySelector('.selected-film-direct'),closeButton=dialog.querySelector('.selected-film-close');
+var modalOpen=false,opener=null,savedScroll=null,savedStyles=null;
+function finish(){
+  if(!modalOpen)return;modalOpen=false;
+  host.querySelectorAll('video').forEach(function(video){video.pause();video.removeAttribute('src');video.load();});host.replaceChildren();
+  document.documentElement.style.overflow=savedStyles.rootOverflow;document.body.style.overflow=savedStyles.bodyOverflow;document.body.style.paddingRight=savedStyles.bodyPadding;
+  var behavior=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';window.scrollTo(savedScroll.x,savedScroll.y);document.documentElement.style.scrollBehavior=behavior;
+  if(opener&&opener.isConnected)opener.focus({preventScroll:true});
+}
+function close(){if(dialog.open)dialog.close();finish();}
+function openFilm(label,trigger){
+  var film=films[label];if(!film||modalOpen)return;
+  if(typeof dialog.showModal!=='function'){window.open(film.src,'_blank','noopener');return;}
+  opener=trigger;savedScroll={x:window.scrollX,y:window.scrollY};savedStyles={rootOverflow:document.documentElement.style.overflow,bodyOverflow:document.body.style.overflow,bodyPadding:document.body.style.paddingRight};
+  var scrollbar=Math.max(0,window.innerWidth-document.documentElement.clientWidth),padding=parseFloat(getComputedStyle(document.body).paddingRight)||0;
+  title.textContent=label;direct.href=film.src;
+  var video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=film.poster;video.src=film.src;video.setAttribute('aria-label',label+' destination film');
+  var status=document.createElement('p');status.className='selected-film-status';status.hidden=true;status.setAttribute('role','status');status.textContent='This film could not load. Please use the direct film link below.';
+  video.addEventListener('error',function(){status.hidden=false;});
+  host.replaceChildren(video,status);dialog.showModal();modalOpen=true;document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';if(scrollbar)document.body.style.paddingRight=(padding+scrollbar)+'px';
+  closeButton.focus({preventScroll:true});var playing=video.play();if(playing&&playing.catch)playing.catch(function(){});
+}
+document.querySelectorAll('[data-film-spot],[data-footer-spot]').forEach(function(trigger){
+  trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','selected-film-player');
+  trigger.addEventListener('click',function(event){if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button)return;var label=trigger.getAttribute('data-film-spot')||trigger.getAttribute('data-footer-spot');if(!films[label])return;event.preventDefault();openFilm(label,trigger);});
+});
+closeButton.addEventListener('click',close);dialog.addEventListener('cancel',function(event){event.preventDefault();close();});dialog.addEventListener('close',finish);
+dialog.addEventListener('click',function(event){if(event.target!==dialog)return;var rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();});
 })();
-
 </script>
 <script id="studio-review-behavior" src="studio-review.js?v=20261120-motion1"></script>
 <script src="studio-creator-life.js?v=9fdb8b2622" defer></script>
