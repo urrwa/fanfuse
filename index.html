@@ -551,6 +551,7 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <link rel="stylesheet" href="studio-hero-opening.css?v=62b3db7a85">
 <link rel="stylesheet" href="studio-redesign.css?v=redesign-v11">
 <link rel="stylesheet" href="studio-hero-split.css?v=split-v2">
+<link rel="stylesheet" href="studio-scroll-sequence.css?v=seq-v1">
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
@@ -619,26 +620,28 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <div class="hero-opening">
 <section id="hero" aria-label="Fanfuse Studios — hero">
 
-  <!-- LEFT: auto-cycling portrait photos -->
+  <!-- LEFT: auto-cycling portrait photos (rounded container) -->
   <div class="hero-photo-panel" aria-hidden="true">
-    <div class="hero-photo-slide active" data-index="0">
-      <img src="fast-process-test-shoot.webp" alt="" loading="eager" fetchpriority="high">
-    </div>
-    <div class="hero-photo-slide" data-index="1">
-      <img src="fast-process-strategy.webp" alt="" loading="lazy">
-    </div>
-    <div class="hero-photo-slide" data-index="2">
-      <img src="fast-process-production.webp" alt="" loading="lazy">
-    </div>
-    <div class="hero-photo-slide" data-index="3">
-      <img src="fast-process-apply.webp" alt="" loading="lazy">
-    </div>
-    <!-- Dot indicators -->
-    <div class="hero-photo-dots" role="group" aria-label="Photo gallery navigation">
-      <button class="hero-photo-dot active" data-slide="0" aria-label="Photo 1"></button>
-      <button class="hero-photo-dot" data-slide="1" aria-label="Photo 2"></button>
-      <button class="hero-photo-dot" data-slide="2" aria-label="Photo 3"></button>
-      <button class="hero-photo-dot" data-slide="3" aria-label="Photo 4"></button>
+    <div class="hero-photo-panel-inner">
+      <div class="hero-photo-slide active" data-index="0">
+        <img src="fast-process-test-shoot.webp" alt="" loading="eager" fetchpriority="high">
+      </div>
+      <div class="hero-photo-slide" data-index="1">
+        <img src="fast-process-strategy.webp" alt="" loading="lazy">
+      </div>
+      <div class="hero-photo-slide" data-index="2">
+        <img src="fast-process-production.webp" alt="" loading="lazy">
+      </div>
+      <div class="hero-photo-slide" data-index="3">
+        <img src="fast-process-apply.webp" alt="" loading="lazy">
+      </div>
+      <!-- Dot indicators -->
+      <div class="hero-photo-dots" role="group" aria-label="Photo gallery navigation">
+        <button class="hero-photo-dot active" data-slide="0" aria-label="Photo 1"></button>
+        <button class="hero-photo-dot" data-slide="1" aria-label="Photo 2"></button>
+        <button class="hero-photo-dot" data-slide="2" aria-label="Photo 3"></button>
+        <button class="hero-photo-dot" data-slide="3" aria-label="Photo 4"></button>
+      </div>
     </div>
   </div>
 
@@ -667,30 +670,43 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 
 </section>
 
-<!-- SCROLL-REVEAL VIDEO — existing hero video appears full-width below hero -->
-<div class="hero-video-reveal" id="heroVideoReveal">
-  <div class="hero-video-reveal-inner">
-    <video
-      class="hero-reveal-video"
-      id="heroRevealVid"
-      muted
-      loop
-      playsinline
-      preload="none"
-      data-desktop-src="fast-hero-models-sea-desktop-v4.mp4"
-      data-mobile-src="fast-hero-models-sea-mobile-v4.mp4"
-      poster="fast-hero-models-sea-poster-v4.webp"
-      aria-label="Fanfuse Studios cinematic reel"
-    ></video>
-    <div class="hero-reveal-scrim" aria-hidden="true"></div>
+<!-- ══════════════════════════════════════════
+     CINEMATIC SCROLL SEQUENCE
+     Stages 2–6: breathing space → small video card → fullscreen → text → release
+════════════════════════════════════════════ -->
+<div id="scroll-sequence" aria-hidden="true">
+  <div class="scroll-scene">
+    <!-- Espresso background always visible -->
+    <div class="scroll-scene-bg"></div>
 
-    <!-- Large text overlay on video -->
-    <div class="hero-video-text">
-      <h2 class="hero-video-headline">For creators ready for <em>bigger</em> stages.</h2>
-      <p class="hero-video-sub">We produce cinematic content, sharpen your positioning and open doors to partnerships that match your ambitions.</p>
+    <!-- Video card: starts small+rounded, expands to fullscreen -->
+    <div class="scroll-video-wrap">
+      <video
+        muted
+        loop
+        playsinline
+        preload="none"
+        data-desktop-src="fast-hero-models-sea-desktop-v4.mp4"
+        data-mobile-src="fast-hero-models-sea-mobile-v4.mp4"
+        aria-label="Fanfuse Studios cinematic reel"
+      ></video>
+      <!-- Dark overlay — fades in during hold phase -->
+      <div class="scroll-video-overlay"></div>
     </div>
 
-    <button class="hero-reveal-pause" type="button" aria-label="Pause video" hidden>Pause film</button>
+    <!-- Scrolling text over video -->
+    <div class="scroll-text-wrap" aria-hidden="true" style="opacity:0">
+      <div class="scroll-text-inner">
+        <span class="scroll-text-line">For creators</span>
+        <span class="scroll-text-line orange-script">ready for</span>
+        <span class="scroll-text-line">bigger stages.</span>
+        <br><br>
+        <span class="scroll-text-line" style="font-size:0.55em;font-weight:500;text-transform:none;letter-spacing:-0.01em;color:rgba(255,243,176,0.65);line-height:1.6">Cinematic production. Intentional positioning.<br>Meaningful partnerships.</span>
+      </div>
+    </div>
+
+    <!-- Soft bottom fade for section transition -->
+    <div class="scroll-scene-bottom-fade"></div>
   </div>
 </div>
 
@@ -1959,56 +1975,10 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
     }
   }
 
-  /* ── REVEAL VIDEO ── */
-  var revealSection = document.getElementById('heroVideoReveal');
-  var revealVid = document.getElementById('heroRevealVid');
-  var revealPause = document.querySelector('.hero-reveal-pause');
-  var vidLoaded = false;
-
-  function loadRevealVideo() {
-    if (vidLoaded || !revealVid) return;
-    vidLoaded = true;
-    var isMobile = window.matchMedia('(max-width:600px)').matches;
-    var src = isMobile
-      ? (revealVid.getAttribute('data-mobile-src') || revealVid.getAttribute('data-desktop-src'))
-      : revealVid.getAttribute('data-desktop-src');
-    if (src) {
-      revealVid.src = src;
-      revealVid.load();
-      revealVid.play().catch(function(){});
-      if (revealPause) revealPause.removeAttribute('hidden');
-    }
-  }
-
-  // Load video when reveal section enters viewport
-  if (revealSection && 'IntersectionObserver' in window) {
-    var revealObs = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) {
-        loadRevealVideo();
-        revealObs.disconnect();
-      }
-    }, { threshold: 0.1 });
-    revealObs.observe(revealSection);
-  }
-
-  // Pause button
-  if (revealPause && revealVid) {
-    var revealPaused = false;
-    revealPause.addEventListener('click', function() {
-      if (revealPaused) {
-        revealVid.play().catch(function(){});
-        revealPause.textContent = 'Pause film';
-        revealPaused = false;
-      } else {
-        revealVid.pause();
-        revealPause.textContent = 'Play film';
-        revealPaused = true;
-      }
-    });
-  }
 
 })();
 </script>
+<script src="studio-scroll-sequence.js?v=seq-v1" defer></script>
 </body>
 </html>
 

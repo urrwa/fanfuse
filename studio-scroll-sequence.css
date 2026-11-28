@@ -1,0 +1,611 @@
+/* ═══════════════════════════════════════════════════════════════
+   FANFUSE STUDIOS — CINEMATIC SCROLL SEQUENCE
+   7-stage scroll-driven opening:
+   1. Hero (rounded media + asymmetric type)
+   2. Breathing space / background reveal
+   3. Small rounded video card enters from below
+   4. Video expands to full viewport
+   5. Overlay darkens + text scrolls over video
+   6. Text exits / video releases
+   7. Services section appears
+═══════════════════════════════════════════════════════════════ */
+
+/* ── 0. RESET / OVERRIDE old hero system ── */
+.bg-vid-wrap,
+.bg-fade {
+  display: none !important;
+}
+
+.hero-opening {
+  position: relative !important;
+  z-index: 1 !important;
+  /* Remove any background that conflicts */
+  background: transparent !important;
+}
+
+/* ══════════════════════════════════════════════
+   1. HERO — ASYMMETRIC COMPOSITION
+══════════════════════════════════════════════ */
+
+/* Page background always espresso */
+body {
+  background: #28211E !important;
+}
+
+#hero {
+  position: relative !important;
+  min-height: 100svh !important;
+  height: 100svh !important;
+  display: grid !important;
+  grid-template-columns: 55fr 45fr !important;
+  grid-template-rows: 1fr !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  background: #28211E !important;
+  overflow: hidden !important;
+}
+
+#hero::before {
+  display: none !important;
+}
+
+/* ── LEFT: Rounded media panel ── */
+.hero-photo-panel {
+  position: relative !important;
+  overflow: visible !important;      /* allow rounded corners to show outside grid */
+  background: transparent !important;
+  display: flex !important;
+  align-items: stretch !important;
+  z-index: 2 !important;
+  /* Slight inset + padding for the floating rounded card look */
+  padding: 32px 0 32px 32px !important;
+}
+
+/* Inner container that gets the rounded corners */
+.hero-photo-panel-inner {
+  position: relative;
+  flex: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1E1511;
+}
+
+.hero-photo-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  opacity: 0 !important;
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.hero-photo-slide.active {
+  opacity: 1 !important;
+}
+
+.hero-photo-slide img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block !important;
+  border-radius: 0 !important;
+}
+
+/* Dot indicators — inside the photo inner div */
+.hero-photo-dots {
+  position: absolute !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  gap: 8px !important;
+  z-index: 10 !important;
+}
+
+.hero-photo-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgba(255, 243, 176, 0.35) !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: background 0.3s, width 0.3s !important;
+}
+
+.hero-photo-dot.active {
+  background: var(--orange, #FF4D23) !important;
+  width: 20px !important;
+  border-radius: 3px !important;
+}
+
+/* ── RIGHT: Text panel ── */
+.hero-text-panel {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 100px 48px 48px 48px !important;
+  background: #28211E !important;
+  z-index: 2 !important;
+  overflow: visible !important;
+}
+
+/* Oversized typography overlapping the photo — z-indexed above photo panel */
+.hero-split-tagline {
+  position: relative !important;
+  font-family: 'Syne', sans-serif !important;
+  font-size: clamp(44px, 5.5vw, 80px) !important;
+  font-weight: 700 !important;
+  line-height: 1.0 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--ink, #FFF3B0) !important;
+  margin: 0 0 28px !important;
+  text-transform: uppercase !important;
+  /* Pull left to slightly overlap photo */
+  margin-left: -40px !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.hero-split-tagline .solid-line {
+  display: block !important;
+  color: var(--ink, #FFF3B0) !important;
+  font-style: normal !important;
+}
+
+.hero-split-tagline .italic-line {
+  display: block !important;
+  font-style: italic !important;
+  color: var(--orange, #FF4D23) !important;
+  font-weight: 500 !important;
+  font-size: 0.9em !important;
+  letter-spacing: -0.02em !important;
+}
+
+.hero-split-tagline .orange-dot {
+  color: var(--orange, #FF4D23) !important;
+}
+
+/* Short headline upper-right */
+.hero-split-eyebrow {
+  font-family: 'Syne', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--orange, #FF4D23) !important;
+  margin: 0 0 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.hero-split-eyebrow::before {
+  content: '' !important;
+  display: inline-block !important;
+  width: 20px !important;
+  height: 1px !important;
+  background: var(--orange, #FF4D23) !important;
+}
+
+.hero-split-body {
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+  color: rgba(255, 243, 176, 0.60) !important;
+  max-width: 36ch !important;
+  margin: 0 0 32px !important;
+}
+
+.hero-text-panel-cta {
+  position: absolute !important;
+  top: 28px !important;
+  right: 48px !important;
+  font-family: 'Syne', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  color: rgba(255, 243, 176, 0.75) !important;
+  text-decoration: none !important;
+  text-transform: uppercase !important;
+  transition: color 0.2s !important;
+}
+
+.hero-text-panel-cta:hover {
+  color: var(--orange, #FF4D23) !important;
+}
+
+/* CTA button */
+.hero-split-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 243, 176, 0.4) !important;
+  transition: border-color 0.25s !important;
+  align-self: flex-start !important;
+}
+
+.hero-split-btn:hover {
+  border-color: var(--ink, #FFF3B0) !important;
+}
+
+.hero-split-btn-label {
+  font-family: 'Syne', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--ink, #FFF3B0) !important;
+  padding: 12px 20px !important;
+}
+
+.hero-split-btn-arr {
+  width: 44px !important;
+  height: 44px !important;
+  background: var(--ink, #FFF3B0) !important;
+  color: #28211E !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+  flex-shrink: 0 !important;
+  transition: background 0.25s !important;
+}
+
+.hero-split-btn:hover .hero-split-btn-arr {
+  background: var(--orange, #FF4D23) !important;
+  color: #fff !important;
+}
+
+.hero-split-scroll-hint {
+  font-family: 'Syne', sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 243, 176, 0.35) !important;
+  margin-top: 32px !important;
+}
+
+/* ══════════════════════════════════════════════
+   SCROLL SEQUENCE WRAPPER
+   The sticky scroll-pin container
+══════════════════════════════════════════════ */
+
+#scroll-sequence {
+  position: relative;
+  /* Height controls total scroll distance for the sequence.
+     JS will set this based on content. We set a base here. */
+  height: 500vh;
+  background: #28211E;
+}
+
+/* Sticky scene that holds during the scroll */
+.scroll-scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #28211E;
+}
+
+/* ── Breathing space background ── */
+.scroll-scene-bg {
+  position: absolute;
+  inset: 0;
+  background: #28211E;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════════════
+   VIDEO CARD — small rounded → fullscreen
+══════════════════════════════════════════════ */
+
+.scroll-video-wrap {
+  position: absolute;
+  /* Start: centered, small card at bottom */
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70vw;
+  height: 55vh;
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 2;
+  /* JS drives these via inline style during scroll */
+  will-change: width, height, bottom, border-radius;
+  background: #1a1210;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+.scroll-video-wrap video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark overlay over video — fades in during hold phase */
+.scroll-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 3;
+  transition: none;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLING TEXT OVER VIDEO
+══════════════════════════════════════════════ */
+
+.scroll-text-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Lower mask so text emerges softly from bottom */
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0,0,0,0.3) 10%,
+    black 22%,
+    black 78%,
+    rgba(0,0,0,0.3) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0,0,0,0.3) 10%,
+    black 22%,
+    black 78%,
+    rgba(0,0,0,0.3) 90%,
+    transparent 100%
+  );
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scroll-text-inner {
+  /* JS drives translateY to scroll text */
+  will-change: transform;
+  text-align: center;
+  max-width: 700px;
+  padding: 0 32px;
+}
+
+.scroll-text-line {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ink, #FFF3B0);
+  margin-bottom: 0.08em;
+}
+
+.scroll-text-line.orange-script {
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(32px, 4vw, 56px);
+  color: var(--orange, #FF4D23);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.12em;
+}
+
+/* ══════════════════════════════════════════════
+   SOFT TRANSITION — video bottom fade into next section
+══════════════════════════════════════════════ */
+
+.scroll-scene-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(to top, #28211E 0%, transparent 100%);
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ══════════════════════════════════════════════
+   OLD HERO VIDEO REVEAL — hide it, we replaced it
+══════════════════════════════════════════════ */
+
+.hero-video-reveal {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════
+   SERVICES SECTION — entry layout matching ref
+   Left: script word + heading + para + CTA
+   Right: portrait image with rounded corners
+══════════════════════════════════════════════ */
+
+/* Services intro block visible right after scroll sequence ends */
+.scroll-services-reveal {
+  position: relative;
+  background: #28211E;
+  padding: 96px 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.scroll-services-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.scroll-services-script {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange, #FF4D23);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-services-script::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--orange, #FF4D23);
+}
+
+.scroll-services-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink, #FFF3B0);
+  max-width: 20ch;
+}
+
+.scroll-services-para {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 243, 176, 0.65);
+  max-width: 42ch;
+}
+
+.scroll-services-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  border: 1px solid rgba(255, 243, 176, 0.35);
+  transition: border-color 0.25s;
+  align-self: flex-start;
+}
+
+.scroll-services-cta:hover {
+  border-color: var(--ink, #FFF3B0);
+}
+
+.scroll-services-cta-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink, #FFF3B0);
+  padding: 12px 20px;
+}
+
+.scroll-services-cta-arr {
+  width: 42px;
+  height: 42px;
+  background: var(--ink, #FFF3B0);
+  color: #28211E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.scroll-services-right {
+  position: relative;
+}
+
+.scroll-services-image {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #332520;
+}
+
+.scroll-services-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE / RESPONSIVE
+══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  #hero {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 55vh 1fr !important;
+  }
+
+  .hero-photo-panel {
+    padding: 24px 24px 0 24px !important;
+  }
+
+  .hero-split-tagline {
+    font-size: clamp(32px, 8vw, 48px) !important;
+    margin-left: 0 !important;
+  }
+
+  .hero-text-panel {
+    padding: 32px 24px 48px !important;
+    justify-content: flex-start !important;
+  }
+
+  .scroll-video-wrap {
+    width: 90vw;
+  }
+
+  .scroll-services-reveal {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 64px 24px;
+  }
+
+  .scroll-services-image {
+    aspect-ratio: 4/3;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-text-line {
+    font-size: clamp(28px, 7.5vw, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scroll-sequence {
+    height: auto !important;
+  }
+  .scroll-scene {
+    position: relative !important;
+    height: auto !important;
+  }
+  .scroll-video-wrap {
+    position: relative !important;
+    width: 90vw !important;
+    height: 56vw !important;
+    margin: 48px auto !important;
+    left: auto !important;
+    transform: none !important;
+    border-radius: 16px !important;
+  }
+  .scroll-text-inner {
+    transform: none !important;
+  }
+}
