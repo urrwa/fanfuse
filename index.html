@@ -659,6 +659,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 #nav.nav-morph .nav-morph-toggle::before{background:#fff3b0}
 </style>
 <link rel="stylesheet" href="studio-footer-reveal.css?v=footer-reveal-v2">
+<link rel="stylesheet" href="studio-process-pinned.css?v=process-pinned-v1">
 </head>
 <body>
 <a class="skip-link" href="#stats">Skip to content</a>
@@ -871,88 +872,64 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </section>
 
 <!-- ── 5. HOW IT WORKS ── -->
-<section id="how" class="section-dark">
-  <div class="how-sticky-title" id="how-title-block">
-    <p class="how-heading-eyebrow">The Process</p>
-    <h2 class="how-title">Five Steps.<br><em>One New Career.</em></h2>
-    <p class="how-intro">From your first application to a thoughtfully produced campaign.</p>
-  </div>
-  <div class="how-gallery">
-
-    <article id="how-01" class="how-card">
-      <div class="how-card-img">
-        <img src="fast-process-apply.webp" alt="Creator filling in the Fanfuse application on a dark-themed platform, DSLR camera on desk alongside travel photos in the uploader" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-apply-960w.webp 960w, fast-process-apply-1440w.webp 1440w, fast-process-apply.webp 1920w" sizes="(max-width:900px) 95vw, 58vw">
-        <span class="how-brk-tr" aria-hidden="true"></span>
-        <span class="how-brk-bl" aria-hidden="true"></span>
+<section id="how" class="process-pinned" aria-labelledby="process-heading">
+  <div class="process-stage">
+    <div class="process-layout">
+      <div id="how-title-block" class="process-copy">
+        <p class="process-eyebrow">The Process</p>
+        <h2 id="process-heading" class="process-heading">Five Steps.<em>One New Career.</em></h2>
+        <p class="process-intro">From your first application to a thoughtfully produced campaign.</p>
+        <nav class="process-nav" aria-label="Process steps">
+          <button class="process-step" type="button" aria-controls="how-01" aria-label="Step 1: Apply" aria-current="step"><span class="process-step-number" aria-hidden="true">01</span><span class="process-step-label">Apply</span></button>
+          <button class="process-step" type="button" aria-controls="how-02" aria-label="Step 2: Free Test Shoot"><span class="process-step-number" aria-hidden="true">02</span><span class="process-step-label">Free Test Shoot</span></button>
+          <button class="process-step" type="button" aria-controls="how-03" aria-label="Step 3: Strategy Call"><span class="process-step-number" aria-hidden="true">03</span><span class="process-step-label">Strategy Call</span></button>
+          <button class="process-step" type="button" aria-controls="how-04" aria-label="Step 4: Production"><span class="process-step-number" aria-hidden="true">04</span><span class="process-step-label">Production</span></button>
+          <button class="process-step" type="button" aria-controls="how-05" aria-label="Step 5: Build Partnerships"><span class="process-step-number" aria-hidden="true">05</span><span class="process-step-label">Build Partnerships</span></button>
+        </nav>
       </div>
-      <div class="how-meta">
-        <div class="how-tags"><span class="how-tag">Creator</span><span class="how-tag">Apply</span></div>
-        <div class="how-bottom">
-          <div><span class="how-step-num">01</span><div class="how-name">Apply</div></div>
-          <span class="how-arr">↗</span>
+      <ol class="process-stack" aria-label="The five steps with Fanfuse">
+      <li id="how-01" class="process-card" aria-labelledby="process-title-01">
+        <div class="process-photo"><img src="fast-process-apply.webp" alt="Creator filling in the Fanfuse application on a dark-themed platform, DSLR camera on desk alongside travel photos in the uploader" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-apply-960w.webp 960w, fast-process-apply-1440w.webp 1440w, fast-process-apply.webp 1920w" sizes="(max-width:760px) calc(100vw - 64px), 46vw"><span class="process-image-number" aria-hidden="true">01 / 05</span></div>
+        <div class="process-card-copy">
+          <p class="process-card-category">Creator / Apply</p>
+          <h3 id="process-title-01">Apply</h3>
+          <p class="process-card-description">Tell us about yourself and the content you want to create.</p>
         </div>
-      </div>
-    </article>
-
-    <article id="how-02" class="how-card">
-      <div class="how-card-img">
-        <img src="fast-process-test-shoot.webp" alt="Creator being filmed by a camera operator in a professional studio — softboxes, green screen, and monitor showing the live framing" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:52% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-test-shoot-960w.webp 960w, fast-process-test-shoot-1440w.webp 1440w, fast-process-test-shoot.webp 1920w" sizes="(max-width:900px) 95vw, 58vw">
-        <span class="how-brk-tr" aria-hidden="true"></span>
-        <span class="how-brk-bl" aria-hidden="true"></span>
-      </div>
-      <div class="how-meta">
-        <div class="how-tags"><span class="how-tag">No-Cost</span><span class="how-tag">On-Camera</span></div>
-        <div class="how-bottom">
-          <div><span class="how-step-num">02</span><div class="how-name">Free Test Shoot</div></div>
-          <span class="how-arr">↗</span>
+      </li>
+      <li id="how-02" class="process-card" aria-labelledby="process-title-02">
+        <div class="process-photo"><img src="fast-process-test-shoot.webp" alt="Creator being filmed by a camera operator in a professional studio — softboxes, green screen, and monitor showing the live framing" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:52% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-test-shoot-960w.webp 960w, fast-process-test-shoot-1440w.webp 1440w, fast-process-test-shoot.webp 1920w" sizes="(max-width:760px) calc(100vw - 64px), 46vw"><span class="process-image-number" aria-hidden="true">02 / 05</span></div>
+        <div class="process-card-copy">
+          <p class="process-card-category">No-Cost / On-Camera</p>
+          <h3 id="process-title-02">Free Test Shoot</h3>
+          <p class="process-card-description">Get comfortable on camera and explore your creative direction.</p>
         </div>
-      </div>
-    </article>
-
-    <article id="how-03" class="how-card">
-      <div class="how-card-img">
-        <img src="fast-process-strategy.webp" alt="Creator on a video call with two remote Fanfuse team members visible on laptop screen, DSLR camera and calendar notes on desk" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-strategy-960w.webp 960w, fast-process-strategy-1440w.webp 1440w, fast-process-strategy.webp 1920w" sizes="(max-width:900px) 95vw, 58vw">
-        <span class="how-brk-tr" aria-hidden="true"></span>
-        <span class="how-brk-bl" aria-hidden="true"></span>
-      </div>
-      <div class="how-meta">
-        <div class="how-tags"><span class="how-tag">Direction</span><span class="how-tag">Planning</span></div>
-        <div class="how-bottom">
-          <div><span class="how-step-num">03</span><div class="how-name">Strategy Call</div></div>
-          <span class="how-arr">↗</span>
+      </li>
+      <li id="how-03" class="process-card" aria-labelledby="process-title-03">
+        <div class="process-photo"><img src="fast-process-strategy.webp" alt="Creator on a video call with two remote Fanfuse team members visible on laptop screen, DSLR camera and calendar notes on desk" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-strategy-960w.webp 960w, fast-process-strategy-1440w.webp 1440w, fast-process-strategy.webp 1920w" sizes="(max-width:760px) calc(100vw - 64px), 46vw"><span class="process-image-number" aria-hidden="true">03 / 05</span></div>
+        <div class="process-card-copy">
+          <p class="process-card-category">Direction / Planning</p>
+          <h3 id="process-title-03">Strategy Call</h3>
+          <p class="process-card-description">Shape your positioning, content plan and next steps with the team.</p>
         </div>
-      </div>
-    </article>
-
-    <article id="how-04" class="how-card">
-      <div class="how-card-img">
-        <img src="fast-process-production.webp" alt="Creator filmed by a professional crew on a Mediterranean coastal terrace at golden hour — cinematographer, reflector, and production monitor visible" loading="lazy" style="--real-focal-desktop:50% 35%;--real-focal-mobile:50% 35%" width="1920" height="1080" decoding="async" srcset="fast-process-production-960w.webp 960w, fast-process-production-1440w.webp 1440w, fast-process-production.webp 1920w" sizes="(max-width:900px) 95vw, 58vw">
-        <span class="how-brk-tr" aria-hidden="true"></span>
-        <span class="how-brk-bl" aria-hidden="true"></span>
-      </div>
-      <div class="how-meta">
-        <div class="how-tags"><span class="how-tag">On Location</span><span class="how-tag">Cinematic</span></div>
-        <div class="how-bottom">
-          <div><span class="how-step-num">04</span><div class="how-name">Production</div></div>
-          <span class="how-arr">↗</span>
+      </li>
+      <li id="how-04" class="process-card" aria-labelledby="process-title-04">
+        <div class="process-photo"><img src="fast-process-production.webp" alt="Creator filmed by a professional crew on a Mediterranean coastal terrace at golden hour — cinematographer, reflector, and production monitor visible" loading="lazy" style="--real-focal-desktop:50% 35%;--real-focal-mobile:50% 35%" width="1920" height="1080" decoding="async" srcset="fast-process-production-960w.webp 960w, fast-process-production-1440w.webp 1440w, fast-process-production.webp 1920w" sizes="(max-width:760px) calc(100vw - 64px), 46vw"><span class="process-image-number" aria-hidden="true">04 / 05</span></div>
+        <div class="process-card-copy">
+          <p class="process-card-category">On Location / Cinematic</p>
+          <h3 id="process-title-04">Production</h3>
+          <p class="process-card-description">Bring the concept to life with a thoughtfully planned cinematic shoot.</p>
         </div>
-      </div>
-    </article>
-
-    <article id="how-05" class="how-card">
-      <div class="how-card-img">
-        <img src="fast-process-partnership.webp" alt="Creator shaking hands with a brand representative at a meeting table with skincare products, travel imagery on the laptop screen behind them" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-partnership-960w.webp 960w, fast-process-partnership-1440w.webp 1440w, fast-process-partnership.webp 1920w" sizes="(max-width:900px) 95vw, 58vw">
-        <span class="how-brk-tr" aria-hidden="true"></span>
-        <span class="how-brk-bl" aria-hidden="true"></span>
-      </div>
-      <div class="how-meta">
-        <div class="how-tags"><span class="how-tag">Partnerships</span><span class="how-tag">Growth</span></div>
-        <div class="how-bottom">
-          <div><span class="how-step-num">05</span><div class="how-name">Build Partnerships</div></div>
-          <span class="how-arr">↗</span>
+      </li>
+      <li id="how-05" class="process-card" aria-labelledby="process-title-05">
+        <div class="process-photo"><img src="fast-process-partnership.webp" alt="Creator shaking hands with a brand representative at a meeting table with skincare products, travel imagery on the laptop screen behind them" loading="lazy" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%" width="1920" height="1080" decoding="async" srcset="fast-process-partnership-960w.webp 960w, fast-process-partnership-1440w.webp 1440w, fast-process-partnership.webp 1920w" sizes="(max-width:760px) calc(100vw - 64px), 46vw"><span class="process-image-number" aria-hidden="true">05 / 05</span></div>
+        <div class="process-card-copy">
+          <p class="process-card-category">Partnerships / Growth</p>
+          <h3 id="process-title-05">Build Partnerships</h3>
+          <p class="process-card-description">Develop a clear story for the brands and opportunities that fit you.</p>
         </div>
-      </div>
-    </article>
+      </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -1487,7 +1464,8 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
 <script src="studio-scroll-flow.js?v=continuous-v2" defer></script>
 <script src="studio-approach.js?v=approach-v1" defer></script>
 <script src="studio-possibility.js?v=portrait-v1" defer></script>
-<script src="studio-footer-reveal.js?v=footer-reveal-v1" defer></script>
+<script src="studio-footer-reveal.js?v=footer-reveal-v2" defer></script>
+<script src="studio-process-pinned.js?v=process-pinned-v1" defer></script>
 </body>
 </html>
 

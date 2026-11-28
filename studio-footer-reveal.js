@@ -14,10 +14,11 @@
   function queue() {
     if (!frame) frame = requestAnimationFrame(measure);
   }
-  base.addEventListener('focusin', function () {
+  invitation.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab' || event.shiftKey || !event.target.closest('.footer-photo-apply')) return;
     if (!region.classList.contains('footer-can-pin')) return;
     if (invitation.getBoundingClientRect().bottom <= base.getBoundingClientRect().top + 1) return;
-    // Keyboard navigation uncovers the footer before focus moves through its links.
+    // Uncover only when tabbing from the CTA, leaving footer link clicks free to navigate.
     var target = Math.max(0, region.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
     var root = document.documentElement;
     var previous = root.style.scrollBehavior;
