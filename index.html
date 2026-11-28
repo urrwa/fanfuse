@@ -625,6 +625,33 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 @media(max-width:760px){#services .kinetic-service-arena{grid-template-columns:minmax(0,1fr)}#services.kinetic-ready .kinetic-service-heading{top:108px}#services .kinetic-service-heading h2{font-size:28px!important}#services.kinetic-ready .kinetic-service-arena{perspective:1000px;perspective-origin:50% 57%}#services.kinetic-ready .kinetic-service-card{top:57%;width:min(78vw,390px);aspect-ratio:1.4/1;padding:22px}#services .kinetic-service-copy{gap:12px}#services .kinetic-service-card h3{font-size:clamp(26px,7.2vw,34px)!important}#services .kinetic-service-card p{font-size:13px;line-height:1.55}#services .kinetic-service-number{font-size:9px}#services.kinetic-ready .kinetic-service-footer{left:24px;right:24px;bottom:20px;grid-template-columns:1fr 1fr;gap:9px}#services .kinetic-service-navigation{grid-column:1/-1;grid-row:1;gap:12px}#services .kinetic-service-progress{grid-column:2;grid-row:2}#services .kinetic-service-cta{grid-column:1;grid-row:2}#services .kinetic-service-tab{width:30px}#services.kinetic-static .kinetic-service-arena{display:grid;grid-template-columns:minmax(0,1fr)}#services.kinetic-static .kinetic-service-card{min-height:260px;width:auto;aspect-ratio:auto}#services.kinetic-static .kinetic-service-footer{display:flex}}
 @media(prefers-reduced-motion:reduce){#services .kinetic-service-card{will-change:auto;transform:none!important}}
 </style>
+<style id="nav-scroll-morph-style">
+#nav.nav-morph{--nav-row-height:64px;--nav-shell-width:var(--nav-expanded-width,592px);--nav-shell-height:var(--nav-row-height);display:block!important;position:fixed!important;top:24px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:var(--nav-shell-width)!important;max-width:calc(100vw - 32px)!important;height:var(--nav-shell-height)!important;min-height:0!important;max-height:none!important;padding:0!important;gap:0!important;overflow:clip!important;border:0!important;border-radius:12px!important;background:rgba(39,39,39,.32)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;box-shadow:none!important;transition:width .5s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1),background .3s ease!important}
+#nav.nav-morph.nav-is-compact{--nav-shell-width:var(--nav-compact-width,320px);background:rgba(39,39,39,.65)!important}
+#nav.nav-morph.nav-menu-open{--nav-shell-height:calc(var(--nav-row-height) + 152px);background:rgba(39,39,39,.58)!important}
+#nav .nav-morph-row{position:relative;display:flex;align-items:center;height:var(--nav-row-height);width:100%;padding:calc((var(--nav-row-height) - 48px)/2) 16px calc((var(--nav-row-height) - 48px)/2) 8px;gap:0;white-space:nowrap}
+#nav.nav-morph .nav-divider{display:block!important}
+#nav.nav-morph .nav-links{display:flex!important}
+#nav.nav-morph .nav-divider,#nav.nav-morph .nav-links{opacity:1;visibility:visible;transform:translateX(0);transition:opacity .2s ease .16s,transform .4s cubic-bezier(.22,1,.36,1),visibility 0s .16s}
+#nav.nav-morph.nav-is-compact .nav-divider,#nav.nav-morph.nav-is-compact .nav-links{opacity:0;visibility:hidden;transform:translateX(18px);pointer-events:none;transition:opacity .14s ease,transform .3s ease,visibility 0s .14s}
+#nav.nav-morph .nav-morph-toggle{display:flex!important;position:absolute;right:12px;top:calc((var(--nav-row-height) - 40px)/2);width:40px;height:40px;min-width:40px;margin:0!important;padding:8px;align-items:center;justify-content:center;gap:0;background:transparent;border:0;border-radius:5px;color:#28211e;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.85);transition:opacity .14s ease,transform .25s ease,visibility 0s .14s}
+#nav.nav-morph .nav-morph-toggle::before{content:'';position:absolute;inset:5px 2px;background:#fcfcfc;border-radius:3px}
+#nav.nav-morph.nav-is-compact .nav-morph-toggle{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1);transition:opacity .2s ease .12s,transform .35s cubic-bezier(.22,1,.36,1) .1s,visibility 0s}
+#nav .nav-morph-toggle svg{position:relative;z-index:1;width:20px;height:20px;overflow:visible}
+#nav .nav-toggle-cross{opacity:0;transform:rotate(-45deg);transform-origin:12px 12px;transition:opacity .18s ease,transform .25s ease}
+#nav .nav-toggle-ellipsis{opacity:1;transition:opacity .18s ease}
+#nav.nav-menu-open .nav-toggle-cross{opacity:1;transform:rotate(0)}
+#nav.nav-menu-open .nav-toggle-ellipsis{opacity:0}
+#nav .nav-dropdown{position:absolute;left:0;right:0;top:var(--nav-row-height);height:152px;padding:4px 16px 16px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s ease,transform .25s ease,visibility 0s .25s}
+#nav.nav-menu-open .nav-dropdown{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .25s ease .1s,transform .35s cubic-bezier(.22,1,.36,1) .06s,visibility 0s}
+#nav .nav-dropdown[hidden]{display:none!important}
+#nav .nav-dropdown-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+#nav .nav-dropdown-link{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;text-decoration:none;text-align:center;font:500 16px/1.4 'Manrope',sans-serif;letter-spacing:-.01em;color:#fcfcfc;border-radius:5px;transition:background .2s,color .2s}
+#nav .nav-dropdown-link:hover{background:rgba(255,255,255,.08);color:#fff3b0}
+#nav .nav-dropdown-link:focus-visible,#nav .nav-morph-toggle:focus-visible{outline:2px solid #ff4d23;outline-offset:-2px}
+@media(max-width:760px){#nav.nav-morph{--nav-row-height:56px;top:16px!important;--nav-shell-width:var(--nav-compact-width,320px)}}
+@media(prefers-reduced-motion:reduce){#nav.nav-morph,#nav.nav-morph *,#nav.nav-morph .nav-morph-toggle{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stats">Skip to content</a>
@@ -636,7 +663,8 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </div>
 
 <!-- NAV -->
-<nav id="nav" aria-label="Primary navigation">
+<nav id="nav" class="nav-morph" aria-label="Primary navigation">
+  <div class="nav-morph-row">
   <!-- Brand link -->
   <a href="#hero" class="nav-brand" aria-label="Fanfuse Studios — home">
     <span class="nav-brand-icon" aria-hidden="true">
@@ -657,35 +685,10 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
     <li><a class="nav-link" href="#cta"><span class="bsl-t">Contact</span><span class="bsl-t dup" aria-hidden="true">Contact</span></a></li>
   </ul>
   <!-- Mobile hamburger (hidden on desktop) -->
-  <button class="nav-menu nav-mobile-only" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-overlay" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  <button class="nav-menu nav-morph-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-dropdown" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="nav-toggle-ellipsis" fill="currentColor"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></g><path class="nav-toggle-cross" d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div>
+  <div id="nav-dropdown" class="nav-dropdown" hidden inert aria-hidden="true"><ul class="nav-dropdown-list"><li><a class="nav-dropdown-link" href="#hero">Home</a></li><li><a class="nav-dropdown-link" href="#stats">About</a></li><li><a class="nav-dropdown-link" href="#cta">Contact</a></li></ul></div>
 </nav>
-
-<dialog class="nav-overlay" id="nav-overlay" aria-label="Fanfuse Studios navigation">
-  <div class="nav-overlay-header">
-    <a href="#hero" class="nav-logo">Fanfuse Studios</a>
-    <button class="nav-close" type="button" aria-label="Close menu"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
-  </div>
-  <div class="nav-overlay-main">
-    <nav aria-label="Site sections">
-      <ul class="nav-overlay-links">
-          <li><a class="nav-overlay-link" href="#hero" aria-current="location"><span>Home</span></a></li>
-          <li><a class="nav-overlay-link" href="#stats"><span>About</span></a></li>
-          <li><a class="nav-overlay-link" href="#services"><span>What we do</span></a></li>
-          <li><a class="nav-overlay-link" href="#how"><span>The process</span></a></li>
-          <li><a class="nav-overlay-link" href="#tiers"><span>Creator tiers</span></a></li>
-          <li><a class="nav-overlay-link" href="#showcase"><span>Selected films</span></a></li>
-          <li><a class="nav-overlay-link" href="#faq"><span>FAQ</span></a></li>
-          <li><a class="nav-overlay-link" href="#cta"><span>Apply now</span></a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="nav-overlay-footer">
-    <div class="nav-overlay-footer-inner">
-      <a class="nav-footer-link" href="mailto:fanfusestudios@gmail.com">fanfusestudios@gmail.com <span aria-hidden="true">&#8599;</span></a>
-      <a class="nav-footer-link" href="#cta">Apply to Fanfuse <span aria-hidden="true">&#8599;</span></a>
-    </div>
-  </div>
-</dialog>
 
 <div class="page-wrap">
 
@@ -1092,24 +1095,10 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </section>
 
 <!-- ── 10. VIDEO SHOWCASE ── -->
-<section id="showcase" class="section-dark"><div class="section-inner">
-    <div class="split-layout section-heading-row"><div><p class="eyebrow">Selected films</p><h2 class="display-heading">A feeling.<br><em>Beautifully captured.</em></h2></div><p class="section-body">Explore films from the featured destination collection.</p></div>
-    <div class="showcase-cinematic-wrap" id="showcase-cinematic" aria-label="Destination showreel preview">
-      <video class="showcase-cinematic-video" src="film-dubai.mp4" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
-      <div class="showcase-cinematic-overlay" aria-hidden="true"></div>
-      <span class="showcase-cinematic-label">Dubai · showreel</span>
-    </div>
-    <div class="film-grid">
-      <button class="film-card" type="button" data-film-spot="Dubai" aria-label="Play selected Dubai film"><img src="fast-film-dubai.webp" alt="Models in black resort styling beside palms" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:50% 50%;--real-focal-mobile:50% 50%" decoding="async" srcset="fast-film-dubai-960w.webp 960w, fast-film-dubai-1440w.webp 1440w, fast-film-dubai.webp 1920w" sizes="(max-width:700px) 150vw, 70vw"><span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span><span class="film-card-copy"><span class="studio-kicker">Dubai</span><strong>Golden hour, elevated.</strong><small>Watch destination film</small></span></button>
-      <button class="film-card" type="button" data-film-spot="Bali" aria-label="Play selected Bali film"><img src="fast-film-bali.webp" alt="Model in white resort styling at a tropical infinity pool" loading="lazy" width="1920" height="1080" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%" decoding="async" srcset="fast-film-bali-960w.webp 960w, fast-film-bali-1440w.webp 1440w, fast-film-bali.webp 1920w" sizes="(max-width:700px) 150vw, 70vw"><span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span><span class="film-card-copy"><span class="studio-kicker">Bali</span><strong>A slower kind of story.</strong><small>Watch destination film</small></span></button>
-      <button class="film-card" type="button" data-film-spot="Marbella" aria-label="Play selected Marbella film"><img src="fast-film-marbella.webp" alt="Model resting beside turquoise pool tiles" loading="lazy" width="2048" height="1080" style="--real-focal-desktop:63% 50%;--real-focal-mobile:63% 50%" decoding="async" srcset="fast-film-marbella-960w.webp 960w, fast-film-marbella-1440w.webp 1440w, fast-film-marbella.webp 2048w" sizes="(max-width:700px) 150vw, 70vw"><span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span><span class="film-card-copy"><span class="studio-kicker">Marbella</span><strong>The Mediterranean mood.</strong><small>Watch destination film</small></span></button>
-    </div>
-  </div></section>
+
 
 <!-- ── 11. PARTNERS & AWARDS ── -->
-<section id="partners" class="section-dark"><div class="section-inner">
-    <div class="split-layout"><div><p class="eyebrow">Your brand, considered</p><h2 class="display-heading">Made for the world<br><em>you want to enter.</em></h2></div><div><p class="section-body">Your personality sets the direction. We help turn it into a distinctive visual identity and a clearer partnership story.</p><div class="studio-sectors" aria-label="Creative sectors"><span>Travel & hospitality</span><span>Fashion & lifestyle</span><span>Beauty & wellness</span></div><p class="studio-trust-note">Production. Positioning. Partnership support.</p></div></div>
-  </div></section>
+
 
 <!-- ── 12. FAQ ── -->
 <section id="faq" class="section-dark">
@@ -1172,11 +1161,10 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
     </nav>
     <nav class="footer-column" aria-label="Featured destinations">
       <h3>Destinations</h3>
-      <a href="#showcase" data-footer-spot="Dubai">Dubai</a>
-      <a href="#showcase" data-footer-spot="Bali">Bali</a>
-      <a href="#showcase" data-footer-spot="Marbella">Marbella</a>
-      <a href="#showcase" data-footer-spot="Ibiza">Ibiza</a>
-      <a href="#showcase">All films</a>
+      <a href="film-dubai.mp4" data-footer-spot="Dubai">Dubai</a>
+      <a href="film-bali.mp4" data-footer-spot="Bali">Bali</a>
+      <a href="film-marbella.mp4" data-footer-spot="Marbella">Marbella</a>
+      <a href="film-ibiza.mp4" data-footer-spot="Ibiza">Ibiza</a>
     </nav>
     <div class="footer-column footer-contact">
       <h3>Let's connect</h3>
@@ -1330,123 +1318,57 @@ section.classList.add('kinetic-ready','services-ready');measure();
 </script>
 
 <script id="nav-interaction">
-// Fullscreen navigation: native modal semantics, keyboard control and scroll restoration.
 (function(){
-  var toggle=document.getElementById('nav-toggle');
-  var dialog=document.getElementById('nav-overlay');
-  if(!toggle||!dialog||typeof dialog.showModal!=='function')return;
-  var closeButton=dialog.querySelector('.nav-close');
-  var links=Array.prototype.slice.call(dialog.querySelectorAll('.nav-overlay-link'));
-  var destinations=links.map(function(link){return document.querySelector(link.getAttribute('href'));});
-  var savedFocus=null;
-  var savedScroll={x:0,y:0};
-  var savedStyles=null;
-  var locked=false;
-  var menuMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
-  var closing=false,closeAnimation=null,closeTimer=0,closeRestoreFocus=true;
-  function setActive(id){
-    links.forEach(function(link){
-      if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  function activeAtScroll(){
-    var current=destinations[0];
-    destinations.forEach(function(section){
-      if(section&&section.getBoundingClientRect().top<=window.innerHeight*0.35)current=section;
-    });
-    if(current)setActive(current.id);
-  }
-  function lockScroll(){
-    var root=document.documentElement;
-    var body=document.body;
-    var scrollbar=Math.max(0,window.innerWidth-root.clientWidth);
-    savedStyles={rootOverflow:root.style.overflow,bodyOverflow:body.style.overflow,bodyPadding:body.style.paddingRight};
-    var padding=parseFloat(window.getComputedStyle(body).paddingRight)||0;
-    root.style.overflow='hidden';
-    body.style.overflow='hidden';
-    if(scrollbar)body.style.paddingRight=(padding+scrollbar)+'px';
-    locked=true;
-  }
-  function finishClose(restoreFocus){
-    if(!locked)return;
-    locked=false;
-    document.documentElement.style.overflow=savedStyles.rootOverflow;
-    document.body.style.overflow=savedStyles.bodyOverflow;
-    document.body.style.paddingRight=savedStyles.bodyPadding;
-    toggle.setAttribute('aria-expanded','false');
-    toggle.setAttribute('aria-label','Open menu');
-    if(restoreFocus){
-      var behavior=document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior='auto';
-      window.scrollTo(savedScroll.x,savedScroll.y);
-      document.documentElement.style.scrollBehavior=behavior;
-      if(savedFocus&&savedFocus.isConnected)savedFocus.focus({preventScroll:true});
-    }
-  }
-  function openMenu(){
-    if(dialog.open)return;
-    savedFocus=document.activeElement;
-    savedScroll={x:window.scrollX,y:window.scrollY};
-    activeAtScroll();
-    dialog.showModal();
-    lockScroll();
-    toggle.setAttribute('aria-expanded','true');
-    toggle.setAttribute('aria-label','Close menu');
-    var active=dialog.querySelector('.nav-overlay-link[aria-current="location"]')||links[0];
-    if(active)active.focus({preventScroll:true});
-  }
-  function cancelCloseMotion(){
-    closing=false;
-    window.clearTimeout(closeTimer);closeTimer=0;
-    var motion=closeAnimation;closeAnimation=null;
-    if(motion)motion.cancel();
-  }
-  function completeClose(restoreFocus){
-    cancelCloseMotion();
-    if(dialog.open)dialog.close();
-    finishClose(restoreFocus!==false);
-  }
-  function closeMenu(restoreFocus){
-    // Links keep their native navigation immediately after restoring scroll.
-    if(restoreFocus===false){completeClose(false);return;}
-    if(closing)return;
-    if(!dialog.open||menuMotion.matches||!dialog.animate){completeClose(restoreFocus);return;}
-    closing=true;closeRestoreFocus=restoreFocus!==false;
-    closeAnimation=dialog.animate([
-      {opacity:1,transform:'translateY(0)'},
-      {opacity:0,transform:'translateY(-8px)'}
-    ],{duration:160,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
-    closeAnimation.onfinish=function(){completeClose(closeRestoreFocus);};
-    closeTimer=window.setTimeout(function(){completeClose(closeRestoreFocus);},260);
-  }
-  toggle.addEventListener('click',openMenu);
-  closeButton.addEventListener('click',function(){closeMenu(true);});
-  dialog.addEventListener('cancel',function(event){event.preventDefault();closeMenu(true);});
-  dialog.addEventListener('close',function(){if(!dialog.open){cancelCloseMotion();finishClose(true);}});
-  if(menuMotion.addEventListener)menuMotion.addEventListener('change',function(){if(menuMotion.matches&&closing)completeClose(closeRestoreFocus);});
-  dialog.querySelectorAll('a[href]').forEach(function(link){
-    link.addEventListener('click',function(){
-      var href=link.getAttribute('href');
-      if(href&&href.charAt(0)==='#')setActive(href.slice(1));
-      closeMenu(false);
-    });
-  });
-  dialog.addEventListener('keydown',function(event){
-    if(event.key!=='Tab')return;
-    var focusable=Array.prototype.slice.call(dialog.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return !el.hidden&&el.getClientRects().length;});
-    if(!focusable.length){event.preventDefault();return;}
-    var first=focusable[0],last=focusable[focusable.length-1];
-    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
-    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
-  });
-  if('IntersectionObserver' in window){
-    var observer=new IntersectionObserver(function(entries){
-      if(dialog.open)return;
-      entries.forEach(function(entry){if(entry.isIntersecting)setActive(entry.target.id);});
-    },{rootMargin:'-20% 0px -55% 0px',threshold:0});
-    destinations.forEach(function(section){if(section)observer.observe(section);});
-  }
+'use strict';
+var nav=document.getElementById('nav'),toggle=document.getElementById('nav-toggle'),panel=document.getElementById('nav-dropdown');
+if(!nav||!toggle||!panel)return;
+var inline=nav.querySelector('.nav-links'),brand=nav.querySelector('.nav-brand'),divider=nav.querySelector('.nav-divider');
+var links=Array.from(panel.querySelectorAll('a')),mobile=matchMedia('(max-width:760px)');
+var compact=false,opened=false,frame=0,blurTimer=0;
+function activeLink(){
+ var id='hero';['hero','stats','cta'].forEach(function(key){var el=document.getElementById(key);if(el&&el.getBoundingClientRect().top<=innerHeight*.35)id=key;});
+ nav.querySelectorAll('a[href^="#"]').forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+}
+function paint(){
+ frame=0;
+ var next=mobile.matches||opened||(compact?scrollY>24:scrollY>72);
+ if(next!==compact){compact=next;nav.classList.toggle('nav-is-compact',compact);}
+ inline.inert=compact;inline.setAttribute('aria-hidden',String(compact));
+ divider.setAttribute('aria-hidden','true');
+ toggle.inert=!compact;toggle.tabIndex=compact?0:-1;
+ activeLink();
+}
+function queue(){if(!frame)frame=requestAnimationFrame(paint);}
+function measure(){
+ var brandWidth=brand.getBoundingClientRect().width;
+ var full=brandWidth+inline.scrollWidth+65+24;
+ nav.style.setProperty('--nav-expanded-width',Math.ceil(full)+'px');
+ nav.style.setProperty('--nav-compact-width',Math.min(Math.max(320,Math.ceil(brandWidth+96)),innerWidth-32)+'px');
+ paint();
+}
+function closeMenu(restore){
+ if(!opened)return;
+ opened=false;nav.classList.remove('nav-menu-open');panel.inert=true;panel.setAttribute('aria-hidden','true');
+ toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');
+ paint();
+ if(restore)(compact?toggle:brand).focus({preventScroll:true});
+}
+function openMenu(){
+ opened=true;nav.classList.add('nav-menu-open');panel.inert=false;panel.setAttribute('aria-hidden','false');
+ toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close menu');paint();
+}
+nav.classList.add('nav-morph');panel.hidden=false;panel.inert=true;panel.setAttribute('aria-hidden','true');
+toggle.addEventListener('click',function(){if(opened)closeMenu(false);else openMenu();});
+nav.addEventListener('keydown',function(event){
+ if(event.key==='Escape'&&opened){event.preventDefault();closeMenu(true);}
+ else if(event.target===toggle&&event.key==='ArrowDown'){event.preventDefault();if(!opened)openMenu();links[0].focus({preventScroll:true});}
+});
+links.forEach(function(link){link.addEventListener('click',function(){closeMenu(false);});});
+document.addEventListener('pointerdown',function(event){if(opened&&!nav.contains(event.target))closeMenu(false);});
+nav.addEventListener('focusout',function(){clearTimeout(blurTimer);blurTimer=setTimeout(function(){if(opened&&!nav.contains(document.activeElement))closeMenu(false);},0);});
+window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',measure,{passive:true});
+if(mobile.addEventListener)mobile.addEventListener('change',measure);
+measure();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 })();
 </script>
 <div id="film-player-host">
