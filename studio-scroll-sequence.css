@@ -30,6 +30,13 @@
 /* Page background always espresso */
 body {
   background: #28211E !important;
+  /* Reset overflow-x on body — overflow-x:hidden breaks position:sticky.
+     Move horizontal clip to html so sticky scroll sequence works. */
+  overflow-x: visible !important;
+  overflow-x: clip !important; /* modern override; falls back to visible on old browsers */
+}
+html {
+  overflow-x: hidden;
 }
 
 #hero {
