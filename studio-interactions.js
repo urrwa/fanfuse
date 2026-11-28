@@ -174,14 +174,20 @@
 
         clone.addEventListener('click', function () {
           var idx = parseInt(clone.dataset.orbitIndex, 10)
-          var diff = idx * STEP - targetAngle
+          var diff = idx * STEP - currentAngle
           while (diff > 180) diff -= 360
           while (diff < -180) diff += 360
-          if (Math.abs(diff) < STEP / 2) {
+          // Front card: angle within half a step — open the player directly
+          if (Math.abs(diff) < STEP * 0.55) {
             var orig2 = origCards[idx]
-            if (orig2) orig2.click()
+            if (orig2) {
+              // Dispatch a real pointer-driven click so the player's delegated
+              // event listener fires correctly regardless of display state
+              orig2.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+            }
           } else {
-            targetAngle = idx * STEP
+            // Not front yet — snap to it; player opens on the next click
+            targetAngle = currentAngle + diff
           }
         })
 

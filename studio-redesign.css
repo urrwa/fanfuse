@@ -363,13 +363,16 @@ footer {
 .studio-caption {
   position: absolute !important;
   bottom: 24px !important;
-  left: max(48px, calc((100vw - 1240px)/2)) !important;
+  right: max(48px, calc((100vw - 1240px)/2)) !important;
+  left: auto !important;
   z-index: 3 !important;
+  text-align: right !important;
 }
 
 @media (max-width: 800px) {
   .studio-caption {
-    left: 24px !important;
+    right: 24px !important;
+    left: auto !important;
     bottom: 16px !important;
   }
 }
@@ -638,6 +641,7 @@ footer {
   align-items: center !important;
   justify-content: center !important;
   overflow: visible !important;
+  margin-top: 56px !important; /* clear the section heading above */
 }
 
 #spots.orbit-active .orbit-wrap {
