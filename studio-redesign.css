@@ -8,26 +8,26 @@
    DESIGN TOKENS
 ═══════════════════════════════════════════════ */
 :root {
-  --r-bg:          #0B0A09;
-  --r-bg-alt:      #15130F;
-  --r-bg-glass:    rgba(11,10,9,0.72);
-  --r-bg-card:     rgba(21,19,15,0.85);
-  --r-bg-hover:    rgba(28,25,20,0.92);
+  --r-bg:          #2C1F14;   /* warm dark brown — matches --paper */
+  --r-bg-alt:      #3A2918;   /* slightly lighter brown — matches --plum-card */
+  --r-bg-glass:    rgba(44,31,20,0.72);
+  --r-bg-card:     rgba(58,41,24,0.85);
+  --r-bg-hover:    rgba(72,51,31,0.92);
 
   /* Text */
-  --r-text:        #EDE8E0;
-  --r-text-dim:    rgba(237,232,224,0.52);
-  --r-text-dimmer: rgba(237,232,224,0.30);
+  --r-text:        #F0E6D3;
+  --r-text-dim:    rgba(240,230,211,0.52);
+  --r-text-dimmer: rgba(240,230,211,0.30);
 
-  /* Accent — slightly muted gold */
-  --r-gold:        #BF9F5C;
-  --r-gold-dim:    rgba(191,159,92,0.14);
-  --r-gold-line:   rgba(191,159,92,0.28);
+  /* Accent — champagne gold */
+  --r-gold:        #D4A96A;
+  --r-gold-dim:    rgba(212,169,106,0.14);
+  --r-gold-line:   rgba(212,169,106,0.28);
 
   /* Surfaces */
   --r-border:      rgba(255,255,255,0.07);
   --r-border-warm: rgba(191,159,92,0.20);
-  --r-pill-bg:     rgba(14,12,10,0.80);
+  --r-pill-bg:     rgba(26,16,8,0.82);
   --r-pill-border: rgba(255,255,255,0.10);
 
   /* Type — lighter scale */
