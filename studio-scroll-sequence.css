@@ -29,7 +29,7 @@
 
 /* Page background always espresso */
 body {
-  background: #28211E !important;
+  background: #0B0A09 !important;
   /* Reset overflow-x on body — overflow-x:hidden breaks position:sticky.
      Move horizontal clip to html so sticky scroll sequence works. */
   overflow-x: visible !important;
@@ -48,7 +48,7 @@ html {
   grid-template-rows: 1fr !important;
   gap: 0 !important;
   padding: 0 !important;
-  background: #28211E !important;
+  background: #0B0A09 !important;
   overflow: hidden !important;
 }
 
@@ -134,7 +134,7 @@ html {
   flex-direction: column !important;
   justify-content: center !important;
   padding: 100px 48px 48px 48px !important;
-  background: #28211E !important;
+  background: #0B0A09 !important;
   z-index: 2 !important;
   overflow: visible !important;
 }
@@ -252,7 +252,7 @@ html {
   width: 44px !important;
   height: 44px !important;
   background: var(--ink, #FFF3B0) !important;
-  color: #28211E !important;
+  color: #0B0A09 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -286,7 +286,7 @@ html {
   /* Height controls total scroll distance for the sequence.
      JS will set this based on content. We set a base here. */
   height: 500vh;
-  background: #28211E;
+  background: #0B0A09;
 }
 
 /* Sticky scene that holds during the scroll */
@@ -295,14 +295,14 @@ html {
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: #28211E;
+  background: #0B0A09;
 }
 
 /* ── Breathing space background ── */
 .scroll-scene-bg {
   position: absolute;
   inset: 0;
-  background: #28211E;
+  background: #0B0A09;
   z-index: 0;
 }
 
@@ -420,7 +420,7 @@ html {
   left: 0;
   right: 0;
   height: 180px;
-  background: linear-gradient(to top, #28211E 0%, transparent 100%);
+  background: linear-gradient(to top, #0B0A09 0%, transparent 100%);
   z-index: 10;
   pointer-events: none;
   opacity: 0;
@@ -443,7 +443,7 @@ html {
 /* Services intro block visible right after scroll sequence ends */
 .scroll-services-reveal {
   position: relative;
-  background: #28211E;
+  background: #0B0A09;
   padding: 96px 64px;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -524,7 +524,7 @@ html {
   width: 42px;
   height: 42px;
   background: var(--ink, #FFF3B0);
-  color: #28211E;
+  color: #0B0A09;
   display: flex;
   align-items: center;
   justify-content: center;

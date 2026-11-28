@@ -1,13 +1,13 @@
 /* Warm espresso + butter cream + vermilion orange. Layout, photographs and approved film stay intact. */
 :root{
-  --paper:        #28211E;   /* warm espresso brown — primary background (85%) */
+  --paper:        #0B0A09;   /* velours near-black — primary background (85%) */
   --ink:          #FFF3B0;   /* pale butter cream — primary text (13%) */
   --sage:         #FFF3B0;   /* mapped to ink for compat */
   --sage-soft:    #3D2D29;   /* mid espresso */
   --accent:       #FF4D23;   /* vermilion orange-red — accent (2%) */
   --gold:         #FFF3B0;   /* cream used where gold was — buttons, highlights */
   --gold-light:   #FFF9D6;   /* lighter cream — hover states, labels */
-  --button-ink:   #28211E;   /* espresso for text on cream buttons */
+  --button-ink:   #0B0A09;   /* velours near-black for text on cream buttons */
   --plum-card:    #332520;   /* card surface — slightly lighter espresso */
   --plum-raised:  #3D2D29;   /* raised / featured surface */
   --border:       #4A3530;   /* warm espresso border */

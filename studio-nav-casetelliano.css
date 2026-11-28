@@ -1,0 +1,251 @@
+/**
+ * FANFUSE — NAV OVERRIDE
+ * Matches iamcasetelliano.framer.website measured spec exactly.
+ * Loaded last so it wins against all prior CSS files.
+ *
+ * Key measurements from reference DOM:
+ *   container: centered, top 24px, height 64px, border-radius 12px
+ *   background: rgba(39,39,39,.25), backdrop-filter blur(8px)
+ *   no border, no box-shadow
+ *   padding: 8px 16px 8px 8px, gap 16px
+ *   brand link: height 48px, padding 8px, gap 8px
+ *   icon: 32px white circle
+ *   wordmark: Manrope 20px/22px weight 600 ls -.2px color #FCFCFC
+ *   divider: 1px × 24px translucent white, gap 32px each side
+ *   nav links: Manrope 16px/17.6px weight 500 ls normal #FCFCFD
+ *              height 48px, horizontal padding 24px each side, titlecase
+ *   natural width ~531-575px; NO Apply CTA or hamburger on desktop
+ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. CONTAINER
+───────────────────────────────────────────────────────────── */
+#nav {
+  /* Position & size */
+  position: fixed !important;
+  top: 24px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 48px) !important;
+
+  /* Shape */
+  height: 64px !important;
+  border-radius: 12px !important;
+  padding: 8px 16px 8px 8px !important;
+  gap: 0 !important; /* gaps handled by inner spacing */
+
+  /* Surface */
+  background: rgba(39, 39, 39, 0.25) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  /* Layout */
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  color: #FCFCFC !important;
+  transition: background 0.25s ease !important;
+  z-index: 999 !important;
+}
+
+/* Scrolled state: same shape, slightly more opaque */
+#nav.scrolled {
+  background: rgba(39, 39, 39, 0.72) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: none !important;
+  box-shadow: none !important;
+  top: 24px !important;
+  border-radius: 12px !important;
+  padding: 8px 16px 8px 8px !important;
+  height: 64px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. BRAND LINK
+───────────────────────────────────────────────────────────── */
+.nav-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 48px !important;
+  padding: 8px !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+/* White circle icon 32×32 */
+.nav-brand-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  flex-shrink: 0 !important;
+}
+.nav-brand-icon svg {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+/* Wordmark */
+.nav-brand-name {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 22px !important;
+  letter-spacing: -0.2px !important;
+  color: #FCFCFC !important;
+  white-space: nowrap !important;
+}
+
+/* Legacy .nav-logo used in some old rules — hide it */
+.nav-logo {
+  display: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. DIVIDER
+───────────────────────────────────────────────────────────── */
+.nav-divider {
+  display: block !important;
+  width: 1px !important;
+  height: 24px !important;
+  background: rgba(255, 255, 255, 0.35) !important;
+  flex-shrink: 0 !important;
+  margin: 0 32px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. INLINE DESKTOP LINKS
+───────────────────────────────────────────────────────────── */
+.nav-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.nav-link,
+.nav-links a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 48px !important;
+  padding: 0 24px !important;
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 17.6px !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;    /* titlecase: written as "Home / About / Contact" */
+  color: #FCFCFD !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  /* Keep existing rolling-hover bsl-t animation intact via overflow */
+  overflow: hidden !important;
+  position: relative !important;
+  transition: color 0.2s !important;
+}
+
+/* bsl-t rolling hover — preserve the existing mechanism */
+.nav-link .bsl-t,
+.nav-links a .bsl-t {
+  display: block !important;
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 17.6px !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  color: inherit !important;
+  transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1) !important;
+}
+.nav-link:hover .bsl-t:not(.dup),
+.nav-links a:hover .bsl-t:not(.dup) {
+  transform: translateY(-102%) !important;
+}
+.nav-link:hover .bsl-t.dup,
+.nav-links a:hover .bsl-t.dup {
+  transform: translateY(0) !important;
+}
+.nav-link .bsl-t.dup,
+.nav-links a .bsl-t.dup {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  text-align: center !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. HIDE DESKTOP CTA & SHOW ONLY MOBILE HAMBURGER
+───────────────────────────────────────────────────────────── */
+/* No Apply CTA on desktop per spec */
+#nav .nav-cta {
+  display: none !important;
+}
+
+/* Hamburger: mobile only */
+.nav-mobile-only {
+  display: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. TABLET / MOBILE  (≤ 760px)
+───────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  #nav,
+  #nav.scrolled {
+    top: 16px !important;
+    padding: 8px 12px 8px 8px !important;
+    height: 56px !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+
+  /* Hide divider + inline links on mobile */
+  .nav-divider { display: none !important; }
+  .nav-links    { display: none !important; }
+
+  /* Show hamburger */
+  .nav-mobile-only {
+    display: flex !important;
+    margin-left: auto !important;
+  }
+
+  /* Wordmark slightly smaller */
+  .nav-brand-name {
+    font-size: 16px !important;
+  }
+}
+
+/* Narrow phones: 390px fits brand + hamburger */
+@media (max-width: 390px) {
+  #nav,
+  #nav.scrolled {
+    padding: 8px 8px 8px 8px !important;
+  }
+  .nav-brand-name {
+    font-size: 14px !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. FOCUS STYLES
+───────────────────────────────────────────────────────────── */
+.nav-brand:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--orange, #FF4D23) !important;
+  outline-offset: 4px !important;
+  border-radius: 4px !important;
+}
