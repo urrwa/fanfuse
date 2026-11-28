@@ -910,11 +910,12 @@ footer {
 }
 
 /* ── Cinematic contained-to-widescreen video frame ── */
+/* width and border-radius are set by JS RAF — no !important so inline styles win */
 .showcase-cinematic-wrap {
   position: relative !important;
-  width: 72% !important;
+  width: 72%;           /* JS overrides this via el.style.width */
   margin: 0 auto 48px !important;
-  border-radius: 20px !important;
+  border-radius: 20px;  /* JS overrides this via el.style.borderRadius */
   overflow: hidden !important;
   aspect-ratio: 16 / 9 !important;
   background: #050505 !important;
@@ -951,10 +952,19 @@ footer {
   color: rgba(237,232,224,0.6) !important;
   pointer-events: none !important;
 }
+/* Mobile starting values — no !important so JS inline styles still win */
 @media (max-width: 700px) {
   .showcase-cinematic-wrap {
-    width: 94% !important;
-    border-radius: 12px !important;
+    width: 94%;
+    border-radius: 12px;
+  }
+}
+
+/* Reduced-motion: JS skips RAF, so CSS must set final expanded state */
+@media (prefers-reduced-motion: reduce) {
+  .showcase-cinematic-wrap {
+    width: 100% !important;
+    border-radius: 6px !important;
   }
 }
 
