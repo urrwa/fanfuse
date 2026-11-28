@@ -124,6 +124,8 @@
     var cloneCards = []
     var active = false
     var dragging = false
+    var didDrag = false       // true once pointer moved >6px — suppresses post-drag click
+    var pendingPointerId = null
     var dragStartX = 0
     var dragStartAngle = 0
 
@@ -172,21 +174,27 @@
         ov.appendChild(nm)
         clone.appendChild(ov)
 
-        clone.addEventListener('click', function () {
+        clone.addEventListener('click', function (e) {
+          // If pointer was dragged, suppress this click entirely
+          if (didDrag) { e.stopPropagation(); return }
+
           var idx = parseInt(clone.dataset.orbitIndex, 10)
+          var spotName = orig.dataset.spotName || ''
+
+          // Check whether this card is visually the front card
           var diff = idx * STEP - currentAngle
           while (diff > 180) diff -= 360
           while (diff < -180) diff += 360
-          // Front card: angle within half a step — open the player directly
-          if (Math.abs(diff) < STEP * 0.55) {
-            var orig2 = origCards[idx]
-            if (orig2) {
-              // Dispatch a real pointer-driven click so the player's delegated
-              // event listener fires correctly regardless of display state
-              orig2.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
-            }
+
+          if (Math.abs(diff) < STEP * 0.6) {
+            // Front card — open the player for this destination directly
+            // Resolve via data-spot-name (most reliable) then fall back to index
+            var target = spotName
+              ? document.querySelector('.spot-film[data-spot-name="' + spotName + '"]')
+              : origCards[idx]
+            if (target) target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
           } else {
-            // Not front yet — snap to it; player opens on the next click
+            // Not front yet — snap to it; next click opens the player
             targetAngle = currentAngle + diff
           }
         })
@@ -233,20 +241,32 @@
     }
 
     function onPD (e) {
+      // Don't capture yet — wait for real drag movement so button clicks work
       dragging = true
+      didDrag = false
+      pendingPointerId = e.pointerId
       dragStartX = e.clientX
       dragStartAngle = targetAngle
-      try { wrap.setPointerCapture(e.pointerId) } catch (ex) {}
-      e.preventDefault()
+      // Do NOT call setPointerCapture or preventDefault here
     }
     function onPM (e) {
       if (!dragging) return
-      targetAngle = dragStartAngle - (e.clientX - dragStartX) * 0.42
+      var dx = e.clientX - dragStartX
+      if (!didDrag && Math.abs(dx) > 6) {
+        // Crossed drag threshold — now capture and prevent further clicks
+        didDrag = true
+        try { wrap.setPointerCapture(pendingPointerId) } catch (ex) {}
+      }
+      if (didDrag) {
+        targetAngle = dragStartAngle - dx * 0.42
+      }
     }
     function onPU () {
       if (!dragging) return
       dragging = false
-      snapNearest()
+      if (didDrag) snapNearest()
+      // didDrag stays true until after any click event that follows pointerup fires
+      requestAnimationFrame(function () { didDrag = false })
     }
     function onKey (e) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { targetAngle -= STEP; e.preventDefault() }

@@ -656,24 +656,20 @@ footer {
   perspective: 1200px !important;
 }
 
-/* Individual orbit cards */
+/* Individual orbit cards — position/size/pointer-events all set by JS */
 .orbit-card {
   position: absolute !important;
-  width: 200px !important;
-  height: 270px !important;
-  left: 50% !important;
-  top: 50% !important;
-  margin-left: -100px !important;
-  margin-top: -135px !important;
+  /* width/height/left/top set per-frame by positionCards() */
+  /* margin: 0 — JS uses translate(-50%,…) for centering, no CSS margins */
+  margin: 0 !important;
   border-radius: 6px !important;
   overflow: hidden !important;
   cursor: pointer !important;
   will-change: transform, opacity !important;
   transition: box-shadow 0.3s !important;
-  /* opacity/transform driven by JS */
   flex-shrink: 0 !important;
   border: 1px solid var(--r-border) !important;
-  pointer-events: auto !important;
+  /* pointer-events intentionally NOT set here — JS sets per-frame based on z-depth */
 }
 
 .orbit-card:focus-visible {
