@@ -549,7 +549,8 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <noscript><style>.reveal,.reveal-scale,.curtain{opacity:1!important;transform:none!important}.fa{max-height:none!important}.ftog{display:none}.bg-vid-wrap{background-image:url(fast-hero-models-sea-poster-v4.webp)!important}#services{height:auto!important}#services .services-pin{position:relative;top:auto}#services .services-scene{height:auto;min-height:0;overflow:visible}@media(max-width:600px){.bg-vid-wrap{background-image:url(fast-hero-models-sea-mobile-poster-v4.webp)!important}}</style></noscript>
 <link rel="stylesheet" href="studio-plum-gold.css?v=warm-brown-v1">
 <link rel="stylesheet" href="studio-hero-opening.css?v=62b3db7a85">
-<link rel="stylesheet" href="studio-redesign.css?v=redesign-v9">
+<link rel="stylesheet" href="studio-redesign.css?v=redesign-v10">
+<link rel="stylesheet" href="studio-hero-split.css?v=split-v1">
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
@@ -616,24 +617,82 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 
 <!-- ── 1. HERO ── -->
 <div class="hero-opening">
-<div class="bg-fade" aria-hidden="true"></div>
-<section id="hero">
-  <div class="hero-top">
-    <p class="hero-label">Cinematic Travel Production</p>
-    <div class="hero-top-right">
-      <p class="hero-desc">Cinematic travel content. A stronger personal brand. Paid partnerships that take you further.</p>
-      <a href="#cta" class="hero-cta" style="margin-left:auto;display:inline-flex">
-        <span class="hero-cta-label">Explore your next chapter</span>
-        <span class="hero-cta-arr"><span class="hero-cta-arr-glyph" aria-hidden="true">↗</span></span>
-      </a>
+<section id="hero" aria-label="Fanfuse Studios — hero">
+
+  <!-- LEFT: auto-cycling portrait photos -->
+  <div class="hero-photo-panel" aria-hidden="true">
+    <div class="hero-photo-slide active" data-index="0">
+      <img src="fast-process-test-shoot.webp" alt="" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-photo-slide" data-index="1">
+      <img src="fast-process-strategy.webp" alt="" loading="lazy">
+    </div>
+    <div class="hero-photo-slide" data-index="2">
+      <img src="fast-process-production.webp" alt="" loading="lazy">
+    </div>
+    <div class="hero-photo-slide" data-index="3">
+      <img src="fast-process-apply.webp" alt="" loading="lazy">
+    </div>
+    <!-- Dot indicators -->
+    <div class="hero-photo-dots" role="group" aria-label="Photo gallery navigation">
+      <button class="hero-photo-dot active" data-slide="0" aria-label="Photo 1"></button>
+      <button class="hero-photo-dot" data-slide="1" aria-label="Photo 2"></button>
+      <button class="hero-photo-dot" data-slide="2" aria-label="Photo 3"></button>
+      <button class="hero-photo-dot" data-slide="3" aria-label="Photo 4"></button>
     </div>
   </div>
-  <div class="hero-bottom">
-    <h1 class="hero-headline">Travel the world.<br>Build something <em>real.</em></h1>
-    <p class="hero-scroll-hint">Scroll to explore</p>
+
+  <!-- RIGHT: brand + tagline text -->
+  <div class="hero-text-panel">
+    <!-- top-right mini cta -->
+    <a href="#cta" class="hero-text-panel-cta" aria-label="Apply to Fanfuse Studios">Apply now ↗</a>
+
+    <p class="hero-split-eyebrow">Cinematic Travel Production</p>
+
+    <h1 class="hero-split-tagline">
+      <span class="solid-line">Real craft<span class="orange-dot">.</span></span>
+      <span class="italic-line">Real people.</span>
+      <span class="solid-line">Real results<span class="orange-dot">.</span></span>
+    </h1>
+
+    <p class="hero-split-body">Cinematic travel content. A stronger personal brand. Paid partnerships that take you further — built for women creators ready for their next chapter.</p>
+
+    <a href="#cta" class="hero-split-btn">
+      <span class="hero-split-btn-label">Explore your chapter</span>
+      <span class="hero-split-btn-arr" aria-hidden="true">↗</span>
+    </a>
+
+    <p class="hero-split-scroll-hint" aria-hidden="true">Scroll to explore</p>
   </div>
-<button class="hero-motion-toggle" type="button" aria-label="Pause background video" hidden>Pause film</button>
+
 </section>
+
+<!-- SCROLL-REVEAL VIDEO — existing hero video appears full-width below hero -->
+<div class="hero-video-reveal" id="heroVideoReveal">
+  <div class="hero-video-reveal-inner">
+    <video
+      class="hero-reveal-video"
+      id="heroRevealVid"
+      muted
+      loop
+      playsinline
+      preload="none"
+      data-desktop-src="fast-hero-models-sea-desktop-v4.mp4"
+      data-mobile-src="fast-hero-models-sea-mobile-v4.mp4"
+      poster="fast-hero-models-sea-poster-v4.webp"
+      aria-label="Fanfuse Studios cinematic reel"
+    ></video>
+    <div class="hero-reveal-scrim" aria-hidden="true"></div>
+
+    <!-- Large text overlay on video -->
+    <div class="hero-video-text">
+      <h2 class="hero-video-headline">For creators ready for <em>bigger</em> stages.</h2>
+      <p class="hero-video-sub">We produce cinematic content, sharpen your positioning and open doors to partnerships that match your ambitions.</p>
+    </div>
+
+    <button class="hero-reveal-pause" type="button" aria-label="Pause video" hidden>Pause film</button>
+  </div>
+</div>
 
 <!-- ── 2. STATS ── -->
 <section id="stats" class="section-dark" aria-label="The Fanfuse approach"><div class="stats-grid">
@@ -1858,6 +1917,98 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <script id="studio-review-behavior" src="studio-review.js?v=20261120-motion1"></script>
 <script src="studio-creator-life.js?v=9fdb8b2622" defer></script>
 <script src="studio-interactions.js?v=redesign-v8" defer></script>
+
+<script id="hero-split-behavior">
+(function(){
+  'use strict';
+
+  /* ── PHOTO SLIDER ── */
+  var slides = document.querySelectorAll('.hero-photo-slide');
+  var dots   = document.querySelectorAll('.hero-photo-dot');
+  var current = 0;
+  var timer;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  function next() { goTo(current + 1); }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(next, 3800);
+  }
+
+  if (slides.length > 1) {
+    startTimer();
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        goTo(parseInt(this.getAttribute('data-slide'), 10));
+        startTimer();
+      });
+    });
+    // Pause on hover
+    var photoPanel = document.querySelector('.hero-photo-panel');
+    if (photoPanel) {
+      photoPanel.addEventListener('mouseenter', function() { clearInterval(timer); });
+      photoPanel.addEventListener('mouseleave', startTimer);
+    }
+  }
+
+  /* ── REVEAL VIDEO ── */
+  var revealSection = document.getElementById('heroVideoReveal');
+  var revealVid = document.getElementById('heroRevealVid');
+  var revealPause = document.querySelector('.hero-reveal-pause');
+  var vidLoaded = false;
+
+  function loadRevealVideo() {
+    if (vidLoaded || !revealVid) return;
+    vidLoaded = true;
+    var isMobile = window.matchMedia('(max-width:600px)').matches;
+    var src = isMobile
+      ? (revealVid.getAttribute('data-mobile-src') || revealVid.getAttribute('data-desktop-src'))
+      : revealVid.getAttribute('data-desktop-src');
+    if (src) {
+      revealVid.src = src;
+      revealVid.load();
+      revealVid.play().catch(function(){});
+      if (revealPause) revealPause.removeAttribute('hidden');
+    }
+  }
+
+  // Load video when reveal section enters viewport
+  if (revealSection && 'IntersectionObserver' in window) {
+    var revealObs = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting) {
+        loadRevealVideo();
+        revealObs.disconnect();
+      }
+    }, { threshold: 0.1 });
+    revealObs.observe(revealSection);
+  }
+
+  // Pause button
+  if (revealPause && revealVid) {
+    var revealPaused = false;
+    revealPause.addEventListener('click', function() {
+      if (revealPaused) {
+        revealVid.play().catch(function(){});
+        revealPause.textContent = 'Pause film';
+        revealPaused = false;
+      } else {
+        revealVid.pause();
+        revealPause.textContent = 'Play film';
+        revealPaused = true;
+      }
+    });
+  }
+
+})();
+</script>
 </body>
 </html>
 
