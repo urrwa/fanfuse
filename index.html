@@ -658,6 +658,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 #nav.nav-morph .nav-divider{background:rgba(255,243,176,.35)!important}
 #nav.nav-morph .nav-morph-toggle::before{background:#fff3b0}
 </style>
+<link rel="stylesheet" href="studio-footer-reveal.css?v=footer-reveal-v1">
 </head>
 <body>
 <a class="skip-link" href="#stats">Skip to content</a>
@@ -1144,20 +1145,27 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 
 
 <!-- ── FOOTER ── -->
-<footer id="studio-footer" class="studio-footer" aria-label="Fanfuse Studios contact and navigation">
-  <div class="footer-scene-shade" aria-hidden="true"></div>
-  <section id="cta" class="footer-invitation" aria-labelledby="footer-invitation-title">
-    <h2 id="footer-invitation-title">Ready for your<br><em>next chapter?</em></h2>
-    <p class="footer-invitation-copy">Bring your personality. We'll bring the vision, the production and a world of possibilities.</p>
-    <a class="footer-apply" href="https://fanfuse.ai/apply"><span>Apply to Fanfuse</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-  </section>
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a class="footer-wordmark" href="#hero" aria-label="Fanfuse Studios home">Fanfuse <span>Studios</span></a>
-      <p>Cinematic travel content.<br>A personal brand that feels like you.<br>Your next chapter, thoughtfully made.</p>
-      <span class="footer-location">Fully remote. Creating worldwide.</span>
+<div id="studio-footer" class="studio-footer-reveal">
+  <section id="cta" class="footer-photo-cta" aria-labelledby="footer-invitation-title">
+    <picture class="footer-photo">
+      <img src="hero-cinematic-studio.webp" srcset="hero-cinematic-studio-640w.webp 640w, hero-cinematic-studio.webp 1122w" sizes="100vw" width="1122" height="1402" alt="A cinema camera and crew preparing a warmly lit production studio" loading="lazy" decoding="async">
+    </picture>
+    <div class="footer-photo-veil" aria-hidden="true"></div>
+    <div class="footer-photo-copy">
+      <p class="footer-photo-eyebrow">Work with us</p>
+      <h2 id="footer-invitation-title" class="footer-photo-title">Ready for your<br>next chapter?</h2>
+      <p class="footer-photo-description">Bring your personality. We'll bring the vision, the production and a world of possibilities.</p>
+      <a class="footer-photo-apply" href="https://fanfuse.ai/apply"><span>Apply to Fanfuse</span><span aria-hidden="true">&#8599;</span></a>
     </div>
-    <nav class="footer-column" aria-label="Explore Fanfuse">
+  </section>
+  <footer class="reveal-footer-base" aria-label="Fanfuse Studios contact and navigation">
+  <div class="reveal-footer-main">
+    <div class="reveal-footer-brand">
+      <a class="reveal-footer-wordmark" href="#hero" aria-label="Fanfuse Studios home">Fanfuse <span>Studios</span></a>
+      <p>Cinematic travel content.<br>A personal brand that feels like you.<br>Your next chapter, thoughtfully made.</p>
+      <span class="reveal-footer-location">Fully remote. Creating worldwide.</span>
+    </div>
+    <nav class="reveal-footer-column" aria-label="Explore Fanfuse">
       <h3>Explore</h3>
       <a href="#stats">The studio</a>
       <a href="#services">What we do</a>
@@ -1165,32 +1173,33 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
       <a href="#tiers">Creator tiers</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <nav class="footer-column" aria-label="Featured destinations">
+    <nav class="reveal-footer-column" aria-label="Featured destinations">
       <h3>Destinations</h3>
       <a href="film-dubai.mp4" data-footer-spot="Dubai">Dubai</a>
       <a href="film-bali.mp4" data-footer-spot="Bali">Bali</a>
       <a href="film-marbella.mp4" data-footer-spot="Marbella">Marbella</a>
       <a href="film-ibiza.mp4" data-footer-spot="Ibiza">Ibiza</a>
     </nav>
-    <div class="footer-column footer-contact">
+    <div class="reveal-footer-column reveal-footer-contact">
       <h3>Let's connect</h3>
       <a href="mailto:fanfusestudios@gmail.com">fanfusestudios@gmail.com</a>
       <a href="mailto:fanfusestudios@gmail.com?subject=Fanfuse%20strategy%20call%20request">Request a call</a>
       <a href="https://fanfuse.ai/apply">Apply to the studio</a>
     </div>
-    <nav class="footer-column" aria-label="Follow Fanfuse">
+    <nav class="reveal-footer-column" aria-label="Follow Fanfuse">
       <h3>Follow along</h3>
       <a href="https://www.instagram.com/fanfuse1/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="https://www.instagram.com/lumeavoyage/" target="_blank" rel="noopener noreferrer">Lumea Voyage</a>
-      <span class="footer-partner-note">Production partner</span>
+      <span class="reveal-footer-partner-note">Production partner</span>
     </nav>
   </div>
-  <div class="footer-bottom">
+  <div class="reveal-footer-bottom">
     <p>© 2026 Fanfuse Studios. All rights reserved.</p>
     <div><a href="mailto:fanfusestudios@gmail.com?subject=Privacy%20enquiry">Privacy enquiries</a><a href="#hero">Back to top</a></div>
   </div>
-  <p class="footer-media-note">Images and films from the featured destination collection.</p>
-</footer>
+  <p class="reveal-footer-media-note">Images and films from the featured destination collection.</p>
+  </footer>
+</div>
 
 </div><!-- end page-wrap -->
 
@@ -1478,6 +1487,7 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
 <script src="studio-scroll-flow.js?v=continuous-v2" defer></script>
 <script src="studio-approach.js?v=approach-v1" defer></script>
 <script src="studio-possibility.js?v=portrait-v1" defer></script>
+<script src="studio-footer-reveal.js?v=footer-reveal-v1" defer></script>
 </body>
 </html>
 
