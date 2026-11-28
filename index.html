@@ -566,6 +566,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 #problem::after{background:linear-gradient(to bottom,transparent,var(--studio-page-bg))!important}
 #studio-footer::before{background-color:var(--studio-page-bg)!important}
 </style>
+<link rel="stylesheet" href="studio-possibility.css?v=portrait-v1">
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
@@ -749,31 +750,31 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </section>
 
 <!-- ── 3. PROBLEM ── -->
-<section id="problem" class="section-dark">
-  <div class="section-inner">
-    <p class="eyebrow reveal">The possibility</p>
-    <div class="prob-layout">
-      <div class="refresh-problem-intro">
-        <h2 class="display-heading curtain-wrap"><span class="curtain">Your talent.<br><em>A bigger stage.</em></span></h2>
-        <p class="body-copy reveal" style="max-width:420px;margin-top:28px">You bring the personality. We bring the production, direction and connections to help your content go further.</p>
-      </div>
-      <div class="prob-cards">
-        <div class="prob-card reveal">
-          <span class="prob-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg></span>
-          <div class="prob-title">Cinematic production</div>
-          <p class="prob-desc">A professional crew turns your ideas into beautifully finished content.</p>
-        </div>
-        <div class="prob-card reveal" style="transition-delay:0.1s">
-          <span class="prob-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
-          <div class="prob-title">A personal brand</div>
-          <p class="prob-desc">Positioning and creative direction that feel unmistakably like you.</p>
-        </div>
-        <div class="prob-card reveal" style="transition-delay:0.2s">
-          <span class="prob-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10 14 4-4M8 16l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 2 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg></span>
-          <div class="prob-title">Meaningful partnerships</div>
-          <p class="prob-desc">The right introductions, with support to turn interest into opportunity.</p>
-        </div>
-      </div>
+<section id="problem" class="possibility-portrait" aria-labelledby="possibility-heading">
+  <div class="possibility-backdrop" aria-hidden="true">
+    <img class="possibility-photo" src="possibility-portrait-v1.webp" srcset="possibility-portrait-v1-640w.webp 640w, possibility-portrait-v1.webp 1086w" sizes="200vw" width="1086" height="1448" alt="" loading="lazy" decoding="async">
+    <div class="possibility-shade"></div>
+  </div>
+  <div class="possibility-content">
+    <header class="possibility-title-stage">
+      <p class="possibility-eyebrow">The possibility</p>
+      <h2 class="possibility-heading" id="possibility-heading"><span>Your</span><span>talent.</span><em>A bigger stage.</em></h2>
+      <p class="possibility-intro">You bring the personality. We bring the production, direction and connections to help your content go further.</p>
+    </header>
+    <div class="possibility-panels" aria-label="What we bring to your next chapter">
+      <article class="possibility-panel possibility-production">
+        <img class="possibility-panel-photo" src="approach-create-v1.webp" srcset="approach-create-v1-640w.webp 640w, approach-create-v1.webp 1122w" sizes="(max-width:760px) calc(100vw - 36px), 33vw" width="1122" height="1402" alt="A professional cinematographer filming a creator on a Mediterranean terrace" loading="lazy" decoding="async">
+        <div class="possibility-production-copy"><h3>Cinematic<em>production.</em></h3><p>A professional crew turns your ideas into beautifully finished content.</p></div>
+      </article>
+      <article class="possibility-panel possibility-identity">
+        <div class="possibility-identity-heading"><span class="possibility-panel-kicker">Unmistakably you</span><h3>A personal<em>brand.</em></h3></div>
+        <span class="possibility-brand-symbol" aria-hidden="true">F</span>
+        <p>Positioning and creative direction that feel unmistakably like you.</p>
+      </article>
+      <article class="possibility-panel possibility-partnerships">
+        <div class="possibility-partnerships-copy"><h3>Meaningful<br>partnerships.</h3><p>The right introductions, with support to turn interest into opportunity.</p></div>
+        <div class="possibility-partnerships-photo"><img class="possibility-panel-photo" src="approach-connect-v1.webp" srcset="approach-connect-v1-640w.webp 640w, approach-connect-v1.webp 1122w" sizes="(max-width:760px) calc(100vw - 36px), 33vw" width="1122" height="1402" alt="A creator and brand representative shaking hands during a campaign meeting" loading="lazy" decoding="async"></div>
+      </article>
     </div>
   </div>
 </section>
@@ -2018,6 +2019,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </script>
 <script src="studio-scroll-flow.js?v=continuous-v2" defer></script>
 <script src="studio-approach.js?v=approach-v1" defer></script>
+<script src="studio-possibility.js?v=portrait-v1" defer></script>
 </body>
 </html>
 
