@@ -60,9 +60,13 @@ body {
 section:not(#hero),
 .section-dark:not(#hero),
 .section-inner,
-.page-wrap,
 footer {
   background: var(--r-bg) !important;
+}
+
+/* page-wrap must stay transparent so the fixed video shows through hero */
+.page-wrap {
+  background: transparent !important;
 }
 
 /* Hero must stay transparent so the fixed background video shows through */
@@ -895,10 +899,59 @@ footer {
 }
 
 /* ═══════════════════════════════════════════════
-   3. SHOWCASE — LxL cinematic expand on hover
+   3. SHOWCASE — scroll-driven cinematic frame + film buttons
 ═══════════════════════════════════════════════ */
 #showcase {
   background: var(--r-bg) !important;
+}
+
+/* ── Cinematic contained-to-widescreen video frame ── */
+.showcase-cinematic-wrap {
+  position: relative !important;
+  width: 72% !important;
+  margin: 0 auto 48px !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  aspect-ratio: 16 / 9 !important;
+  background: #050505 !important;
+  will-change: width, border-radius !important;
+  transition: none !important; /* driven by RAF in JS */
+  box-shadow: 0 8px 48px rgba(0,0,0,0.6) !important;
+}
+.showcase-cinematic-video {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+.showcase-cinematic-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(11,10,9,0.72) 100%
+  ) !important;
+  pointer-events: none !important;
+}
+.showcase-cinematic-label {
+  position: absolute !important;
+  bottom: 20px !important;
+  left: 24px !important;
+  font-family: 'Syne', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: rgba(237,232,224,0.6) !important;
+  pointer-events: none !important;
+}
+@media (max-width: 700px) {
+  .showcase-cinematic-wrap {
+    width: 94% !important;
+    border-radius: 12px !important;
+  }
 }
 
 /* When showcase-expand-ready is added by JS, enable transitions */

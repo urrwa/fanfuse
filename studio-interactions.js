@@ -293,6 +293,9 @@
   function initShowcaseExpand () {
     var section = document.querySelector('#showcase')
     if (!section) return
+    var cinematicWrap = section.querySelector('#showcase-cinematic')
+    var cinematicVideo = cinematicWrap ? cinematicWrap.querySelector('.showcase-cinematic-video') : null
+    var cinematicLabel = cinematicWrap ? cinematicWrap.querySelector('.showcase-cinematic-label') : null
     var grid = section.querySelector('.film-grid')
     var cards = Array.from(section.querySelectorAll('.film-card'))
     if (!grid || cards.length < 2) return
@@ -301,53 +304,63 @@
 
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // ── Scroll-driven cinematic frame ──
-    // The entire grid starts contained (max-width narrower, border-radius larger)
-    // and expands outward as the section scrolls into view.
-    if (!prefersReduced) {
-      grid.style.willChange = 'transform, border-radius, box-shadow'
-
+    // ── Scroll-driven cinematic video frame ──
+    // Frame starts contained (72% wide, border-radius 20px)
+    // and expands to full width (100%) with radius → 6px as section scrolls in.
+    if (cinematicWrap && !prefersReduced) {
       function updateCinematic () {
         var p = scrollProgress(section, 0.9)
-        // 0 → 0.15: grid appears contained (narrow, rounded)
-        // 0.15 → 0.7: expands to full cinematic width
         var t = Math.min(1, Math.max(0, (p - 0.08) / 0.55))
 
+        // Width: 72% → 100%
+        var pct = 72 + t * 28
         // Border radius: 20px → 6px
         var radius = 20 - t * 14
-        // Scale: 0.88 → 1.0
-        var scale = 0.88 + t * 0.12
-        // Shadow: contained → diffused cinematic
-        var shadowSpread = Math.round(t * 40)
-        var shadowAlpha = (0.5 - t * 0.25).toFixed(2)
 
-        grid.style.borderRadius = radius.toFixed(1) + 'px'
-        grid.style.transform = 'scale(' + scale.toFixed(3) + ')'
-        grid.style.boxShadow = '0 ' + shadowSpread + 'px ' + (shadowSpread * 2) + 'px rgba(0,0,0,' + shadowAlpha + ')'
+        cinematicWrap.style.width = pct.toFixed(1) + '%'
+        cinematicWrap.style.borderRadius = radius.toFixed(1) + 'px'
       }
-
       addRAF(updateCinematic)
+    } else if (cinematicWrap && prefersReduced) {
+      // Static: fully expanded for reduced-motion users
+      cinematicWrap.style.width = '100%'
+      cinematicWrap.style.borderRadius = '6px'
     }
 
-    // ── Individual card: hover to expand, click to open player ──
-    cards.forEach(function (card) {
-      // Add play icon if missing (HTML already has .film-play but guard anyway)
-      if (!card.querySelector('.film-play')) {
-        var pl = document.createElement('span')
-        pl.className = 'film-play'
-        pl.setAttribute('aria-hidden', 'true')
-        pl.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 2.5l9 5.5-9 5.5V2.5z" fill="currentColor"/></svg>'
-        card.appendChild(pl)
+    // ── Sync cinematic video src to hovered/active film card ──
+    // Map spot names to local video files via existing spot-film buttons
+    function getLocalSrc (spotName) {
+      var btn = document.querySelector('.spot-film[data-spot-name="' + spotName + '"]')
+      return btn ? (btn.dataset.localSrc || '') : ''
+    }
+
+    function setCinematicSpot (spotName) {
+      if (!cinematicVideo) return
+      var src = getLocalSrc(spotName)
+      if (src && cinematicVideo.getAttribute('src') !== src) {
+        cinematicVideo.setAttribute('src', src)
+        cinematicVideo.load()
+        cinematicVideo.play().catch(function () {})
       }
+      if (cinematicLabel) {
+        cinematicLabel.textContent = spotName + ' · showreel'
+      }
+    }
+
+    // ── Individual card: hover to preview in cinematic frame, click to open player ──
+    cards.forEach(function (card) {
+      var spotName = card.dataset.filmSpot || ''
 
       card.addEventListener('mouseenter', function () {
         cards.forEach(function (c) { c.classList.remove('film-expanded') })
         card.classList.add('film-expanded')
+        if (spotName) setCinematicSpot(spotName)
       })
 
       card.addEventListener('focus', function () {
         cards.forEach(function (c) { c.classList.remove('film-expanded') })
         card.classList.add('film-expanded')
+        if (spotName) setCinematicSpot(spotName)
       })
 
       card.addEventListener('mouseleave', function () {
@@ -358,7 +371,6 @@
 
       // Click → open player via existing spot-film button
       card.addEventListener('click', function (e) {
-        var spotName = card.dataset.filmSpot || ''
         var target = document.querySelector('.spot-film[data-spot-name="' + spotName + '"]')
         if (target) {
           e.stopPropagation()
