@@ -549,7 +549,7 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <noscript><style>.reveal,.reveal-scale,.curtain{opacity:1!important;transform:none!important}.fa{max-height:none!important}.ftog{display:none}.bg-vid-wrap{background-image:url(fast-hero-models-sea-poster-v4.webp)!important}#services{height:auto!important}#services .services-pin{position:relative;top:auto}#services .services-scene{height:auto;min-height:0;overflow:visible}@media(max-width:600px){.bg-vid-wrap{background-image:url(fast-hero-models-sea-mobile-poster-v4.webp)!important}}</style></noscript>
 <link rel="stylesheet" href="studio-plum-gold.css?v=36d5592604">
 <link rel="stylesheet" href="studio-hero-opening.css?v=62b3db7a85">
-<link rel="stylesheet" href="studio-redesign.css?v=redesign-v7">
+<link rel="stylesheet" href="studio-redesign.css?v=redesign-v8">
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
@@ -562,11 +562,27 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 
 <!-- NAV -->
 <nav id="nav" aria-label="Primary navigation">
-  <a href="#hero" class="nav-logo">Fanfuse Studios</a>
-  <div class="nav-actions">
-    <a href="#cta" class="nav-cta">Apply now</a>
-    <button class="nav-menu" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-overlay" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
-  </div>
+  <!-- Brand link -->
+  <a href="#hero" class="nav-brand" aria-label="Fanfuse Studios — home">
+    <span class="nav-brand-icon" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="16" fill="#fff"/>
+        <path d="M10 11h7v2h-5v2.5h4v2h-4V21h-2V11z" fill="#0B0A09"/>
+        <circle cx="20.5" cy="11.5" r="1.5" fill="#0B0A09"/>
+      </svg>
+    </span>
+    <span class="nav-brand-name">Fanfuse Studios</span>
+  </a>
+  <!-- Vertical divider -->
+  <span class="nav-divider" aria-hidden="true"></span>
+  <!-- Desktop inline links -->
+  <ul class="nav-links" role="list">
+    <li><a class="nav-link" href="#hero"><span class="bsl-t">Home</span><span class="bsl-t dup" aria-hidden="true">Home</span></a></li>
+    <li><a class="nav-link" href="#about"><span class="bsl-t">About</span><span class="bsl-t dup" aria-hidden="true">About</span></a></li>
+    <li><a class="nav-link" href="#cta"><span class="bsl-t">Contact</span><span class="bsl-t dup" aria-hidden="true">Contact</span></a></li>
+  </ul>
+  <!-- Mobile hamburger (hidden on desktop) -->
+  <button class="nav-menu nav-mobile-only" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-overlay" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </nav>
 
 <dialog class="nav-overlay" id="nav-overlay" aria-label="Fanfuse Studios navigation">
@@ -1841,7 +1857,7 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 </script>
 <script id="studio-review-behavior" src="studio-review.js?v=20261120-motion1"></script>
 <script src="studio-creator-life.js?v=9fdb8b2622" defer></script>
-<script src="studio-interactions.js?v=redesign-v7" defer></script>
+<script src="studio-interactions.js?v=redesign-v8" defer></script>
 </body>
 </html>
 

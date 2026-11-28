@@ -92,38 +92,87 @@ footer {
 }
 
 /* ═══════════════════════════════════════════════
-   NAV — FLOATING PILL (compact, lighter weight)
+   NAV — FLOATING GLASS CARD (reference: iamcasetelliano.framer.website)
 ═══════════════════════════════════════════════ */
+
+/* ── Container ── */
 #nav {
   position: fixed !important;
-  top: 18px !important;
+  top: 24px !important;
   left: 50% !important;
   right: auto !important;
   transform: translateX(-50%) !important;
-  width: min(900px, calc(100vw - 40px)) !important;
-  height: 50px !important;
-  padding: 0 24px !important;
+  /* Width is content-driven; min keeps brand + 3 links readable */
+  width: auto !important;
+  min-width: min(530px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  height: 64px !important;
+  padding: 8px 16px 8px 8px !important;
+  gap: 16px !important;
   display: flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  background: var(--r-pill-bg) !important;
-  backdrop-filter: blur(20px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
-  border: 1px solid var(--r-pill-border) !important;
-  border-radius: 100px !important;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.5), inset 0 0 0 0.5px rgba(255,255,255,0.04) !important;
-  transition: background 0.3s var(--r-out), top 0.3s var(--r-out), box-shadow 0.3s var(--r-out) !important;
+  justify-content: flex-start !important;
+  background: rgba(39,39,39,0.25) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transition: background 0.3s, top 0.3s !important;
   z-index: 100 !important;
 }
 
 #nav.scrolled {
-  background: rgba(10,8,6,0.92) !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  top: 12px !important;
-  box-shadow: 0 4px 28px rgba(0,0,0,0.6), inset 0 0 0 0.5px rgba(255,255,255,0.06) !important;
+  background: rgba(20,18,15,0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  top: 16px !important;
 }
 
+/* ── Brand link (icon + wordmark) ── */
+.nav-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 48px !important;
+  padding: 8px !important;
+  text-decoration: none !important;
+  color: #FCFCFC !important;
+  flex-shrink: 0 !important;
+  border-radius: 8px !important;
+}
+.nav-brand:focus-visible {
+  outline: 2px solid #FCFCFC !important;
+  outline-offset: 3px !important;
+}
+
+.nav-brand-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+}
+.nav-brand-icon svg {
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.nav-brand-name {
+  font-family: 'Manrope', 'Inter', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 22px !important;
+  letter-spacing: -0.2px !important;
+  color: #FCFCFC !important;
+  white-space: nowrap !important;
+}
+
+/* Keep old .nav-logo used in dialog */
 .nav-logo {
   font-family: 'Inter', sans-serif !important;
   font-size: 13px !important;
@@ -134,35 +183,95 @@ footer {
   text-transform: uppercase !important;
 }
 
-.nav-actions {
+/* ── Vertical divider ── */
+.nav-divider {
+  display: block !important;
+  width: 1px !important;
+  height: 24px !important;
+  background: rgba(255,255,255,0.22) !important;
+  flex-shrink: 0 !important;
+}
+
+/* ── Inline desktop links ── */
+.nav-links {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 0 !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.nav-cta {
-  font-size: 12px !important;
+.nav-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 48px !important;
+  padding: 0 24px !important;
+  font-family: 'Manrope', 'Inter', sans-serif !important;
+  font-size: 16px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.05em !important;
-  color: var(--r-bg) !important;
-  background: var(--r-gold) !important;
-  padding: 8px 18px !important;
-  border-radius: 100px !important;
+  line-height: 17.6px !important;
+  color: #FCFCFD !important;
   text-decoration: none !important;
-  transition: opacity 0.2s !important;
+  overflow: hidden !important;
+  border-radius: 6px !important;
+  transition: color 0.2s !important;
 }
 
-.nav-cta:hover { opacity: 0.85 !important; }
+/* Sliding-text hover (matches .btn-primary .bsl-t pattern already in CSS) */
+.nav-link .bsl-t {
+  display: block !important;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.nav-link .bsl-t.dup {
+  position: absolute !important;
+  left: 24px !important;
+  transform: translateY(102%) !important;
+}
+.nav-link:hover .bsl-t:not(.dup) { transform: translateY(-102%) !important; }
+.nav-link:hover .bsl-t.dup { transform: translateY(0) !important; }
+.nav-link:focus-visible {
+  outline: 2px solid #FCFCFC !important;
+  outline-offset: 2px !important;
+}
 
-@media (max-width: 600px) {
+/* ── Mobile hamburger — hidden on desktop ── */
+.nav-mobile-only {
+  display: none !important;
+}
+
+/* Legacy .nav-actions / .nav-cta — hidden in desktop nav (dialog still uses them) */
+.nav-actions { display: none !important; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
   #nav {
-    width: calc(100vw - 28px) !important;
-    padding: 0 18px !important;
-    height: 46px !important;
-    top: 12px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    height: 56px !important;
+    top: 16px !important;
+    padding: 8px 12px 8px 8px !important;
+    gap: 10px !important;
   }
-  #nav.scrolled { top: 8px !important; }
-  .nav-logo { font-size: 12px !important; }
+  #nav.scrolled { top: 10px !important; }
+
+  /* Hide inline links on mobile, show hamburger */
+  .nav-links { display: none !important; }
+  .nav-divider { display: none !important; }
+  .nav-mobile-only { display: flex !important; }
+
+  .nav-brand-name { font-size: 17px !important; }
+}
+
+@media (max-width: 400px) {
+  .nav-brand-name { font-size: 15px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link .bsl-t { transition: none !important; }
+  #nav { transition: none !important; }
 }
 
 /* ═══════════════════════════════════════════════
@@ -1198,7 +1307,7 @@ footer {
       cinematic large-type CTA, clean grid footer
 ═══════════════════════════════════════════════ */
 .studio-footer {
-  background: var(--r-bg-alt) !important;
+  background: var(--r-bg) !important;
   border-top: 1px solid var(--r-border) !important;
 }
 
