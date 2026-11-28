@@ -44,7 +44,10 @@
 /* ═══════════════════════════════════════════════
    GLOBAL BASE
 ═══════════════════════════════════════════════ */
-html { background: var(--r-bg); }
+html {
+  background: var(--r-bg);
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--r-bg) !important;
@@ -53,13 +56,28 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Blanket warm background — override everything */
-section,
-.section-dark,
+/* Blanket warm background — all sections except hero */
+section:not(#hero),
+.section-dark:not(#hero),
 .section-inner,
 .page-wrap,
 footer {
   background: var(--r-bg) !important;
+}
+
+/* Hero must stay transparent so the fixed background video shows through */
+#hero {
+  background: transparent !important;
+}
+
+/* bg-vid-wrap: ensure it sits behind hero content, not covered */
+.bg-vid-wrap {
+  z-index: 0 !important;
+}
+
+/* bg-fade: keep it non-blocking */
+.bg-fade {
+  pointer-events: none !important;
 }
 
 #tiers,
@@ -271,60 +289,92 @@ footer {
    2. PHIVE REVEAL — #about photo emerges
       behind / under text on scroll
 ═══════════════════════════════════════════════ */
+/* ── Phive-style: photo rises as full-bleed behind the text on scroll ── */
 #about.phive-reveal-section {
   position: relative !important;
-  overflow: visible !important;
+  min-height: 70vh !important;
+  overflow: hidden !important;
   z-index: 0 !important;
 }
 
+/* Grid becomes a single-column stacking context;
+   figure is taken out of flow as full-bleed absolute behind text */
 #about .studio-editorial-grid {
+  display: block !important;
   position: relative !important;
   z-index: 1 !important;
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 0 !important;
-  align-items: start !important;
+  min-height: inherit !important;
 }
 
-@media (max-width: 800px) {
-  #about .studio-editorial-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
+/* Full-bleed photo layer — absolute, behind text */
 #about .phive-reveal-fig {
-  /* initial state: will-animate sets opacity/transform via JS */
-  position: sticky !important;
-  top: 15vh !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   overflow: hidden !important;
-  border-radius: 3px !important;
-  transform-origin: center bottom !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  transform-origin: center center !important;
   will-change: transform, opacity !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #about .phive-reveal-fig {
-    transform: none !important;
-    opacity: 1 !important;
-    position: relative !important;
-    top: auto !important;
-  }
 }
 
 #about .phive-reveal-fig img {
   display: block !important;
   width: 100% !important;
-  aspect-ratio: 4/5 !important;
+  height: 100% !important;
   object-fit: cover !important;
+  object-position: center top !important;
 }
 
+/* Dark gradient overlay so text stays legible over photo */
+#about .phive-reveal-fig::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    135deg,
+    rgba(11,10,9,0.78) 0%,
+    rgba(11,10,9,0.52) 50%,
+    rgba(11,10,9,0.72) 100%
+  ) !important;
+  pointer-events: none !important;
+}
+
+/* Text div floats above the photo */
 #about .studio-editorial-grid > div:last-child {
-  padding: 10vh 0 10vh 60px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  padding: 10vh max(48px, calc((100vw - 1240px)/2)) !important;
+  max-width: 640px !important;
 }
 
 @media (max-width: 800px) {
   #about .studio-editorial-grid > div:last-child {
-    padding: 32px 0 0 0 !important;
+    padding: 48px 24px 60px !important;
+  }
+}
+
+/* Figcaption stays tucked at the bottom-left */
+.studio-caption {
+  position: absolute !important;
+  bottom: 24px !important;
+  left: max(48px, calc((100vw - 1240px)/2)) !important;
+  z-index: 3 !important;
+}
+
+@media (max-width: 800px) {
+  .studio-caption {
+    left: 24px !important;
+    bottom: 16px !important;
+  }
+}
+
+/* Reduced-motion: photo shows static full-bleed, no JS-driven reveal */
+@media (prefers-reduced-motion: reduce) {
+  #about .phive-reveal-fig {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

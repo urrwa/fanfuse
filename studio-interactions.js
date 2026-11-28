@@ -1,108 +1,105 @@
 /**
- * studio-interactions.js  v2.0 · 2026-11-28
+ * studio-interactions.js  v3.0 · 2026-11-28
  * Fanfuse Studios — scroll interactions
- *   1. Phive-style text-reveal (#about)
+ *   1. Phive-style text-reveal (#about) — photo full-bleed BEHIND text
  *   2. Palmer-style circular orbit (#spots)
- *   3. Showcase cinematic expand (#showcase)
- *   4. CTA footer entrance (#cta / .footer-invitation)
- *
- * Constraints:
- *   - never breaks existing carousel JS or spots player dialog
- *   - reduced-motion safe
- *   - mobile: orbit degrades to existing carousel, no horizontal overflow
- *   - keyboard navigable
+ *   3. Showcase SCROLL-driven cinematic frame expand (#showcase)
+ *   4. CTA footer entrance (#cta)
  */
 
 ;(function () {
   'use strict'
 
-  /* ─── Utility: scroll progress (0–1) of an element through the viewport ─── */
+  /* ─── Utility: scroll progress 0→1 of an element entering the viewport ─── */
   function scrollProgress (el, multiplier) {
     multiplier = multiplier || 1
-    const rect = el.getBoundingClientRect()
-    const vh = window.innerHeight
-    const total = vh + rect.height * multiplier
-    const gone = vh - rect.top
+    var rect = el.getBoundingClientRect()
+    var vh = window.innerHeight
+    var total = vh + rect.height * multiplier
+    var gone = vh - rect.top
     return Math.min(1, Math.max(0, gone / total))
   }
 
-  /* ─── Utility: lerp ─── */
   function lerp (a, b, t) { return a + (b - a) * t }
 
-  /* ─── Utility: RAF loop singleton ─── */
-  var _rafCallbacks = []
+  /* ─── RAF singleton ─── */
+  var _rafCBs = []
   function addRAF (fn) {
-    _rafCallbacks.push(fn)
-    if (_rafCallbacks.length === 1) tick()
+    _rafCBs.push(fn)
+    if (_rafCBs.length === 1) rafTick()
   }
   function removeRAF (fn) {
-    _rafCallbacks = _rafCallbacks.filter(function (f) { return f !== fn })
+    _rafCBs = _rafCBs.filter(function (f) { return f !== fn })
   }
-  function tick () {
-    _rafCallbacks.forEach(function (fn) { fn() })
-    if (_rafCallbacks.length) requestAnimationFrame(tick)
+  function rafTick () {
+    _rafCBs.forEach(function (fn) { fn() })
+    if (_rafCBs.length) requestAnimationFrame(rafTick)
   }
 
-  /* ═══════════════════════════════════════════════
+  /* ═══════════════════════════════════════════════════════════════
      1. PHIVE TEXT REVEAL — #about
-        Photo rises from behind text as user scrolls in
-  ═══════════════════════════════════════════════ */
+        The photo is repositioned as a full-bleed BEHIND the text.
+        It scales up from a contained frame and fades in as user
+        scrolls the section into view.
+  ═══════════════════════════════════════════════════════════════ */
   function initAboutReveal () {
     var section = document.querySelector('#about')
     if (!section) return
-
     var fig = section.querySelector('.studio-visual')
-    if (!fig) return
+    var copy = section.querySelector('.studio-editorial-grid > div')
+    if (!fig || !copy) return
 
-    // Respect reduced motion
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) return
 
-    // Attach classes
+    // Mark section so CSS re-layouts it as a stacked/overlay grid
     section.classList.add('phive-reveal-section')
     fig.classList.add('phive-reveal-fig')
 
-    // Initial hidden state
+    if (prefersReduced) return
+
+    // Initial hidden state driven by JS
     fig.style.opacity = '0'
-    fig.style.transform = 'translateY(60px) scale(1.06)'
-    fig.style.willChange = 'transform, opacity'
+    fig.style.transform = 'scale(1.08) translateY(32px)'
     fig.style.transition = 'none'
+    fig.style.willChange = 'transform, opacity'
 
     var entered = false
 
     function update () {
-      var p = scrollProgress(section, 1.2)
+      var p = scrollProgress(section, 1.0)
 
-      if (p < 0.05) {
-        fig.style.opacity = '0'
-        fig.style.transform = 'translateY(60px) scale(1.06)'
-        entered = false
+      if (p < 0.04) {
+        if (entered) {
+          fig.style.transition = 'none'
+          fig.style.opacity = '0'
+          fig.style.transform = 'scale(1.08) translateY(32px)'
+          entered = false
+        }
         return
       }
 
       if (!entered) {
         entered = true
-        // Let CSS transition take over for the first entrance
-        fig.style.transition = 'opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1)'
+        fig.style.transition = 'opacity 1.1s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1)'
       }
 
-      // 0.05–0.5: reveal
-      var reveal = Math.min(1, (p - 0.05) / 0.45)
-      var ty = (1 - reveal) * 60
-      var scale = 1.06 - reveal * 0.06
+      // 0.04 → 0.55: photo rises and settles
+      var reveal = Math.min(1, (p - 0.04) / 0.51)
+      var ty = (1 - reveal) * 32
+      var scale = 1.08 - reveal * 0.08
 
-      fig.style.opacity = reveal.toString()
-      fig.style.transform = 'translateY(' + ty + 'px) scale(' + scale + ')'
+      fig.style.opacity = Math.min(1, reveal * 1.4).toString()
+      fig.style.transform = 'scale(' + scale.toFixed(3) + ') translateY(' + ty.toFixed(1) + 'px)'
     }
 
     addRAF(update)
   }
 
-  /* ═══════════════════════════════════════════════
+  /* ═══════════════════════════════════════════════════════════════
      2. PALMER ORBIT — #spots
-        Scroll-driven circular arc of destination cards
-        Falls back to existing carousel on mobile
-  ═══════════════════════════════════════════════ */
+        Scroll-driven + drag + keyboard circular arc of destination cards
+        Falls back to existing carousel on mobile / reduced-motion
+  ═══════════════════════════════════════════════════════════════ */
   function initOrbit () {
     var section = document.querySelector('#spots')
     if (!section) return
@@ -115,12 +112,13 @@
 
     var TOTAL = origCards.length
     var STEP = 360 / TOTAL
-    var RADIUS_X = 320   // horizontal radius (px)
-    var RADIUS_Y = 90    // vertical squash — flattened ellipse depth
+    var RADIUS_X = 320
+    var RADIUS_Y = 90
     var CARD_W = 192
     var CARD_H = 260
 
-    var wrap, stage
+    var wrap = null
+    var stage = null
     var currentAngle = 0
     var targetAngle = 0
     var cloneCards = []
@@ -130,81 +128,56 @@
     var dragStartAngle = 0
 
     function buildOrbit () {
-      // Container
       wrap = document.createElement('div')
       wrap.className = 'orbit-wrap'
-      wrap.setAttribute('aria-label', 'Destination destinations carousel — drag or use arrow keys')
       wrap.setAttribute('role', 'region')
+      wrap.setAttribute('aria-label', 'Destination carousel — drag or use arrow keys')
+      wrap.setAttribute('tabindex', '0')
 
       stage = document.createElement('div')
       stage.className = 'orbit-stage'
       wrap.appendChild(stage)
 
-      // Clone each original card
       origCards.forEach(function (orig, i) {
         var clone = document.createElement('button')
         clone.className = 'orbit-card'
-        clone.setAttribute('type', 'button')
+        clone.type = 'button'
         clone.setAttribute('data-orbit-index', i)
         clone.setAttribute('aria-label', (orig.dataset.spotName || 'Destination') + ' — click to view film')
 
-        // Pull image
+        // Image
         var img = orig.querySelector('img')
         if (img) {
           var ci = img.cloneNode(true)
-          ci.style.position = 'absolute'
-          ci.style.inset = '0'
-          ci.style.width = '100%'
-          ci.style.height = '100%'
-          ci.style.objectFit = 'cover'
+          ci.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none'
           clone.appendChild(ci)
         } else {
-          // Fallback: coloured placeholder
           clone.style.background = '#15130F'
         }
 
-        // Label overlay
-        var overlay = document.createElement('div')
-        overlay.style.cssText = [
-          'position:absolute', 'inset:0', 'display:flex',
-          'flex-direction:column', 'align-items:center',
-          'justify-content:flex-end', 'gap:8px', 'padding:16px 12px',
-          'background:linear-gradient(to bottom,transparent 50%,rgba(11,10,9,.72) 100%)',
-          'z-index:2'
-        ].join(';')
+        // Overlay
+        var ov = document.createElement('div')
+        ov.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:16px 12px;background:linear-gradient(to bottom,transparent 50%,rgba(11,10,9,.72) 100%);z-index:2;pointer-events:none'
 
-        var nameEl = document.createElement('span')
-        nameEl.style.cssText = [
-          'font-family:Inter,sans-serif', 'font-size:10px',
-          'font-weight:600', 'letter-spacing:.14em',
-          'text-transform:uppercase', 'color:#EDE8E0'
-        ].join(';')
-        nameEl.textContent = orig.dataset.spotName || ''
+        var nm = document.createElement('span')
+        nm.style.cssText = 'font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#EDE8E0'
+        nm.textContent = orig.dataset.spotName || ''
 
-        var playEl = document.createElement('span')
-        playEl.setAttribute('aria-hidden', 'true')
-        playEl.style.cssText = [
-          'display:flex', 'align-items:center', 'justify-content:center',
-          'width:40px', 'height:40px', 'border-radius:50%',
-          'border:1px solid rgba(191,159,92,.45)',
-          'background:rgba(11,10,9,.38)'
-        ].join(';')
-        playEl.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="#BF9F5C"><path d="M3 2l7 4-7 4V2z"/></svg>'
+        var pl = document.createElement('span')
+        pl.setAttribute('aria-hidden', 'true')
+        pl.style.cssText = 'display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(191,159,92,.4);background:rgba(11,10,9,.35)'
+        pl.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="#BF9F5C"><path d="M3 2l7 4-7 4V2z"/></svg>'
 
-        overlay.appendChild(playEl)
-        overlay.appendChild(nameEl)
-        clone.appendChild(overlay)
+        ov.appendChild(pl)
+        ov.appendChild(nm)
+        clone.appendChild(ov)
 
-        // Click: rotate to this card first; if already front, delegate to original
         clone.addEventListener('click', function () {
           var idx = parseInt(clone.dataset.orbitIndex, 10)
-          var angleDiff = idx * STEP - targetAngle
-          // Normalise to [-180, 180]
-          while (angleDiff > 180) angleDiff -= 360
-          while (angleDiff < -180) angleDiff += 360
-
-          if (Math.abs(angleDiff) < STEP / 2) {
-            // Already front — delegate
+          var diff = idx * STEP - targetAngle
+          while (diff > 180) diff -= 360
+          while (diff < -180) diff += 360
+          if (Math.abs(diff) < STEP / 2) {
             var orig2 = origCards[idx]
             if (orig2) orig2.click()
           } else {
@@ -216,48 +189,31 @@
         cloneCards.push(clone)
       })
 
-      // Drag on wrap
-      wrap.addEventListener('pointerdown', onPointerDown)
-      document.addEventListener('pointermove', onPointerMove, { passive: true })
-      document.addEventListener('pointerup', onPointerUp)
-
-      // Keyboard on wrap
-      wrap.setAttribute('tabindex', '0')
+      wrap.addEventListener('pointerdown', onPD)
+      document.addEventListener('pointermove', onPM, { passive: true })
+      document.addEventListener('pointerup', onPU)
       wrap.addEventListener('keydown', onKey)
 
-      // Insert before the existing viewport (keep orig in DOM)
       var viewport = section.querySelector('.spots-viewport')
-      if (viewport) {
-        section.insertBefore(wrap, viewport)
-      } else {
-        section.appendChild(wrap)
-      }
+      if (viewport) section.insertBefore(wrap, viewport)
+      else section.appendChild(wrap)
     }
 
     function positionCards (angle) {
       cloneCards.forEach(function (card, i) {
-        var deg = (i * STEP - angle + 3600) % 360
-        // Convert deg → radians for sin/cos
+        var deg = (i * STEP - angle + 7200) % 360
         var rad = deg * Math.PI / 180
         var x = Math.sin(rad) * RADIUS_X
-        var y = -Math.cos(rad) * RADIUS_Y   // negative: front card is up
+        var y = -Math.cos(rad) * RADIUS_Y
+        var z = Math.cos(rad)
+        var scale = 0.55 + (z + 1) * 0.5 * 0.45
+        var opacity = 0.22 + (z + 1) * 0.5 * 0.78
+        var zIdx = Math.round((z + 1) * 50)
 
-        // Z depth: front = cos(rad) ≈ 1, back = -1
-        var z = Math.cos(rad)   // 1 at front, -1 at back
-
-        // Visual weight
-        var scale = 0.55 + (z + 1) * 0.5 * 0.45   // 0.55 – 1.0
-        var opacity = 0.22 + (z + 1) * 0.5 * 0.78  // 0.22 – 1.0
-        var zIndex = Math.round((z + 1) * 50)        // 0 – 100
-
-        card.style.transform = [
-          'translate(-50%, -50%)',
-          'translate(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px)',
-          'scale(' + scale.toFixed(3) + ')'
-        ].join(' ')
+        card.style.transform = 'translate(calc(-50% + ' + x.toFixed(1) + 'px), calc(-50% + ' + y.toFixed(1) + 'px)) scale(' + scale.toFixed(3) + ')'
         card.style.opacity = opacity.toFixed(3)
-        card.style.zIndex = zIndex
-        card.style.pointerEvents = (z > 0.6) ? 'auto' : 'none'
+        card.style.zIndex = zIdx
+        card.style.pointerEvents = (z > 0.55) ? 'auto' : 'none'
         card.style.left = '50%'
         card.style.top = '50%'
         card.style.width = CARD_W + 'px'
@@ -266,60 +222,36 @@
       })
     }
 
-    function snapToNearest () {
-      // Find nearest step
-      var nearest = Math.round(targetAngle / STEP) * STEP
-      targetAngle = nearest
+    function snapNearest () {
+      targetAngle = Math.round(targetAngle / STEP) * STEP
     }
 
-    /* pointer drag */
-    function onPointerDown (e) {
+    function onPD (e) {
       dragging = true
       dragStartX = e.clientX
       dragStartAngle = targetAngle
-      wrap.setPointerCapture(e.pointerId)
+      try { wrap.setPointerCapture(e.pointerId) } catch (ex) {}
       e.preventDefault()
     }
-    function onPointerMove (e) {
+    function onPM (e) {
       if (!dragging) return
-      var dx = e.clientX - dragStartX
-      targetAngle = dragStartAngle - dx * 0.4
+      targetAngle = dragStartAngle - (e.clientX - dragStartX) * 0.42
     }
-    function onPointerUp () {
+    function onPU () {
       if (!dragging) return
       dragging = false
-      snapToNearest()
+      snapNearest()
     }
-
-    /* keyboard */
     function onKey (e) {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-        targetAngle -= STEP
-        e.preventDefault()
-      } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-        targetAngle += STEP
-        e.preventDefault()
-      }
-    }
-
-    /* scroll drive */
-    function getScrollAngle () {
-      var p = scrollProgress(section, 1.6)
-      return p * 180
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { targetAngle -= STEP; e.preventDefault() }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { targetAngle += STEP; e.preventDefault() }
     }
 
     function rafLoop () {
       if (!active) return
-
-      if (!dragging) {
-        // Mix scroll + user target
-        var scrollAngle = getScrollAngle()
-        var blended = scrollAngle + (targetAngle - scrollAngle) * 0.5
-        currentAngle = lerp(currentAngle, blended, 0.07)
-      } else {
-        currentAngle = lerp(currentAngle, targetAngle, 0.12)
-      }
-
+      var scrollDeg = scrollProgress(section, 1.6) * 180
+      var target = dragging ? targetAngle : lerp(scrollDeg, targetAngle, 0.4)
+      currentAngle = lerp(currentAngle, target, 0.08)
       positionCards(currentAngle)
     }
 
@@ -337,7 +269,7 @@
       removeRAF(rafLoop)
     }
 
-    function checkBreakpoint () {
+    function check () {
       if (window.innerWidth >= 900) {
         if (!wrap) buildOrbit()
         activate()
@@ -346,40 +278,68 @@
       }
     }
 
-    checkBreakpoint()
-
-    var resizeTimer
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer)
-      resizeTimer = setTimeout(checkBreakpoint, 180)
-    })
+    check()
+    var rt
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(check, 160) })
   }
 
-  /* ═══════════════════════════════════════════════
-     3. SHOWCASE CINEMATIC EXPAND — #showcase
-        Hovered/focused card "opens" wider; click
-        delegates to the existing spots player dialog
-  ═══════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════════
+     3. SHOWCASE SCROLL-DRIVEN CINEMATIC EXPAND — #showcase
+        A contained letterbox frame expands into full-width
+        cinematic view as the section scrolls into the viewport.
+        Each card opens in an expanding border-radius + scale clip.
+        Click still delegates to the existing spots player.
+  ═══════════════════════════════════════════════════════════════ */
   function initShowcaseExpand () {
     var section = document.querySelector('#showcase')
     if (!section) return
-
+    var grid = section.querySelector('.film-grid')
     var cards = Array.from(section.querySelectorAll('.film-card'))
-    if (cards.length < 2) return
+    if (!grid || cards.length < 2) return
 
     section.classList.add('showcase-expand-ready')
 
-    // Inject SVG play icon into each card if not present
-    cards.forEach(function (card) {
-      if (!card.querySelector('.film-play')) {
-        var btn = document.createElement('span')
-        btn.className = 'film-play'
-        btn.setAttribute('aria-hidden', 'true')
-        btn.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 2.5l9 5.5-9 5.5V2.5z" fill="currentColor"/></svg>'
-        card.appendChild(btn)
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // ── Scroll-driven cinematic frame ──
+    // The entire grid starts contained (max-width narrower, border-radius larger)
+    // and expands outward as the section scrolls into view.
+    if (!prefersReduced) {
+      grid.style.willChange = 'transform, border-radius, box-shadow'
+
+      function updateCinematic () {
+        var p = scrollProgress(section, 0.9)
+        // 0 → 0.15: grid appears contained (narrow, rounded)
+        // 0.15 → 0.7: expands to full cinematic width
+        var t = Math.min(1, Math.max(0, (p - 0.08) / 0.55))
+
+        // Border radius: 20px → 6px
+        var radius = 20 - t * 14
+        // Scale: 0.88 → 1.0
+        var scale = 0.88 + t * 0.12
+        // Shadow: contained → diffused cinematic
+        var shadowSpread = Math.round(t * 40)
+        var shadowAlpha = (0.5 - t * 0.25).toFixed(2)
+
+        grid.style.borderRadius = radius.toFixed(1) + 'px'
+        grid.style.transform = 'scale(' + scale.toFixed(3) + ')'
+        grid.style.boxShadow = '0 ' + shadowSpread + 'px ' + (shadowSpread * 2) + 'px rgba(0,0,0,' + shadowAlpha + ')'
       }
 
-      // Hover expand
+      addRAF(updateCinematic)
+    }
+
+    // ── Individual card: hover to expand, click to open player ──
+    cards.forEach(function (card) {
+      // Add play icon if missing (HTML already has .film-play but guard anyway)
+      if (!card.querySelector('.film-play')) {
+        var pl = document.createElement('span')
+        pl.className = 'film-play'
+        pl.setAttribute('aria-hidden', 'true')
+        pl.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 2.5l9 5.5-9 5.5V2.5z" fill="currentColor"/></svg>'
+        card.appendChild(pl)
+      }
+
       card.addEventListener('mouseenter', function () {
         cards.forEach(function (c) { c.classList.remove('film-expanded') })
         card.classList.add('film-expanded')
@@ -391,28 +351,23 @@
       })
 
       card.addEventListener('mouseleave', function () {
-        // Keep expanded briefly for smooth UX
         setTimeout(function () {
-          if (!card.matches(':hover')) {
-            card.classList.remove('film-expanded')
-          }
-        }, 80)
+          if (!card.matches(':hover')) card.classList.remove('film-expanded')
+        }, 60)
       })
 
-      // Click: find matching spot-film and delegate
+      // Click → open player via existing spot-film button
       card.addEventListener('click', function (e) {
-        // Don't prevent — just delegate
         var spotName = card.dataset.filmSpot || ''
-        var target = document.querySelector(
-          '.spot-film[data-spot-name="' + spotName + '"]'
-        )
+        var target = document.querySelector('.spot-film[data-spot-name="' + spotName + '"]')
         if (target) {
+          e.stopPropagation()
           target.click()
         }
       })
     })
 
-    // Collapse on clicking outside
+    // Collapse on outside click
     document.addEventListener('click', function (e) {
       if (!section.contains(e.target)) {
         cards.forEach(function (c) { c.classList.remove('film-expanded') })
@@ -420,10 +375,9 @@
     })
   }
 
-  /* ═══════════════════════════════════════════════
+  /* ═══════════════════════════════════════════════════════════════
      4. CTA FOOTER ENTRANCE — #cta
-        Children stagger in on scroll entrance
-  ═══════════════════════════════════════════════ */
+  ═══════════════════════════════════════════════════════════════ */
   function initFooterEntrance () {
     var cta = document.querySelector('#cta, .footer-invitation')
     if (!cta) return
@@ -433,11 +387,10 @@
 
     cta.classList.add('cta-entrance')
 
-    // Pick the main children to stagger
     var items = [
       cta.querySelector('h2'),
       cta.querySelector('p, .footer-invitation-copy'),
-      cta.querySelector('a, .footer-apply')
+      cta.querySelector('a.footer-apply, a[href*="apply"]')
     ].filter(Boolean)
 
     items.forEach(function (el, i) {
@@ -446,20 +399,18 @@
     })
 
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
           cta.classList.add('cta-entered')
           io.disconnect()
         }
       })
-    }, { threshold: 0.18 })
+    }, { threshold: 0.15 })
 
     io.observe(cta)
   }
 
-  /* ═══════════════════════════════════════════════
-     BOOT
-  ═══════════════════════════════════════════════ */
+  /* ─── BOOT ─── */
   function init () {
     initAboutReveal()
     initOrbit()
