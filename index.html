@@ -557,6 +557,15 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <link rel="preload" as="image" href="hero-cinematic-creator.webp?v=glamour-20261128" imagesrcset="hero-cinematic-creator-640w.webp?v=glamour-20261128 640w, hero-cinematic-creator.webp?v=glamour-20261128 1122w" imagesizes="(max-width: 760px) calc(100vw - 28px), 48vw" fetchpriority="high">
 <link rel="stylesheet" href="studio-nav-casetelliano.css?v=nav-v2"><!-- nav: iamcasetelliano spec + velours bg; linked last to win cascade -->
 <link rel="stylesheet" href="studio-approach.css?v=approach-v1">
+<style id="studio-background-continuity">
+/* One espresso canvas from the hero through the footer. */
+:root{--studio-page-bg:#28211E;--r-bg:var(--studio-page-bg)}
+html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-color:var(--studio-page-bg)!important}
+#scroll-sequence{--scroll-page-bg:var(--studio-page-bg);background-color:var(--studio-page-bg)!important}
+#scroll-sequence .scroll-scene,#scroll-sequence .scroll-scene-bg{background-color:var(--studio-page-bg)!important}
+#problem::after{background:linear-gradient(to bottom,transparent,var(--studio-page-bg))!important}
+#studio-footer::before{background-color:var(--studio-page-bg)!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
