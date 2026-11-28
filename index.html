@@ -580,7 +580,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 @media(max-width:600px){#selected-film-player{width:calc(100vw - 24px);max-height:calc(100svh - 24px)}#selected-film-player .selected-film-header{padding:10px 12px}#selected-film-player h3{font-size:16px}}
 </style>
 <style id="services-kinetic-style">
-#services.services-kinetic{position:relative;isolation:isolate;min-height:0;height:auto;padding:0!important;margin:0;overflow:visible!important;background:#28211e!important;border:0;scroll-margin-top:0}
+#services.services-kinetic{position:relative;isolation:isolate;width:100%!important;max-width:none!important;min-height:0;height:auto;padding:0!important;margin:0!important;overflow:visible!important;background:#28211e!important;border:0;scroll-margin-top:0}
 #services.services-kinetic::before,#services.services-kinetic::after{display:none!important}
 #services .kinetic-service-scene{position:relative;min-height:100svh;padding:100px 24px 40px;background:#28211e}
 #services .kinetic-service-heading{position:relative;z-index:10;max-width:720px;margin:0 auto 50px;text-align:center;pointer-events:none}
@@ -608,7 +608,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 #services .kinetic-service-arrow:focus-visible,#services .kinetic-service-tab:focus-visible,#services .kinetic-service-cta:focus-visible,#services .kinetic-service-card:focus-visible{outline:2px solid #ff4d23;outline-offset:5px}
 #services .kinetic-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #services.services-kinetic.kinetic-ready{height:var(--kinetic-scroll-height,400svh)}
-#services.kinetic-ready .kinetic-service-scene{position:sticky;top:0;height:100svh;min-height:0;padding:0;overflow:hidden}
+#services.kinetic-ready .kinetic-service-scene{position:sticky;top:0;height:100svh;min-height:0;padding:0;overflow:clip}
 #services.kinetic-ready .kinetic-service-heading{position:absolute;top:clamp(96px,13svh,145px);left:50%;width:calc(100% - 40px);margin:0;transform:translateX(-50%)}
 #services.kinetic-ready .kinetic-service-arena{position:absolute;inset:0;display:block;max-width:none;margin:0;perspective:1500px;perspective-origin:50% 54%;transform-style:preserve-3d;pointer-events:none}
 #services.kinetic-ready .kinetic-service-card{position:absolute;left:50%;top:54%;width:clamp(360px,33.5vw,560px);height:auto;aspect-ratio:1.48/1;min-height:0;pointer-events:auto;will-change:transform}
