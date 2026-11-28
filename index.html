@@ -579,6 +579,52 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 #selected-film-player button:focus-visible,#selected-film-player a:focus-visible{outline:2px solid #ff4d23;outline-offset:4px}
 @media(max-width:600px){#selected-film-player{width:calc(100vw - 24px);max-height:calc(100svh - 24px)}#selected-film-player .selected-film-header{padding:10px 12px}#selected-film-player h3{font-size:16px}}
 </style>
+<style id="services-kinetic-style">
+#services.services-kinetic{position:relative;isolation:isolate;min-height:0;height:auto;padding:0!important;margin:0;overflow:visible!important;background:#28211e!important;border:0;scroll-margin-top:0}
+#services.services-kinetic::before,#services.services-kinetic::after{display:none!important}
+#services .kinetic-service-scene{position:relative;min-height:100svh;padding:100px 24px 40px;background:#28211e}
+#services .kinetic-service-heading{position:relative;z-index:10;max-width:720px;margin:0 auto 50px;text-align:center;pointer-events:none}
+#services .kinetic-service-heading>p{margin:0 0 12px;color:#fff3b0;font:500 10px/1.5 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+#services .kinetic-service-heading h2{margin:0;color:#fff3b0!important;font-family:'Inter',sans-serif!important;font-size:clamp(28px,3vw,44px)!important;font-weight:650!important;line-height:1.1!important;letter-spacing:-.045em!important;text-transform:none!important}
+#services .kinetic-service-heading h2 em{display:inline-block;margin-top:3px;color:#ff4d23!important;font-family:'Mr Dafoe',cursive!important;font-size:1.3em!important;line-height:.9!important;font-weight:400!important;font-style:normal!important;letter-spacing:-.02em!important}
+#services .kinetic-service-arena{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1120px;margin:0 auto}
+#services .kinetic-service-card{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:280px;padding:32px;border:1px solid rgba(255,243,176,.25);border-radius:16px;background:#352b26;color:#fff3b0;text-align:center;opacity:1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
+#services .kinetic-service-copy{width:100%;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+#services .kinetic-service-number{color:rgba(255,243,176,.65);font:500 10px/1.4 'Inter',sans-serif;letter-spacing:.13em;font-variant-numeric:tabular-nums}
+#services .kinetic-service-card h3{max-width:100%;margin:0;color:#fff3b0!important;font-family:'Inter',sans-serif!important;font-size:clamp(28px,3vw,44px)!important;font-weight:600!important;line-height:1.06!important;letter-spacing:-.045em!important;text-transform:none!important;text-wrap:balance}
+#services .kinetic-service-card p{max-width:28ch;margin:0;color:rgba(255,243,176,.76)!important;font:400 clamp(13px,1.05vw,16px)/1.6 'Inter',sans-serif;text-align:center;text-wrap:balance}
+#services .kinetic-service-card.is-current{border-color:#ff4d23;background:#3a2d26;box-shadow:0 22px 70px rgba(12,8,6,.17)}
+#services .kinetic-service-footer{position:relative;z-index:15;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;max-width:1360px;margin:36px auto 0}
+#services .kinetic-service-cta{justify-self:start;display:inline-flex;align-items:center;gap:24px;min-height:44px;padding:8px 0;color:#fff3b0;font:500 12px/1.4 'Inter',sans-serif;text-decoration:none}
+#services .kinetic-service-cta span{font-size:22px;color:#ff4d23;line-height:1}
+#services .kinetic-service-navigation{display:none;align-items:center;justify-content:center;gap:14px}
+#services .kinetic-service-tabs{display:flex;align-items:center;gap:0}
+#services .kinetic-service-tab{display:grid;place-items:center;width:34px;height:44px;padding:0;border:0;background:transparent;cursor:pointer}
+#services .kinetic-service-tab::after{content:'';display:block;width:5px;height:5px;border-radius:20px;background:rgba(255,243,176,.4)}
+#services .kinetic-service-tab[aria-selected="true"]::after{width:19px;background:#ff4d23}
+#services .kinetic-service-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,243,176,.25);border-radius:50%;background:transparent;color:#fff3b0;font:400 22px/1 'Inter',sans-serif;cursor:pointer}
+#services .kinetic-service-arrow:disabled{opacity:.3;cursor:default}
+#services .kinetic-service-progress{justify-self:end;display:none;margin:0;color:rgba(255,243,176,.65);font:400 10px/1.5 'Inter',sans-serif;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+#services .kinetic-service-arrow:focus-visible,#services .kinetic-service-tab:focus-visible,#services .kinetic-service-cta:focus-visible,#services .kinetic-service-card:focus-visible{outline:2px solid #ff4d23;outline-offset:5px}
+#services .kinetic-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#services.services-kinetic.kinetic-ready{height:var(--kinetic-scroll-height,400svh)}
+#services.kinetic-ready .kinetic-service-scene{position:sticky;top:0;height:100svh;min-height:0;padding:0;overflow:hidden}
+#services.kinetic-ready .kinetic-service-heading{position:absolute;top:clamp(96px,13svh,145px);left:50%;width:calc(100% - 40px);margin:0;transform:translateX(-50%)}
+#services.kinetic-ready .kinetic-service-arena{position:absolute;inset:0;display:block;max-width:none;margin:0;perspective:1500px;perspective-origin:50% 54%;transform-style:preserve-3d;pointer-events:none}
+#services.kinetic-ready .kinetic-service-card{position:absolute;left:50%;top:54%;width:clamp(360px,33.5vw,560px);height:auto;aspect-ratio:1.48/1;min-height:0;pointer-events:auto;will-change:transform}
+#services.kinetic-ready .kinetic-service-footer{position:absolute;bottom:24px;left:40px;right:40px;max-width:none;margin:0}
+#services.kinetic-ready .kinetic-service-navigation{display:flex}
+#services.kinetic-ready .kinetic-service-progress{display:block}
+#services.services-kinetic.kinetic-static{height:auto!important}
+#services.kinetic-static .kinetic-service-scene{position:relative;height:auto;min-height:0;padding:110px 24px 60px;overflow:visible}
+#services.kinetic-static .kinetic-service-heading{position:relative;top:auto;left:auto;width:auto;transform:none;margin:0 auto 44px}
+#services.kinetic-static .kinetic-service-arena{position:relative;inset:auto;display:grid;max-width:1120px;margin:0 auto;perspective:none;transform-style:flat}
+#services.kinetic-static .kinetic-service-card{position:relative;left:auto;top:auto;width:auto;min-height:280px;aspect-ratio:auto;transform:none!important;visibility:visible!important;will-change:auto}
+#services.kinetic-static .kinetic-service-footer{position:relative;inset:auto;max-width:1120px;margin:32px auto 0;display:flex;justify-content:flex-start}
+#services.kinetic-static .kinetic-service-navigation,#services.kinetic-static .kinetic-service-progress{display:none}
+@media(max-width:760px){#services .kinetic-service-arena{grid-template-columns:minmax(0,1fr)}#services.kinetic-ready .kinetic-service-heading{top:108px}#services .kinetic-service-heading h2{font-size:28px!important}#services.kinetic-ready .kinetic-service-arena{perspective:1000px;perspective-origin:50% 57%}#services.kinetic-ready .kinetic-service-card{top:57%;width:min(78vw,390px);aspect-ratio:1.4/1;padding:22px}#services .kinetic-service-copy{gap:12px}#services .kinetic-service-card h3{font-size:clamp(26px,7.2vw,34px)!important}#services .kinetic-service-card p{font-size:13px;line-height:1.55}#services .kinetic-service-number{font-size:9px}#services.kinetic-ready .kinetic-service-footer{left:24px;right:24px;bottom:20px;grid-template-columns:1fr 1fr;gap:9px}#services .kinetic-service-navigation{grid-column:1/-1;grid-row:1;gap:12px}#services .kinetic-service-progress{grid-column:2;grid-row:2}#services .kinetic-service-cta{grid-column:1;grid-row:2}#services .kinetic-service-tab{width:30px}#services.kinetic-static .kinetic-service-arena{display:grid;grid-template-columns:minmax(0,1fr)}#services.kinetic-static .kinetic-service-card{min-height:260px;width:auto;aspect-ratio:auto}#services.kinetic-static .kinetic-service-footer{display:flex}}
+@media(prefers-reduced-motion:reduce){#services .kinetic-service-card{will-change:auto;transform:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stats">Skip to content</a>
@@ -794,86 +840,22 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 
 
 <!-- ── 4. WHAT WE DO ── -->
-<section id="services" class="section-dark" aria-labelledby="services-heading">
-  <div class="services-scene">
-    <div class="services-backdrops" aria-hidden="true">
-      <div class="services-backdrop" data-bg="fast-service-1.webp" style="--real-focal-desktop:50% 50%;--real-focal-mobile:50% 50%"></div>
-      <div class="services-backdrop" data-bg="fast-service-2.webp" style="--real-focal-desktop:50% 50%;--real-focal-mobile:50% 50%"></div>
-      <div class="services-backdrop" data-bg="fast-service-3.webp" style="--real-focal-desktop:65% 45%;--real-focal-mobile:65% 45%"></div>
-      <div class="services-backdrop" data-bg="fast-service-4.webp" style="--real-focal-desktop:50% 45%;--real-focal-mobile:50% 45%"></div>
-      <div class="services-backdrop" data-bg="fast-service-5.webp" style="--real-focal-desktop:50% 50%;--real-focal-mobile:50% 50%"></div>
-    </div>
-    <header class="services-header">
-      <p class="eyebrow">What we do</p>
-      <h2 class="services-main-title" id="services-heading">We build the brand.<br><em>You live it.</em></h2>
-    </header>
-    <div class="services-shell">
-      <div class="services-frame">
-        <div class="services-cube-viewport">
-          <div class="services-cube">
-            <div class="services-face services-face-front"></div>
-            <div class="services-face services-face-next" aria-hidden="true" inert></div>
-            <div class="services-cap services-cap-left" aria-hidden="true"></div>
-            <div class="services-cap services-cap-right" aria-hidden="true"></div>
-            <div class="services-cap services-cap-top" aria-hidden="true"></div>
-            <div class="services-cap services-cap-back" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="services-panel-bank">
-            <article class="services-panel" id="service-panel-01" role="tabpanel" aria-labelledby="service-tab-01" tabindex="0">
-              <span class="services-panel-number" aria-hidden="true">01</span>
-              <div class="services-panel-copy">
-                <h3 class="services-panel-title">Cinematic Production</h3>
-                <p class="services-panel-description">A travelling crew for camera, direction and editing.</p>
-              </div>
-            </article>
-            <article class="services-panel" id="service-panel-02" role="tabpanel" aria-labelledby="service-tab-02" tabindex="0">
-              <span class="services-panel-number" aria-hidden="true">02</span>
-              <div class="services-panel-copy">
-                <h3 class="services-panel-title">Brand Identity</h3>
-                <p class="services-panel-description">A distinct identity that helps the right brands find you.</p>
-              </div>
-            </article>
-            <article class="services-panel" id="service-panel-03" role="tabpanel" aria-labelledby="service-tab-03" tabindex="0">
-              <span class="services-panel-number" aria-hidden="true">03</span>
-              <div class="services-panel-copy">
-                <h3 class="services-panel-title">Monetization Strategy</h3>
-                <p class="services-panel-description">Introductions and partnerships aligned with your niche.</p>
-              </div>
-            </article>
-            <article class="services-panel" id="service-panel-04" role="tabpanel" aria-labelledby="service-tab-04" tabindex="0">
-              <span class="services-panel-number" aria-hidden="true">04</span>
-              <div class="services-panel-copy">
-                <h3 class="services-panel-title">Income Strategy</h3>
-                <p class="services-panel-description">Pricing, negotiation and deal support.</p>
-              </div>
-            </article>
-            <article class="services-panel" id="service-panel-05" role="tabpanel" aria-labelledby="service-tab-05" tabindex="0">
-              <span class="services-panel-number" aria-hidden="true">05</span>
-              <div class="services-panel-copy">
-                <h3 class="services-panel-title">Creator Growth</h3>
-                <p class="services-panel-description">Content planning and community support for steady growth.</p>
-              </div>
-            </article>
-        </div>
-        <div class="services-footer">
-          <a class="services-cta" href="#cta">Apply now <span aria-hidden="true">&#8599;</span></a>
-          <div class="services-footer-controls">
-            <p class="services-progress" aria-live="polite" aria-atomic="true"><span class="services-count">01 / 05</span><span class="services-sr services-current-name">, Cinematic Production</span></p>
-            <div class="services-controls">
-              <button class="services-arrow" type="button" data-service-direction="-1" aria-label="Previous service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-              <button class="services-arrow" type="button" data-service-direction="1" aria-label="Next service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="services-tabs" role="tablist" aria-label="Explore our five services" aria-orientation="vertical">
-        <button type="button" class="services-tab" id="service-tab-01" role="tab" aria-controls="service-panel-01" aria-selected="true" tabindex="0" title="Cinematic Production"><span class="services-sr">Cinematic Production</span></button>
-        <button type="button" class="services-tab" id="service-tab-02" role="tab" aria-controls="service-panel-02" aria-selected="false" tabindex="-1" title="Brand Identity"><span class="services-sr">Brand Identity</span></button>
-        <button type="button" class="services-tab" id="service-tab-03" role="tab" aria-controls="service-panel-03" aria-selected="false" tabindex="-1" title="Monetization Strategy"><span class="services-sr">Monetization Strategy</span></button>
-        <button type="button" class="services-tab" id="service-tab-04" role="tab" aria-controls="service-panel-04" aria-selected="false" tabindex="-1" title="Income Strategy"><span class="services-sr">Income Strategy</span></button>
-        <button type="button" class="services-tab" id="service-tab-05" role="tab" aria-controls="service-panel-05" aria-selected="false" tabindex="-1" title="Creator Growth"><span class="services-sr">Creator Growth</span></button>
-      </div>
+<section id="services" class="services-kinetic" aria-labelledby="services-heading">
+  <div class="kinetic-service-scene">
+    <header class="kinetic-service-heading"><p>What we do</p><h2 id="services-heading">We build the brand.<br><em>You live it.</em></h2></header>
+    <div class="kinetic-service-arena"><article class="kinetic-service-card" id="service-panel-01" role="tabpanel" aria-labelledby="service-tab-01" tabindex="0"><div class="kinetic-service-copy"><span class="kinetic-service-number" aria-hidden="true">01 / 05</span><h3>Cinematic Production</h3><p>A travelling crew for camera, direction and editing.</p></div></article>
+<article class="kinetic-service-card" id="service-panel-02" role="tabpanel" aria-labelledby="service-tab-02" tabindex="0"><div class="kinetic-service-copy"><span class="kinetic-service-number" aria-hidden="true">02 / 05</span><h3>Brand Identity</h3><p>A distinct identity that helps the right brands find you.</p></div></article>
+<article class="kinetic-service-card" id="service-panel-03" role="tabpanel" aria-labelledby="service-tab-03" tabindex="0"><div class="kinetic-service-copy"><span class="kinetic-service-number" aria-hidden="true">03 / 05</span><h3>Monetization Strategy</h3><p>Introductions and partnerships aligned with your niche.</p></div></article>
+<article class="kinetic-service-card" id="service-panel-04" role="tabpanel" aria-labelledby="service-tab-04" tabindex="0"><div class="kinetic-service-copy"><span class="kinetic-service-number" aria-hidden="true">04 / 05</span><h3>Income Strategy</h3><p>Pricing, negotiation and deal support.</p></div></article>
+<article class="kinetic-service-card" id="service-panel-05" role="tabpanel" aria-labelledby="service-tab-05" tabindex="0"><div class="kinetic-service-copy"><span class="kinetic-service-number" aria-hidden="true">05 / 05</span><h3>Creator Growth</h3><p>Content planning and community support for steady growth.</p></div></article></div>
+    <div class="kinetic-service-footer">
+      <a class="kinetic-service-cta" href="#cta">Apply now <span aria-hidden="true">↗</span></a>
+      <div class="kinetic-service-navigation"><button class="kinetic-service-arrow" type="button" data-kinetic-direction="-1" aria-label="Previous service">←</button><div class="kinetic-service-tabs" role="tablist" aria-label="Explore our five services" aria-orientation="horizontal"><button class="kinetic-service-tab" id="service-tab-01" type="button" role="tab" aria-controls="service-panel-01" aria-selected="true" tabindex="0"><span class="kinetic-sr">Cinematic Production</span></button>
+<button class="kinetic-service-tab" id="service-tab-02" type="button" role="tab" aria-controls="service-panel-02" aria-selected="false" tabindex="-1"><span class="kinetic-sr">Brand Identity</span></button>
+<button class="kinetic-service-tab" id="service-tab-03" type="button" role="tab" aria-controls="service-panel-03" aria-selected="false" tabindex="-1"><span class="kinetic-sr">Monetization Strategy</span></button>
+<button class="kinetic-service-tab" id="service-tab-04" type="button" role="tab" aria-controls="service-panel-04" aria-selected="false" tabindex="-1"><span class="kinetic-sr">Income Strategy</span></button>
+<button class="kinetic-service-tab" id="service-tab-05" type="button" role="tab" aria-controls="service-panel-05" aria-selected="false" tabindex="-1"><span class="kinetic-sr">Creator Growth</span></button></div><button class="kinetic-service-arrow" type="button" data-kinetic-direction="1" aria-label="Next service">→</button></div>
+      <p class="kinetic-service-progress" aria-live="off"><span class="kinetic-service-count">01 / 05</span><span class="kinetic-sr kinetic-current-name">, Cinematic Production</span></p>
     </div>
   </div>
 </section>
@@ -1295,216 +1277,56 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 
 </script>
 <script id="services-interaction">
-
-
-// Five native-scroll scenes. Controls never intercept the page's wheel/touch scrolling.
 (function(){
-  var section=document.getElementById('services');
-  if(!section)return;
-  var scene=section.querySelector('.services-scene');
-  var header=section.querySelector('.services-header');
-  var shell=section.querySelector('.services-shell');
-  var cubeViewport=section.querySelector('.services-cube-viewport');
-  var tablist=section.querySelector('.services-tabs');
-  var tabs=Array.prototype.slice.call(section.querySelectorAll('.services-tab'));
-  var panels=Array.prototype.slice.call(section.querySelectorAll('.services-panel'));
-  var backdrops=Array.prototype.slice.call(section.querySelectorAll('.services-backdrop'));
-  var bank=section.querySelector('.services-panel-bank');
-  var cube=section.querySelector('.services-cube');
-  var front=section.querySelector('.services-face-front');
-  var next=section.querySelector('.services-face-next');
-  var oppositeCap=section.querySelector('.services-cap-top');
-  if(!scene||!tablist||!cube||!bank||tabs.length!==panels.length||!tabs.length)return;
-  var count=section.querySelector('.services-count');
-  var currentName=section.querySelector('.services-current-name');
-  var previousButton=section.querySelector('[data-service-direction="-1"]');
-  var nextButton=section.querySelector('[data-service-direction="1"]');
-  var reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
-  var mobile=window.matchMedia('(max-width:600px)');
-  var active=0,shown=0,requested=0,manualTarget=null,queued=null,turning=false,animation=null;
-  var frame=0,measureFrame=0,step=1,sectionTop=0,sectionHeight=0,scrollStart=0,unpinned=false,scrollDriven=true,backdropActive=-1,layoutWidth=0,layoutHeight=0;
-  function clamp(value){return Math.max(0,Math.min(panels.length-1,value));}
-  function setPanelState(panel,selected){
-    panel.setAttribute('aria-hidden',String(!selected));
-    panel.inert=!selected;
-    panel.tabIndex=selected?0:-1;
-  }
-  function updateControls(index){
-    active=index;
-    if(manualTarget===null)requested=index;
-    tabs.forEach(function(tab,i){
-      var selected=i===index;
-      tab.setAttribute('aria-selected',String(selected));
-      tab.tabIndex=selected?0:-1;
-      setPanelState(panels[i],selected);
-    });
-    if(count)count.textContent=String(index+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0');
-    if(currentName)currentName.textContent=', '+tabs[index].textContent.trim();
-    if(previousButton)previousButton.disabled=index===0;
-    if(nextButton)nextButton.disabled=index===panels.length-1;
-  }
-  function showBackdrop(index){if(index===backdropActive)return;backdropActive=index;backdrops.forEach(function(background,i){background.style.opacity=i===index?'1':'0';});}
-  function placeSettled(index){
-    if(animation){animation.cancel();animation=null;}
-    cube.classList.remove('is-turning');
-    cube.style.transform=reduced.matches?'none':'translateZ(calc(-1 * var(--services-depth))) rotateX(0deg)';
-    panels.forEach(function(panel,i){panel.hidden=i!==index;setPanelState(panel,i===index);if(i!==index&&panel.parentNode!==bank)bank.appendChild(panel);});
-    front.appendChild(panels[index]);
-    panels[index].hidden=false;
-    next.setAttribute('aria-hidden','true');next.inert=true;
-    front.removeAttribute('aria-hidden');front.inert=false;
-    shown=index;
-    turning=false;
-    updateControls(index);
-  }
-  function finishTurn(index){
-    placeSettled(index);
-    if(manualTarget===index&&!unpinned&&Math.abs(window.scrollY-(sectionTop+index*step))<3){manualTarget=null;requested=index;}
-    var pending=queued;queued=null;
-    if(pending!==null&&pending!==shown)turnTo(pending);
-  }
-  function turnTo(index){
-    index=clamp(index);
-    if(turning){queued=index===active?null:index;return;}
-    if(index===shown)return;
-    if(reduced.matches){placeSettled(index);showBackdrop(index);return;}
-    turning=true;
-    var direction=index>shown?1:-1;
-    next.style.transform='rotateX('+(-direction*90)+'deg) translateZ(var(--services-depth))';
-    if(oppositeCap)oppositeCap.style.transform='rotateX('+(direction*90)+'deg) translateZ(var(--services-depth))';
-    next.appendChild(panels[index]);panels[index].hidden=false;
-    front.setAttribute('aria-hidden','true');front.inert=true;
-    next.removeAttribute('aria-hidden');next.inert=false;
-    var focused=document.activeElement;
-    if(panels[shown].contains(focused))tabs[index].focus({preventScroll:true});
-    updateControls(index);
-    showBackdrop(index);
-    cube.classList.add('is-turning');
-    if(!cube.animate){placeSettled(index);return;}
-    animation=cube.animate([
-      {transform:'translateZ(calc(-1 * var(--services-depth))) rotateX(0deg)'},
-      {transform:'translateZ(calc(-1 * var(--services-depth))) rotateX('+(direction*90)+'deg)'}
-    ],{duration:mobile.matches?500:650,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});
-    animation.onfinish=function(){if(animation)animation.cancel();animation=null;finishTurn(index);};
-  }
-  function stageAtScroll(){
-    var progress=(window.scrollY-scrollStart)/step;
-    return clamp(Math.round(progress));
-  }
-  function renderScroll(){
-    frame=0;
-    if(!scrollDriven)return;
-    var index=stageAtScroll();
-    if(!unpinned&&manualTarget!==null&&Math.abs(window.scrollY-(sectionTop+manualTarget*step))<2)manualTarget=null;
-    if(manualTarget===null)requested=index;
-    else index=manualTarget;
-    if(index!==active||turning)turnTo(index);
-  }
-  function queueScroll(){
-    if(!scrollDriven)return;
-    var y=window.scrollY;
-    if(y+window.innerHeight<sectionTop-200||y>sectionTop+sectionHeight+200){
-      if(turning){queued=null;placeSettled(stageAtScroll());showBackdrop(shown);}
-      return;
-    }
-    if(!frame)frame=window.requestAnimationFrame(renderScroll);
-  }
-  function measure(){
-    var previousUnpinned=unpinned;
-    var currentHeight=window.innerHeight;
-    // Ignore mobile address-bar height changes; orientation and large resizes still remeasure.
-    if(!mobile.matches||Math.abs(window.innerWidth-layoutWidth)>1||Math.abs(currentHeight-layoutHeight)>140){
-      layoutWidth=window.innerWidth;layoutHeight=currentHeight;
-    }
-    var viewportHeight=mobile.matches?layoutHeight:currentHeight;
-    // Measure only when layout changes; scroll frames use the cached geometry.
-    var sceneStyle=window.getComputedStyle(scene);
-    var headerStyle=header?window.getComputedStyle(header):null;
-    var padding=(parseFloat(sceneStyle.paddingTop)||0)+(parseFloat(sceneStyle.paddingBottom)||0);
-    var headerSize=header?header.offsetHeight+(parseFloat(headerStyle.marginTop)||0)+(parseFloat(headerStyle.marginBottom)||0):0;
-    var requiredHeight=padding+headerSize+(shell?shell.offsetHeight:0)+24;
-    var phoneFits=mobile.matches&&viewportHeight>=Math.max(680,requiredHeight);
-    unpinned=reduced.matches||(mobile.matches?!phoneFits:viewportHeight<640);
-    scrollDriven=!reduced.matches&&(!unpinned||mobile.matches);
-    section.classList.toggle('services-reduced',reduced.matches);
-    section.classList.toggle('services-unpinned',unpinned);
-    section.classList.toggle('services-mobile-flow',mobile.matches&&unpinned&&!reduced.matches);
-    tablist.setAttribute('aria-orientation',mobile.matches?'horizontal':'vertical');
-    var sceneHeight=scene.offsetHeight;
-    sectionTop=section.getBoundingClientRect().top+window.scrollY;
-    // A tall phone uses ~2.36 screens; desktop uses three screens for all five stages.
-    step=Math.max(1,mobile.matches?viewportHeight*.34:sceneHeight*.5);
-    scrollStart=sectionTop;
-    sectionHeight=sceneHeight+(unpinned?0:step*(panels.length-1));
-    if(!unpinned)section.style.setProperty('--services-scroll-height',sectionHeight+'px');
-    else section.style.removeProperty('--services-scroll-height');
-    // Short phones keep natural page flow; the passing card still reacts to scrolling.
-    if(mobile.matches&&unpinned&&!reduced.matches&&cubeViewport){
-      var cardTop=cubeViewport.getBoundingClientRect().top+window.scrollY;
-      scrollStart=cardTop-viewportHeight*.72;
-      step=Math.max(1,(cubeViewport.offsetHeight+viewportHeight*.47)/Math.max(1,panels.length-1));
-    }
-    if(reduced.matches||previousUnpinned!==unpinned){queued=null;placeSettled(active);showBackdrop(active);}
-    if(scrollDriven)queueScroll();
-  }
-  function queueMeasure(){if(!measureFrame)measureFrame=window.requestAnimationFrame(function(){measureFrame=0;measure();});}
-  function choose(index,focusTab){
-    requested=clamp(index);
-    manualTarget=requested;
-    if(focusTab)tabs[requested].focus({preventScroll:true});
-    turnTo(requested);
-    if(unpinned)return;
-    var top=sectionTop+requested*step;
-    window.scrollTo({top:top,behavior:reduced.matches?'instant':'smooth'});
-    if(Math.abs(window.scrollY-top)<2)turnTo(requested);
-  }
-  tabs.forEach(function(tab,i){tab.addEventListener('click',function(){choose(i,false);});});
-  tablist.addEventListener('keydown',function(event){
-    var index=tabs.indexOf(event.target);if(index<0)return;
-    var target;
-    if(event.key==='ArrowDown'||event.key==='ArrowRight')target=index+1;
-    else if(event.key==='ArrowUp'||event.key==='ArrowLeft')target=index-1;
-    else if(event.key==='Home')target=0;
-    else if(event.key==='End')target=tabs.length-1;
-    else return;
-    event.preventDefault();choose(target,true);
-  });
-  section.querySelectorAll('[data-service-direction]').forEach(function(button){
-    button.addEventListener('click',function(){choose(requested+Number(button.getAttribute('data-service-direction')),false);});
-  });
-  function useScrollSelection(){manualTarget=null;requested=scrollDriven?stageAtScroll():active;}
-  // Horizontal touch gestures change cards; vertical gestures remain native page scrolling.
-  if(cubeViewport){
-    var swipeStart=null;
-    cubeViewport.addEventListener('touchstart',function(event){
-      if(!mobile.matches||event.touches.length!==1){swipeStart=null;return;}
-      swipeStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
-    },{passive:true});
-    cubeViewport.addEventListener('touchend',function(event){
-      if(!swipeStart||!event.changedTouches.length)return;
-      var dx=event.changedTouches[0].clientX-swipeStart.x;
-      var dy=event.changedTouches[0].clientY-swipeStart.y;
-      swipeStart=null;
-      if(Math.abs(dx)>=48&&Math.abs(dx)>Math.abs(dy)*1.35)choose(requested+(dx<0?1:-1),false);
-    },{passive:true});
-    cubeViewport.addEventListener('touchcancel',function(){swipeStart=null;},{passive:true});
-  }
-  window.addEventListener('wheel',useScrollSelection,{passive:true});
-  window.addEventListener('touchstart',useScrollSelection,{passive:true});
-  window.addEventListener('keydown',function(event){if(event.key==='PageDown'||event.key==='PageUp'||event.key===' '||event.key==='Escape')useScrollSelection();});
-  window.addEventListener('scroll',queueScroll,{passive:true});
-  window.addEventListener('resize',function(){
-    if(mobile.matches&&Math.abs(window.innerWidth-layoutWidth)<=1&&Math.abs(window.innerHeight-layoutHeight)<=140)return;
-    queueMeasure();
-  },{passive:true});
-  if(reduced.addEventListener)reduced.addEventListener('change',queueMeasure);
-  if(mobile.addEventListener)mobile.addEventListener('change',queueMeasure);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueMeasure);
-  section.classList.add('services-ready');
-  placeSettled(0);showBackdrop(0);measure();
+'use strict';
+var section=document.querySelector('#services.services-kinetic');if(!section)return;
+var cards=Array.from(section.querySelectorAll('.kinetic-service-card')),tabs=Array.from(section.querySelectorAll('.kinetic-service-tab'));
+var count=section.querySelector('.kinetic-service-count'),currentName=section.querySelector('.kinetic-current-name'),previous=section.querySelector('[data-kinetic-direction="-1"]'),next=section.querySelector('[data-kinetic-direction="1"]');
+var reduced=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:760px)');
+var frame=0,active=-1,staticMode=false,lastStatic=null,sectionTop=0,sectionHeight=1,vw=1,vh=1,step=1,hold=0,manualDestination=null;
+function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
+function setActive(index){
+ if(index===active&&lastStatic===staticMode)return;active=index;lastStatic=staticMode;
+ cards.forEach(function(card,i){var selected=i===index;card.classList.toggle('is-current',selected);card.setAttribute('aria-hidden',String(!staticMode&&!selected));card.inert=!staticMode&&!selected;card.tabIndex=!staticMode&&selected?0:-1;});
+ tabs.forEach(function(tab,i){tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+ count.textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');currentName.textContent=', '+cards[index].querySelector('h3').textContent;
+ previous.disabled=index===0;next.disabled=index===cards.length-1;section.setAttribute('data-service-index',String(index));
+}
+function paint(){
+ frame=0;if(staticMode){setActive(Math.max(0,active));return;}
+ var position=clamp((scrollY-sectionTop-hold)/step,0,cards.length-1);
+ var radiusX=mobile.matches?vw*.55:Math.min(vw*.36,650),radiusZ=mobile.matches?180:Math.min(vw*.28,420),spacingY=vh*(mobile.matches ? .2 : .3);
+ cards.forEach(function(card,i){var relative=i-position,angle=relative*60,radians=angle*Math.PI/180,x=Math.sin(radians)*radiusX,y=relative*spacingY,z=(Math.cos(radians)-1)*radiusZ;
+ card.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,'+z.toFixed(2)+'px) rotateY('+(-angle).toFixed(2)+'deg) rotateZ('+(angle*.025).toFixed(2)+'deg)';
+ card.style.visibility=Math.abs(relative)>1.75?'hidden':'visible';card.style.zIndex=String(100-Math.round(Math.abs(relative)*10));
+ });
+ setActive(Math.round(position));section.setAttribute('data-service-position',position.toFixed(3));
+ if(manualDestination!==null&&Math.abs(scrollY-(sectionTop+hold+manualDestination*step))<2)manualDestination=null;
+}
+function queue(){if(!frame)frame=requestAnimationFrame(paint);}
+function measure(){
+ vw=section.clientWidth;vh=innerHeight;staticMode=reduced.matches||vh<600;
+ section.classList.toggle('kinetic-static',staticMode);hold=vh*.15;step=vh*(mobile.matches ? .6 : .7);sectionHeight=vh+hold*2+step*(cards.length-1);
+ if(staticMode)section.style.removeProperty('--kinetic-scroll-height');else section.style.setProperty('--kinetic-scroll-height',sectionHeight+'px');
+ sectionTop=section.getBoundingClientRect().top+scrollY;
+ if(staticMode)cards.forEach(function(card){card.style.visibility='visible';});lastStatic=null;paint();
+}
+function choose(index,focus){
+ index=clamp(index,0,cards.length-1);if(focus)tabs[index].focus({preventScroll:true});
+ if(staticMode){setActive(index);cards[index].scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'center'});return;}
+ manualDestination=index;window.scrollTo({top:sectionTop+hold+index*step,behavior:'smooth'});
+}
+tabs.forEach(function(tab,i){tab.addEventListener('click',function(){choose(i,false);});});
+section.querySelector('.kinetic-service-tabs').addEventListener('keydown',function(event){var index=tabs.indexOf(event.target);if(index<0)return;var target;
+ if(event.key==='ArrowRight'||event.key==='ArrowDown')target=index+1;else if(event.key==='ArrowLeft'||event.key==='ArrowUp')target=index-1;else if(event.key==='Home')target=0;else if(event.key==='End')target=cards.length-1;else return;
+ event.preventDefault();choose(target,true);
+});
+section.querySelectorAll('[data-kinetic-direction]').forEach(function(button){button.addEventListener('click',function(){choose((manualDestination===null?active:manualDestination)+Number(button.getAttribute('data-kinetic-direction')),false);});});
+window.addEventListener('scroll',function(){if(!staticMode&&scrollY+vh>sectionTop-vh&&scrollY<sectionTop+sectionHeight+vh)queue();},{passive:true});
+window.addEventListener('resize',measure,{passive:true});window.addEventListener('wheel',function(){manualDestination=null;},{passive:true});window.addEventListener('touchstart',function(){manualDestination=null;},{passive:true});
+if(reduced.addEventListener)reduced.addEventListener('change',measure);if(mobile.addEventListener)mobile.addEventListener('change',measure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+section.classList.add('kinetic-ready','services-ready');measure();
 })();
-
-
 </script>
 
 <script id="nav-interaction">
