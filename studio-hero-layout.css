@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Mr+Dafoe&display=swap');
+
+/* Hero body only. Existing navigation and cinematic scroll sequence stay intact. */
+#hero {
+  --hero-edge: 1.2vw;
+  position: relative !important;
+  display: block !important;
+  height: 100svh !important;
+  min-height: 600px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background: #28211e !important;
+}
+
+#hero .hero-photo-panel {
+  position: absolute !important;
+  inset: 1.6% auto 3.5% var(--hero-edge) !important;
+  width: 47.6% !important;
+  height: auto !important;
+  display: block !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background: #1e1815 !important;
+  z-index: 1 !important;
+}
+#hero .hero-photo-panel::after { display: none !important; }
+#hero .hero-photo-panel-inner {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+}
+#hero .hero-photo-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  opacity: 0 !important;
+  transition: opacity 1.15s ease-in-out !important;
+}
+#hero .hero-photo-slide.active { opacity: 1 !important; }
+#hero .hero-photo-slide img {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 38% !important;
+  filter: none !important;
+  transform: none !important;
+  border-radius: 0 !important;
+}
+#hero .hero-photo-slide[data-index='1'] img { object-position: 44% 40% !important; }
+#hero .hero-photo-slide[data-index='2'] img { object-position: 50% 40% !important; }
+
+#hero .hero-text-panel {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  padding: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+  z-index: 2 !important;
+}
+#hero .hero-split-tagline {
+  position: absolute !important;
+  top: 45% !important;
+  left: 75% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 26vw !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-family: 'Inter', 'Manrope', sans-serif !important;
+  font-size: clamp(23px, 2.25vw, 44px) !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: -.055em !important;
+  color: #fff3b0 !important;
+  mix-blend-mode: normal !important;
+}
+#hero .hero-split-tagline .solid-line {
+  display: block !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  color: #fff3b0 !important;
+}
+#hero .hero-split-tagline .italic-line {
+  display: block !important;
+  position: relative !important;
+  margin: -.04em 0 -.015em !important;
+  white-space: nowrap !important;
+  font-family: 'Mr Dafoe', cursive !important;
+  font-size: 1.8em !important;
+  line-height: .68 !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: #ff4d23 !important;
+  z-index: 1;
+}
+#hero .hero-split-tagline .orange-dot { color: inherit !important; }
+
+#hero .hero-brand-composition {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  color: #fff3b0;
+}
+#hero .hero-brand-monogram {
+  position: absolute;
+  left: 24%;
+  bottom: 4.5%;
+  font-family: 'Mr Dafoe', cursive;
+  font-weight: 400;
+  font-size: 30vw;
+  line-height: .7;
+  color: #ff4d23;
+  transform: rotate(-7deg);
+  transform-origin: 50% 100%;
+}
+#hero .hero-brand-name {
+  position: absolute;
+  left: 44.5%;
+  bottom: 5.2%;
+  font-family: 'Inter', 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 16.1vw;
+  line-height: .76;
+  letter-spacing: -.075em;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+#hero .hero-brand-descriptor {
+  position: absolute;
+  right: 2.4%;
+  bottom: 2.1%;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(9px, .65vw, 13px);
+  font-weight: 500;
+  letter-spacing: .38em;
+  line-height: 1;
+  color: #fff3b0;
+}
+
+#hero .hero-gallery-controls {
+  position: absolute;
+  bottom: 9px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  z-index: 4;
+}
+#hero .hero-photo-dots {
+  position: static !important;
+  display: flex !important;
+  gap: 0 !important;
+  transform: none !important;
+}
+#hero .hero-photo-dot,
+#hero .hero-gallery-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #fff3b0;
+  background: transparent !important;
+  cursor: pointer;
+  transform: none !important;
+}
+#hero .hero-photo-dot::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff3b0;
+  opacity: .55;
+  transition: opacity .2s;
+}
+#hero .hero-photo-dot.active::after { background: #ff4d23; opacity: 1; }
+#hero .hero-gallery-toggle svg { width: 10px; height: 10px; }
+#hero .hero-gallery-toggle:focus-visible,
+#hero .hero-photo-dot:focus-visible { outline: 2px solid #fff3b0 !important; outline-offset: -5px !important; }
+
+@media (min-width: 761px) and (max-height: 620px) {
+  #hero { min-height: 540px !important; }
+}
+@media (max-width: 760px) {
+  #hero { height: 100svh !important; min-height: 720px !important; }
+  #hero .hero-photo-panel {
+    inset: 96px 14px auto !important;
+    width: auto !important;
+    height: 51% !important;
+    border-radius: 14px !important;
+  }
+  #hero .hero-split-tagline {
+    top: 74% !important;
+    left: 50% !important;
+    width: 88% !important;
+    font-size: clamp(25px, 6.7vw, 40px) !important;
+  }
+  #hero .hero-brand-monogram { left: 8%; bottom: 2.8%; font-size: 44vw; }
+  #hero .hero-brand-name { left: 25%; bottom: 4.1%; font-size: 21.5vw; }
+  #hero .hero-brand-descriptor { right: 5%; bottom: 1.8%; font-size: 9px; letter-spacing: .32em; }
+  #hero .hero-gallery-controls { bottom: 3px; left: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero .hero-photo-slide { transition: none !important; }
+}

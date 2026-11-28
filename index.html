@@ -552,6 +552,8 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <link rel="stylesheet" href="studio-redesign.css?v=redesign-v11">
 <link rel="stylesheet" href="studio-hero-split.css?v=split-v2">
 <link rel="stylesheet" href="studio-scroll-sequence.css?v=seq-v1">
+<link rel="stylesheet" href="studio-hero-layout.css?v=cinematic-hero-20261128">
+<link rel="preload" as="image" href="hero-cinematic-creator.webp" imagesrcset="hero-cinematic-creator-640w.webp 640w, hero-cinematic-creator.webp 1122w" imagesizes="(max-width: 760px) calc(100vw - 28px), 48vw" fetchpriority="high">
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
@@ -620,52 +622,42 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <div class="hero-opening">
 <section id="hero" aria-label="Fanfuse Studios — hero">
 
-  <!-- LEFT: auto-cycling portrait photos (rounded container) -->
-  <div class="hero-photo-panel" aria-hidden="true">
+  <div class="hero-photo-panel" role="group" aria-label="Fanfuse cinematic photo gallery">
     <div class="hero-photo-panel-inner">
       <div class="hero-photo-slide active" data-index="0">
-        <img src="fast-process-test-shoot.webp" alt="" loading="eager" fetchpriority="high">
+        <img src="hero-cinematic-creator.webp" srcset="hero-cinematic-creator-640w.webp 640w, hero-cinematic-creator.webp 1122w" sizes="(max-width: 760px) calc(100vw - 28px), 48vw" alt="A female travel creator on a Mediterranean balcony at dusk" width="1122" height="1402" fetchpriority="high" loading="eager" decoding="async">
       </div>
-      <div class="hero-photo-slide" data-index="1">
-        <img src="fast-process-strategy.webp" alt="" loading="lazy">
+      <div class="hero-photo-slide" data-index="1" aria-hidden="true">
+        <img src="hero-cinematic-studio.webp" srcset="hero-cinematic-studio-640w.webp 640w, hero-cinematic-studio.webp 1122w" sizes="(max-width: 760px) calc(100vw - 28px), 48vw" alt="A cinematographer preparing a light beside a cinema camera in a working studio" width="1122" height="1402" loading="eager" fetchpriority="low" decoding="async">
       </div>
-      <div class="hero-photo-slide" data-index="2">
-        <img src="fast-process-production.webp" alt="" loading="lazy">
+      <div class="hero-photo-slide" data-index="2" aria-hidden="true">
+        <img src="hero-cinematic-team.webp" srcset="hero-cinematic-team-640w.webp 640w, hero-cinematic-team.webp 1122w" sizes="(max-width: 760px) calc(100vw - 28px), 48vw" alt="A creator and production team reviewing a take on a coastal terrace" width="1122" height="1402" loading="eager" fetchpriority="low" decoding="async">
       </div>
-      <div class="hero-photo-slide" data-index="3">
-        <img src="fast-process-apply.webp" alt="" loading="lazy">
-      </div>
-      <!-- Dot indicators -->
-      <div class="hero-photo-dots" role="group" aria-label="Photo gallery navigation">
-        <button class="hero-photo-dot active" data-slide="0" aria-label="Photo 1"></button>
-        <button class="hero-photo-dot" data-slide="1" aria-label="Photo 2"></button>
-        <button class="hero-photo-dot" data-slide="2" aria-label="Photo 3"></button>
-        <button class="hero-photo-dot" data-slide="3" aria-label="Photo 4"></button>
+      <div class="hero-gallery-controls">
+        <div class="hero-photo-dots" role="group" aria-label="Choose a cinematic photo">
+          <button class="hero-photo-dot active" data-slide="0" type="button" aria-label="Show creator portrait" aria-pressed="true"></button>
+          <button class="hero-photo-dot" data-slide="1" type="button" aria-label="Show film studio" aria-pressed="false"></button>
+          <button class="hero-photo-dot" data-slide="2" type="button" aria-label="Show production team" aria-pressed="false"></button>
+        </div>
+        <button class="hero-gallery-toggle" type="button" aria-label="Pause photo slideshow">
+          <svg class="hero-gallery-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1h3v10H2zm5 0h3v10H7z"/></svg>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- RIGHT: brand + tagline text -->
   <div class="hero-text-panel">
-    <!-- top-right mini cta -->
-    <a href="#cta" class="hero-text-panel-cta" aria-label="Apply to Fanfuse Studios">Apply now ↗</a>
-
-    <p class="hero-split-eyebrow">Cinematic Travel Production</p>
-
     <h1 class="hero-split-tagline">
-      <span class="solid-line">Real craft<span class="orange-dot">.</span></span>
+      <span class="solid-line">Real craft.</span>
       <span class="italic-line">Real people.</span>
-      <span class="solid-line">Real results<span class="orange-dot">.</span></span>
+      <span class="solid-line">Real results.</span>
     </h1>
+  </div>
 
-    <p class="hero-split-body">Cinematic travel content. A stronger personal brand. Paid partnerships that take you further — built for women creators ready for their next chapter.</p>
-
-    <a href="#cta" class="hero-split-btn">
-      <span class="hero-split-btn-label">Explore your chapter</span>
-      <span class="hero-split-btn-arr" aria-hidden="true">↗</span>
-    </a>
-
-    <p class="hero-split-scroll-hint" aria-hidden="true">Scroll to explore</p>
+  <div class="hero-brand-composition" aria-hidden="true">
+    <span class="hero-brand-monogram">F</span>
+    <span class="hero-brand-name">fanfuse</span>
+    <span class="hero-brand-descriptor">STUDIOS</span>
   </div>
 
 </section>
@@ -1937,48 +1929,57 @@ html{scroll-padding-top:90px}section[id]{scroll-margin-top:90px}
 <script id="hero-split-behavior">
 (function(){
   'use strict';
+  var hero = document.getElementById('hero');
+  if (!hero) return;
+  var panel = hero.querySelector('.hero-photo-panel');
+  var slides = Array.from(hero.querySelectorAll('.hero-photo-slide'));
+  var dots = Array.from(hero.querySelectorAll('.hero-photo-dot'));
+  var toggle = hero.querySelector('.hero-gallery-toggle');
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var active = 0, timer = 0, paused = false, hovering = false, focused = false, visible = true;
 
-  /* ── PHOTO SLIDER ── */
-  var slides = document.querySelectorAll('.hero-photo-slide');
-  var dots   = document.querySelectorAll('.hero-photo-dot');
-  var current = 0;
-  var timer;
-
-  function goTo(n) {
-    slides[current].classList.remove('active');
-    dots[current].classList.remove('active');
-    current = (n + slides.length) % slides.length;
-    slides[current].classList.add('active');
-    dots[current].classList.add('active');
+  function stop(){ window.clearTimeout(timer); timer = 0; }
+  function schedule(){
+    stop();
+    if (slides.length < 2 || paused || hovering || focused || !visible || document.hidden || motion.matches) return;
+    timer = window.setTimeout(function(){ show((active + 1) % slides.length); }, 4800);
   }
-
-  function next() { goTo(current + 1); }
-
-  function startTimer() {
-    clearInterval(timer);
-    timer = setInterval(next, 3800);
-  }
-
-  if (slides.length > 1) {
-    startTimer();
-    dots.forEach(function(dot) {
-      dot.addEventListener('click', function() {
-        goTo(parseInt(this.getAttribute('data-slide'), 10));
-        startTimer();
-      });
+  function show(index){
+    if (!slides[index]) return;
+    active = index;
+    slides.forEach(function(slide, i){
+      slide.classList.toggle('active', i === active);
+      slide.setAttribute('aria-hidden', String(i !== active));
     });
-    // Pause on hover
-    var photoPanel = document.querySelector('.hero-photo-panel');
-    if (photoPanel) {
-      photoPanel.addEventListener('mouseenter', function() { clearInterval(timer); });
-      photoPanel.addEventListener('mouseleave', startTimer);
-    }
+    dots.forEach(function(dot, i){
+      dot.classList.toggle('active', i === active);
+      dot.setAttribute('aria-pressed', String(i === active));
+    });
+    schedule();
   }
-
-
+  dots.forEach(function(dot, index){ dot.addEventListener('click', function(){ show(index); }); });
+  if (toggle) toggle.addEventListener('click', function(){
+    paused = !paused;
+    toggle.setAttribute('aria-label', paused ? 'Resume photo slideshow' : 'Pause photo slideshow');
+    toggle.innerHTML = paused
+      ? '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg>'
+      : '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1h3v10H2zm5 0h3v10H7z"/></svg>';
+    schedule();
+  });
+  panel.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ hovering = true; stop(); } });
+  panel.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ hovering = false; schedule(); } });
+  panel.addEventListener('focusin', function(){ focused = true; stop(); });
+  panel.addEventListener('focusout', function(e){ focused = panel.contains(e.relatedTarget); schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  if (motion.addEventListener) motion.addEventListener('change', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){ visible = entries[0].isIntersecting; schedule(); }, {threshold: .1}).observe(hero);
+  }
+  schedule();
 })();
 </script>
 <script src="studio-scroll-sequence.js?v=seq-v1" defer></script>
 </body>
 </html>
+
 
