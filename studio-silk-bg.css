@@ -1,0 +1,160 @@
+/*
+  studio-silk-bg.css
+  Astronomia-inspired cognac brown — single colour, full site.
+  Silk shimmer: a slow drifting radial glow that feels like light
+  moving across woven silk/satin. No heavy animations, no jarring FX.
+*/
+
+/* ── 1. Root colour tokens ── */
+:root {
+  --silk-bg:      #1C0D05;   /* base: deep burnt cognac */
+  --silk-mid:     #2B1508;   /* midtone warm mahogany   */
+  --silk-sheen:   #3D1E0A;   /* highlight band          */
+  --silk-glow:    #5C2E0F;   /* brightest shimmer point */
+}
+
+/* ── 2. Body & html — override everything ── */
+html, body {
+  background: var(--silk-bg) !important;
+}
+
+/* ── 3. Silk shimmer layer — fixed pseudo on body ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  /* Two overlapping radial glows that drift independently */
+  background:
+    radial-gradient(
+      ellipse 70% 55% at var(--sx, 30%) var(--sy, 40%),
+      rgba(92,46,15, 0.18) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at var(--sx2, 70%) var(--sy2, 65%),
+      rgba(61,30,10, 0.14) 0%,
+      transparent 65%
+    );
+
+  animation: silk-drift 14s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes silk-drift {
+  0%   { opacity: 0.6; filter: blur(0px); }
+  30%  { opacity: 0.9; filter: blur(1px); }
+  60%  { opacity: 0.7; filter: blur(0px); }
+  100% { opacity: 1.0; filter: blur(1.5px); }
+}
+
+/* ── 4. Moving glow — JS-free, pure CSS custom-property animation ── */
+@property --silk-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 28%;
+}
+@property --silk-y {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 35%;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 45% at var(--silk-x) var(--silk-y),
+    rgba(80, 38, 10, 0.22) 0%,
+    transparent 68%
+  );
+  animation:
+    silk-x-drift 18s ease-in-out infinite alternate,
+    silk-y-drift 13s ease-in-out infinite alternate;
+}
+
+@keyframes silk-x-drift {
+  0%   { --silk-x: 20%; }
+  50%  { --silk-x: 55%; }
+  100% { --silk-x: 78%; }
+}
+@keyframes silk-y-drift {
+  0%   { --silk-y: 25%; }
+  50%  { --silk-y: 60%; }
+  100% { --silk-y: 38%; }
+}
+
+/* ── 5. All major sections — same warm base ── */
+section,
+header,
+nav,
+footer,
+.studio-footer-reveal,
+#hero,
+#stats,
+#services,
+#process,
+#portfolio,
+#testimonials,
+#faq,
+#cta,
+.reveal-footer-base,
+.nav-dropdown {
+  background: transparent !important;
+}
+
+/* Keep the apply modal dark — it has its own bg */
+#apply-modal,
+.apply-sheet {
+  background-color: initial;
+}
+
+/* ── 6. Override hardcoded backgrounds from other CSS files ── */
+body,
+.section-dark,
+#how,
+#spots,
+#cta,
+footer,
+.nav-overlay,
+.nav-overlay-header,
+.studio-footer,
+.studio-footer::before,
+.reveal-footer-base,
+.footer-photo-cta {
+  background-color: var(--silk-bg) !important;
+  background-image: none !important;
+}
+
+/* footer scene keep its subtle dark gradient but warm it */
+.footer-scene-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(28,13,5,0.0) 0%,
+    rgba(28,13,5,0.5) 60%,
+    var(--silk-bg) 100%
+  ) !important;
+}
+
+.studio-footer {
+  border-top: 1px solid rgba(210,160,100,.12) !important;
+}
+
+/* Tier cards, spots, overlays */
+.tier { background: rgba(44,22,8,0.6) !important; }
+
+/* Nav dropdown */
+.nav-dropdown { background: var(--silk-mid) !important; }
+
+/* hero video area stays transparent so video shows through */
+#hero,
+.hero-section,
+.hero-opening { background: transparent !important; }
+
+/* Keep the apply modal sheet dark */
+.apply-sheet { background: #1a0e06 !important; }
