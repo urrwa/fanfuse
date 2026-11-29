@@ -114,22 +114,49 @@ footer,
   background-color: initial;
 }
 
-/* ── 6. Override hardcoded backgrounds from other CSS files ── */
+/* ── 6. Override ALL hardcoded black/dark backgrounds site-wide ── */
 body,
 .section-dark,
+.section-dark::before,
 #how,
 #spots,
 #cta,
+#stats,
+#services,
+#services.services-kinetic,
+#services .kinetic-service-scene,
+#services .services-backdrops,
+#tiers,
+#faq,
+#problem,
+#scroll-sequence .scroll-scene,
+#scroll-sequence .scroll-scene-bg,
+.brands-section,
+.studio-approach,
+.process-pinned,
+.process-stage,
+.possibility-portrait,
+.possibility-backdrop,
 footer,
 .nav-overlay,
 .nav-overlay-header,
 .studio-footer,
 .studio-footer::before,
 .reveal-footer-base,
-.footer-photo-cta {
+.footer-photo-cta,
+.studio-footer-reveal {
   background-color: var(--silk-bg) !important;
   background-image: none !important;
 }
+
+/* bg-fade curtain — warm it so when it draws in it matches */
+.bg-fade { background: var(--silk-bg) !important; }
+
+/* bg-vid-wrap fallback poster bg — warm not black */
+.bg-vid-wrap { background-color: var(--silk-bg) !important; }
+
+/* scroll sequence bg var */
+:root { --studio-page-bg: var(--silk-bg); }
 
 /* footer scene keep its subtle dark gradient but warm it */
 .footer-scene-shade {
@@ -145,16 +172,32 @@ footer,
   border-top: 1px solid rgba(210,160,100,.12) !important;
 }
 
-/* Tier cards, spots, overlays */
-.tier { background: rgba(44,22,8,0.6) !important; }
+/* Tier cards — semi-transparent so silk shows through */
+.tier { background: rgba(44,22,8,0.55) !important; }
+
+/* Service cards, prob cards, partner/award cards — warm dark */
+.prob-card,
+.partner-card,
+.award-item,
+.brand-card {
+  background: rgba(36,18,6,0.7) !important;
+}
+
+/* Spots film placeholders */
+#spots .spot-film { background: rgba(28,13,5,0.8) !important; }
 
 /* Nav dropdown */
-.nav-dropdown { background: var(--silk-mid) !important; }
+.nav-dropdown,
+.nav-overlay,
+.nav-overlay-header { background: var(--silk-mid) !important; }
 
-/* hero video area stays transparent so video shows through */
+/* hero video area — stays transparent so video shows through */
 #hero,
 .hero-section,
 .hero-opening { background: transparent !important; }
 
-/* Keep the apply modal sheet dark */
-.apply-sheet { background: #1a0e06 !important; }
+/* How-section card image placeholders */
+#how .how-card-img { background: rgba(36,18,6,0.8) !important; }
+
+/* Apply modal — keep it slightly distinct but warm */
+.apply-sheet { background: #160c04 !important; }
