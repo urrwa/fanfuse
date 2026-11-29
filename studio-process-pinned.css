@@ -15,7 +15,7 @@
   scroll-margin-top: 0;
 }
 #how.process-pinned::before,#how.process-pinned::after { display: none !important; }
-#how .process-stage { position: relative; background: #28211e; }
+#how .process-stage { position: relative; background: var(--silk-bg, #1C0D05) !important; }
 #how .process-layout { width: 100%; max-width: 1600px; margin: 0 auto; padding: 112px clamp(24px,6vw,110px) 60px; }
 #how .process-copy { min-width: 0; }
 #how .process-eyebrow { margin: 0 0 22px; color: #fff3b0; font: 500 10px/1.5 'Inter',sans-serif; text-transform: uppercase; letter-spacing: .16em; }

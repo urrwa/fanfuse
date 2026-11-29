@@ -201,3 +201,18 @@ footer,
 
 /* Apply modal — keep it slightly distinct but warm */
 .apply-sheet { background: #160c04 !important; }
+
+/* ── 7. Fix #28211e shades — unify to silk-bg ── */
+/* These are set directly in component CSS files and beat the section overrides */
+#stats.studio-approach,
+.studio-footer-reveal .reveal-footer-base,
+.studio-footer-reveal,
+.studio-footer,
+#problem .possibility-production,
+#problem.possibility-portrait,
+.hero-opening,
+[class*="layout"] { background: var(--silk-bg) !important; }
+
+/* possibility cream panels stay cream — only the dark ones get unified */
+#problem .possibility-identity,
+#problem .possibility-partnerships { background: #fff3b0 !important; }
