@@ -253,3 +253,22 @@
   outline-offset: 4px !important;
   border-radius: 4px !important;
 }
+
+
+/* Navigation hover: fixed labels with a warm-gold color transition. */
+#nav.nav-morph .nav-links a .bsl-t {
+  color: inherit !important;
+  transform: none !important;
+  transition: none !important;
+}
+#nav .nav-links a .bsl-t.dup { display: none !important; }
+#nav.nav-morph .nav-links a:hover,
+#nav.nav-morph .nav-links a:focus-visible,
+#nav.nav-morph .nav-dropdown-link:hover,
+#nav.nav-morph .nav-dropdown-link:focus-visible {
+  color: #D4AF7A !important;
+  background: transparent !important;
+}
+#nav .nav-links a,
+#nav .nav-dropdown-link { transition: color .2s ease !important; }
+#nav.nav-motion-ready .nav-liquid-highlight { display: none !important; }
