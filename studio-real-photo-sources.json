@@ -1,0 +1,370 @@
+{
+  "date": "2026-11-29",
+  "provider": "Pexels",
+  "license": "https://www.pexels.com/license/",
+  "count": 18,
+  "hero_and_video_unchanged": true,
+  "editing": "Original source photography; WebP conversion and responsive resize only. Website crops are set with CSS. No generative edits.",
+  "photos": [
+    {
+      "role": "approach-create",
+      "section": "stats",
+      "image_index": 0,
+      "id": 20419528,
+      "author": "Lisett Kruusimäe",
+      "source": "https://www.pexels.com/photo/photographer-at-studio-20419528/",
+      "alt": "A woman photographer working with lights and a camera in a professional studio",
+      "focal": "50% 45%",
+      "width": 1280,
+      "file": "studio-real-approach-create-v1.webp",
+      "thumbnail": "studio-real-approach-create-v1-640w.webp",
+      "dimensions": [
+        1280,
+        854
+      ],
+      "bytes": 80554,
+      "sha256": "8d6b3bd225571279661e920af6de3605eaf9f38a812b95511ffddb0a19e91478",
+      "source_download": "https://images.pexels.com/photos/20419528/pexels-photo-20419528.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "approach-define",
+      "section": "stats",
+      "image_index": 1,
+      "id": 35644505,
+      "author": "Akorede Daramola",
+      "source": "https://www.pexels.com/photo/elegant-woman-analyzing-fashion-collection-mood-board-35644505/",
+      "alt": "A woman in a white suit reviewing a wall of fashion photographs and brand inspiration",
+      "focal": "48% 45%",
+      "width": 1280,
+      "file": "studio-real-approach-define-v1.webp",
+      "thumbnail": "studio-real-approach-define-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 93796,
+      "sha256": "3eda930d105352ac60f830b8f1b48ec0495ac03d06ba4f2b3e7f677fae19a966",
+      "source_download": "https://images.pexels.com/photos/35644505/pexels-photo-35644505.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "approach-connect",
+      "section": "stats",
+      "image_index": 2,
+      "id": 9852955,
+      "author": "Ron Lach",
+      "source": "https://www.pexels.com/photo/two-women-shaking-hands-in-fashion-studio-9852955/",
+      "alt": "Two women greeting each other in a fashion studio surrounded by clothing and creative materials",
+      "focal": "75% 48%",
+      "width": 1280,
+      "file": "studio-real-approach-connect-v1.webp",
+      "thumbnail": "studio-real-approach-connect-v1-640w.webp",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "bytes": 76320,
+      "sha256": "64575f8fe9009b5c84d2cd06f6a7870ac7901cc2cb39bfa928778be843c64f8e",
+      "source_download": "https://images.pexels.com/photos/9852955/pexels-photo-9852955.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "approach-grow",
+      "section": "stats",
+      "image_index": 3,
+      "id": 7598561,
+      "author": "cottonbro studio",
+      "source": "https://www.pexels.com/photo/a-woman-talking-on-a-microphone-7598561/",
+      "alt": "A woman developing her on-camera voice at a microphone in a recording studio",
+      "focal": "48% 45%",
+      "width": 1280,
+      "file": "studio-real-approach-grow-v1.webp",
+      "thumbnail": "studio-real-approach-grow-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 105944,
+      "sha256": "0e6ced2947365dc92623a21c918835dfc493235432bb3a802cc18c129338408c",
+      "source_download": "https://images.pexels.com/photos/7598561/pexels-photo-7598561.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "possibility-portrait",
+      "section": "problem",
+      "image_index": 0,
+      "id": 17847850,
+      "author": "Wolrider YURTSEVEN",
+      "source": "https://www.pexels.com/photo/beautiful-woman-in-dress-posing-in-park-on-sunset-17847850/",
+      "alt": "",
+      "focal": "50% 45%",
+      "width": 1600,
+      "file": "studio-real-possibility-portrait-v1.webp",
+      "thumbnail": "studio-real-possibility-portrait-v1-640w.webp",
+      "dimensions": [
+        1600,
+        2400
+      ],
+      "bytes": 474074,
+      "sha256": "01bc5b325df5008d786f0bfc24f43efcd1d3c22c4a8987f6e784b9c84a84559b",
+      "source_download": "https://images.pexels.com/photos/17847850/pexels-photo-17847850.jpeg?auto=compress&cs=tinysrgb&w=1600&q=90"
+    },
+    {
+      "role": "possibility-production",
+      "section": "problem",
+      "image_index": 1,
+      "id": 19222066,
+      "author": "Guto Macedo",
+      "source": "https://www.pexels.com/photo/photographer-taking-pictures-of-a-woman-in-a-studio-19222066/",
+      "alt": "A photographer directing a model in a white suit on a dark studio set",
+      "focal": "45% 45%",
+      "width": 1280,
+      "file": "studio-real-possibility-production-v1.webp",
+      "thumbnail": "studio-real-possibility-production-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 52606,
+      "sha256": "55d65a8bc9261e9f97b44d36f009646f1fe56fbfec91de86f8d95dfc440a0072",
+      "source_download": "https://images.pexels.com/photos/19222066/pexels-photo-19222066.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "possibility-partnerships",
+      "section": "problem",
+      "image_index": 2,
+      "id": 8512126,
+      "author": "Artem Podrez",
+      "source": "https://www.pexels.com/photo/women-shaking-hands-over-table-8512126/",
+      "alt": "Two women shaking hands across a table after a collaborative meeting",
+      "focal": "50% 45%",
+      "width": 1280,
+      "file": "studio-real-possibility-partnerships-v1.webp",
+      "thumbnail": "studio-real-possibility-partnerships-v1-640w.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 42822,
+      "sha256": "1d56645cd8ab6884cb3c7c96bd758656b956723c819cd6a49119c8b2bf405f6a",
+      "source_download": "https://images.pexels.com/photos/8512126/pexels-photo-8512126.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "service-production",
+      "section": "services",
+      "image_index": 0,
+      "id": 29085930,
+      "author": "Ditmar Tabacaru",
+      "source": "https://www.pexels.com/photo/professional-photoshoot-setup-in-studio-29085930/",
+      "alt": "",
+      "focal": "50% 32%",
+      "width": 1280,
+      "file": "studio-real-service-production-v1.webp",
+      "thumbnail": "studio-real-service-production-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 279860,
+      "sha256": "c36ebb26ad9b794c32a96f1e39866ae3bbfd05159c3488b95bf76b1ba58e6fc5",
+      "source_download": "https://images.pexels.com/photos/29085930/pexels-photo-29085930.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "service-identity",
+      "section": "services",
+      "image_index": 1,
+      "id": 8002646,
+      "author": "Denys Gromov",
+      "source": "https://www.pexels.com/photo/woman-holding-her-hair-up-8002646/",
+      "alt": "",
+      "focal": "50% 32%",
+      "width": 1280,
+      "file": "studio-real-service-identity-v1.webp",
+      "thumbnail": "studio-real-service-identity-v1-640w.webp",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "bytes": 74366,
+      "sha256": "67c3b7b0169d20ca1c3a1cf169d50924762090c1718ce31bfd23ab34699b824e",
+      "source_download": "https://images.pexels.com/photos/8002646/pexels-photo-8002646.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "service-monetization",
+      "section": "services",
+      "image_index": 2,
+      "id": 8154655,
+      "author": "Ron Lach",
+      "source": "https://www.pexels.com/photo/woman-using-makeup-while-doing-a-recording-on-phone-8154655/",
+      "alt": "",
+      "focal": "55% 48%",
+      "width": 1280,
+      "file": "studio-real-service-monetization-v1.webp",
+      "thumbnail": "studio-real-service-monetization-v1-640w.webp",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "bytes": 43368,
+      "sha256": "b0fb0427f0d6651dd3c5691442e974a577f1f924694bc12066d15a8edc02251e",
+      "source_download": "https://images.pexels.com/photos/8154655/pexels-photo-8154655.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "service-income",
+      "section": "services",
+      "image_index": 3,
+      "id": 8297080,
+      "author": "Mikhail Nilov",
+      "source": "https://www.pexels.com/photo/a-woman-working-in-the-office-8297080/",
+      "alt": "",
+      "focal": "50% 50%",
+      "width": 1280,
+      "file": "studio-real-service-income-v1.webp",
+      "thumbnail": "studio-real-service-income-v1-640w.webp",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "bytes": 84430,
+      "sha256": "9867b3a08074469e1a734454accc024b96f30c8b2b1f7972d17d11f324e6200f",
+      "source_download": "https://images.pexels.com/photos/8297080/pexels-photo-8297080.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "service-growth",
+      "section": "services",
+      "image_index": 4,
+      "id": 6954184,
+      "author": "George Milton",
+      "source": "https://www.pexels.com/photo/optimistic-woman-recording-live-podcast-6954184/",
+      "alt": "",
+      "focal": "50% 35%",
+      "width": 1280,
+      "file": "studio-real-service-growth-v1.webp",
+      "thumbnail": "studio-real-service-growth-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 220180,
+      "sha256": "5221b08ae290e0eaf72220d94a8b9bae4cdedeea1c45db72eaa58daca34b0f39",
+      "source_download": "https://images.pexels.com/photos/6954184/pexels-photo-6954184.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "process-apply",
+      "section": "how",
+      "image_index": 0,
+      "id": 3874631,
+      "author": "Gustavo Fring",
+      "source": "https://www.pexels.com/photo/cheerful-young-woman-with-laptop-and-notebook-in-cafe-3874631/",
+      "alt": "A woman at a laptop with a notebook in a bright cafe",
+      "focal": "55% 40%",
+      "width": 1280,
+      "file": "studio-real-process-apply-v1.webp",
+      "thumbnail": "studio-real-process-apply-v1-640w.webp",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "bytes": 75404,
+      "sha256": "046d18a04b61d4571247090b810ba041161aedd0d4d133814607c82a33050d19",
+      "source_download": "https://images.pexels.com/photos/3874631/pexels-photo-3874631.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "process-test-shoot",
+      "section": "how",
+      "image_index": 1,
+      "id": 36624092,
+      "author": "Enes Türkoğlu",
+      "source": "https://www.pexels.com/photo/model-posing-under-studio-lighting-36624092/",
+      "alt": "A woman posing for a portrait while a photographer works with studio lighting",
+      "focal": "45% 40%",
+      "width": 1280,
+      "file": "studio-real-process-test-shoot-v1.webp",
+      "thumbnail": "studio-real-process-test-shoot-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 70690,
+      "sha256": "6010d7a5d3e3d5e86aa85860c10a2a56e6a239cf01c406b9583d8234367f8775",
+      "source_download": "https://images.pexels.com/photos/36624092/pexels-photo-36624092.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "process-strategy",
+      "section": "how",
+      "image_index": 2,
+      "id": 7605214,
+      "author": "MART PRODUCTION",
+      "source": "https://www.pexels.com/photo/a-woman-having-a-virtual-meeting-7605214/",
+      "alt": "A woman discussing a plan on a laptop video call with printed notes on her desk",
+      "focal": "52% 45%",
+      "width": 1280,
+      "file": "studio-real-process-strategy-v1.webp",
+      "thumbnail": "studio-real-process-strategy-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 89234,
+      "sha256": "53b6672561f22b4062d7a347009bd6a4f87c1584f462ceb19d371eb9ee1905a2",
+      "source_download": "https://images.pexels.com/photos/7605214/pexels-photo-7605214.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "process-production",
+      "section": "how",
+      "image_index": 3,
+      "id": 5265827,
+      "author": "cottonbro studio",
+      "source": "https://www.pexels.com/photo/a-woman-holding-a-camera-5265827/",
+      "alt": "A woman operating a professional video camera during an outdoor production",
+      "focal": "50% 40%",
+      "width": 1280,
+      "file": "studio-real-process-production-v1.webp",
+      "thumbnail": "studio-real-process-production-v1-640w.webp",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "bytes": 24194,
+      "sha256": "e6e72737d0e48c881ce1199a9f6fca616f62a79b055f2fb0ff25dcf60f97761d",
+      "source_download": "https://images.pexels.com/photos/5265827/pexels-photo-5265827.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "process-partnerships",
+      "section": "how",
+      "image_index": 4,
+      "id": 6954175,
+      "author": "George Milton",
+      "source": "https://www.pexels.com/photo/diverse-female-partners-greeting-each-other-with-handshake-6954175/",
+      "alt": "Two women shaking hands across a podcast table during a creative collaboration",
+      "focal": "50% 45%",
+      "width": 1280,
+      "file": "studio-real-process-partnerships-v1.webp",
+      "thumbnail": "studio-real-process-partnerships-v1-640w.webp",
+      "dimensions": [
+        1280,
+        1920
+      ],
+      "bytes": 186974,
+      "sha256": "20f9ffb564c4e12cf9c49a37a89e8ea56ceae3c80292c462e3d1d466544f32e6",
+      "source_download": "https://images.pexels.com/photos/6954175/pexels-photo-6954175.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+    },
+    {
+      "role": "footer-studio",
+      "section": "cta",
+      "image_index": 0,
+      "id": 33365000,
+      "author": "Darcy Lis",
+      "source": "https://www.pexels.com/photo/professional-photography-studio-setup-with-equipment-33365000/",
+      "alt": "A real photography studio with a director chair, lighting stands and a warm neutral backdrop",
+      "focal": "50% 48%",
+      "width": 1920,
+      "file": "studio-real-footer-studio-v1.webp",
+      "thumbnail": "studio-real-footer-studio-v1-640w.webp",
+      "dimensions": [
+        1920,
+        2880
+      ],
+      "bytes": 108738,
+      "sha256": "23a767d3ce61063cfa9facd8ea82cca5dff05b8452dc3852aae02952e7c6fc7f",
+      "source_download": "https://images.pexels.com/photos/33365000/pexels-photo-33365000.jpeg?auto=compress&cs=tinysrgb&w=1920&q=90"
+    }
+  ]
+}
