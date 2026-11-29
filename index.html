@@ -665,6 +665,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 <link rel="stylesheet" href="studio-footer-reveal.css?v=footer-reveal-v2">
 <link rel="stylesheet" href="studio-process-floating.css?v=process-floating-v2">
 <link rel="stylesheet" href="studio-services-fix.css?v=svc-v2"><!-- kinetic services: overflow fix + smooth transitions -->
+<link rel="stylesheet" href="studio-apply-modal.css?v=modal-v1"><!-- apply modal -->
 </head>
 <body>
 <a class="skip-link" href="#stats">Skip to content</a>
@@ -1398,6 +1399,172 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
 <script src="studio-possibility.js?v=portrait-v1" defer></script>
 <script src="studio-footer-reveal.js?v=footer-reveal-v2" defer></script>
 <script src="studio-process-floating.js?v=process-floating-v2" defer></script>
+
+<!-- ── Apply modal ── -->
+<div id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title">
+  <div class="apply-sheet">
+    <button class="apply-close" aria-label="Close">&#x2715;</button>
+
+    <p class="apply-eyebrow">Work with us</p>
+    <h2 class="apply-title" id="apply-modal-title">Apply to Fanfuse Studios</h2>
+    <p class="apply-subtitle">Tell us a little about yourself. We reply within 48 hours.</p>
+    <div class="apply-divider"></div>
+
+    <form class="apply-form" id="apply-form" novalidate>
+      <div class="apply-row">
+        <div class="apply-field">
+          <label class="apply-label" for="apply-name">Name <span class="req">*</span></label>
+          <input class="apply-input" id="apply-name" name="name" type="text" placeholder="Your full name" required autocomplete="name">
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-email">Email <span class="req">*</span></label>
+          <input class="apply-input" id="apply-email" name="email" type="email" placeholder="you@email.com" required autocomplete="email">
+        </div>
+      </div>
+      <div class="apply-row">
+        <div class="apply-field">
+          <label class="apply-label" for="apply-instagram">Instagram handle</label>
+          <input class="apply-input" id="apply-instagram" name="instagram" type="text" placeholder="@yourhandle">
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-niche">Your niche <span class="req">*</span></label>
+          <div class="apply-select-wrap">
+            <select class="apply-select" id="apply-niche" name="niche" required>
+              <option value="" disabled selected>Choose a niche</option>
+              <option>Travel</option>
+              <option>Lifestyle</option>
+              <option>Fashion</option>
+              <option>Beauty</option>
+              <option>Wellness</option>
+              <option>Food & dining</option>
+              <option>Photography</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="apply-field">
+        <label class="apply-label" for="apply-message">Anything we should know?</label>
+        <textarea class="apply-textarea" id="apply-message" name="message" placeholder="Your audience size, goals, dream destinations — anything helps."></textarea>
+      </div>
+      <button class="apply-submit" type="submit">
+        Send application
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="apply-success" id="apply-success" aria-live="polite">
+      <div class="apply-success-icon">✓</div>
+      <p class="apply-success-title">Application sent!</p>
+      <p class="apply-success-text">We'll review your details and get back to you within 48 hours. Keep creating — your next chapter is close.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var modal = document.getElementById('apply-modal');
+  var form  = document.getElementById('apply-form');
+  var success = document.getElementById('apply-success');
+  var EMAIL = 'fanfusestudios@gmail.com';
+
+  // Open modal on any apply-trigger click
+  function openModal(e){
+    var t = e.currentTarget;
+    // Allow normal in-page anchor scrolls (Contact link → #cta section)
+    // but intercept external apply links and Apply Now buttons
+    var href = t.getAttribute('href') || '';
+    var isExternalApply = href.includes('fanfuse.ai/apply') || href.includes('/apply');
+    var isApplyBtn = t.classList.contains('apply-trigger') ||
+                     t.classList.contains('footer-photo-apply') ||
+                     (t.classList.contains('tier-btn') && !href.startsWith('#'));
+    if (!isExternalApply && !isApplyBtn) return;
+    e.preventDefault();
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.apply-close').focus();
+  }
+
+  function closeModal(){
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  // Wire up all apply triggers
+  // 1. External /apply links (footer)
+  document.querySelectorAll('a[href*="/apply"]').forEach(function(a){
+    a.addEventListener('click', openModal);
+  });
+  // 2. Tier Apply Now buttons (href="#cta" but labelled Apply Now)
+  document.querySelectorAll('.tier-btn').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector('.apply-close').focus();
+    });
+  });
+  // 3. Services "Apply now" cta
+  document.querySelectorAll('.kinetic-service-cta, .services-cta').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector('.apply-close').focus();
+    });
+  });
+
+  // Close button
+  modal.querySelector('.apply-close').addEventListener('click', closeModal);
+
+  // Click backdrop to close
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+
+  // Escape key
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+
+  // Form submit — builds mailto and shows success
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name      = document.getElementById('apply-name').value.trim();
+    var email     = document.getElementById('apply-email').value.trim();
+    var instagram = document.getElementById('apply-instagram').value.trim();
+    var niche     = document.getElementById('apply-niche').value;
+    var message   = document.getElementById('apply-message').value.trim();
+
+    if(!name || !email || !niche){
+      // Simple validation highlight
+      [['apply-name',name],['apply-email',email],['apply-niche',niche]].forEach(function(pair){
+        var el = document.getElementById(pair[0]);
+        if(!pair[1]) el.style.borderColor = 'rgba(255,77,35,0.8)';
+        else el.style.borderColor = '';
+      });
+      return;
+    }
+
+    var subject = encodeURIComponent('Fanfuse Studio Application — ' + name);
+    var body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      (instagram ? 'Instagram: ' + instagram + '\n' : '') +
+      'Niche: ' + niche + '\n' +
+      (message ? '\n' + message : '')
+    );
+    var mailto = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
+    window.location.href = mailto;
+
+    // Show success state
+    form.classList.add('is-sent');
+    success.classList.add('is-visible');
+  });
+})();
+</script>
 </body>
 </html>
 
