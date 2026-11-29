@@ -30,21 +30,22 @@
       "role": "approach-define",
       "section": "stats",
       "image_index": 1,
-      "id": 35644505,
-      "author": "Akorede Daramola",
-      "source": "https://www.pexels.com/photo/elegant-woman-analyzing-fashion-collection-mood-board-35644505/",
-      "alt": "A woman in a white suit reviewing a wall of fashion photographs and brand inspiration",
-      "focal": "48% 45%",
+      "id": 8510231,
+      "author": "Inna Mykytas",
+      "source": "https://www.pexels.com/photo/portrait-of-beautiful-woman-8510231/",
+      "alt": "A naturally photographed beauty portrait with warm light and statement jewelry",
+      "focal": "50% 42%",
       "width": 1280,
-      "file": "studio-real-approach-define-v1.webp",
-      "thumbnail": "studio-real-approach-define-v1-640w.webp",
+      "file": "studio-real-approach-define-v2.webp",
+      "thumbnail": "studio-real-approach-define-v2-640w.webp",
       "dimensions": [
         1280,
         1920
       ],
-      "bytes": 93796,
-      "sha256": "3eda930d105352ac60f830b8f1b48ec0495ac03d06ba4f2b3e7f677fae19a966",
-      "source_download": "https://images.pexels.com/photos/35644505/pexels-photo-35644505.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+      "bytes": 132444,
+      "sha256": "72dc6c9903abbce76d869f9031ae24929313a9f4f429cbea0bc8c7d1d200729e",
+      "source_download": "https://images.pexels.com/photos/8510231/pexels-photo-8510231.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90",
+      "selection_note": "Real source photography selected for editorial variety; original photograph preserved."
     },
     {
       "role": "approach-connect",
@@ -70,21 +71,22 @@
       "role": "approach-grow",
       "section": "stats",
       "image_index": 3,
-      "id": 7598561,
-      "author": "cottonbro studio",
-      "source": "https://www.pexels.com/photo/a-woman-talking-on-a-microphone-7598561/",
-      "alt": "A woman developing her on-camera voice at a microphone in a recording studio",
-      "focal": "48% 45%",
-      "width": 1280,
-      "file": "studio-real-approach-grow-v1.webp",
-      "thumbnail": "studio-real-approach-grow-v1-640w.webp",
+      "id": 36966770,
+      "author": "Samer Bououd",
+      "source": "https://www.pexels.com/photo/elegant-woman-in-black-dress-outdoors-36966770/",
+      "alt": "A woman in a black dress and sunglasses photographed outdoors at a warm Mediterranean-style villa",
+      "focal": "50% 28%",
+      "width": 960,
+      "file": "studio-real-approach-grow-v2.webp",
+      "thumbnail": "studio-real-approach-grow-v2-640w.webp",
       "dimensions": [
-        1280,
-        1920
+        960,
+        1439
       ],
-      "bytes": 105944,
-      "sha256": "0e6ced2947365dc92623a21c918835dfc493235432bb3a802cc18c129338408c",
-      "source_download": "https://images.pexels.com/photos/7598561/pexels-photo-7598561.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+      "bytes": 171048,
+      "sha256": "a7192433cc30bd46b1fe67aff9adf49e422c757a33838c2ee551dd941baa5dc3",
+      "source_download": "https://images.pexels.com/photos/36966770/pexels-photo-36966770.jpeg?auto=compress&cs=tinysrgb&w=960&q=90",
+      "selection_note": "Real source photography selected for editorial variety; original photograph preserved."
     },
     {
       "role": "possibility-portrait",
@@ -130,21 +132,22 @@
       "role": "possibility-partnerships",
       "section": "problem",
       "image_index": 2,
-      "id": 8512126,
-      "author": "Artem Podrez",
-      "source": "https://www.pexels.com/photo/women-shaking-hands-over-table-8512126/",
-      "alt": "Two women shaking hands across a table after a collaborative meeting",
-      "focal": "50% 45%",
-      "width": 1280,
-      "file": "studio-real-possibility-partnerships-v1.webp",
-      "thumbnail": "studio-real-possibility-partnerships-v1-640w.webp",
+      "id": 8483984,
+      "author": "Thirdman",
+      "source": "https://images.pexels.com/photos/8483984/pexels-photo-8483984.jpeg",
+      "alt": "A small creative team sharing ideas around a table in a fashion studio",
+      "focal": "48% 46%",
+      "width": 960,
+      "file": "studio-real-possibility-partnerships-v2.webp",
+      "thumbnail": "studio-real-possibility-partnerships-v2-640w.webp",
       "dimensions": [
-        1280,
-        720
+        960,
+        640
       ],
-      "bytes": 42822,
-      "sha256": "1d56645cd8ab6884cb3c7c96bd758656b956723c819cd6a49119c8b2bf405f6a",
-      "source_download": "https://images.pexels.com/photos/8512126/pexels-photo-8512126.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+      "bytes": 37554,
+      "sha256": "687fe8fbc6eb5e4332c474d72ec7b851c432dd049a38b276f5e2bf29fe37b794",
+      "source_download": "https://images.pexels.com/photos/8483984/pexels-photo-8483984.jpeg?auto=compress&cs=tinysrgb&w=960&q=90",
+      "selection_note": "Real source photography selected for editorial variety; original photograph preserved."
     },
     {
       "role": "service-production",
@@ -210,41 +213,43 @@
       "role": "service-income",
       "section": "services",
       "image_index": 3,
-      "id": 8297080,
-      "author": "Mikhail Nilov",
-      "source": "https://www.pexels.com/photo/a-woman-working-in-the-office-8297080/",
+      "id": 32332033,
+      "author": "Murat IŞIK",
+      "source": "https://www.pexels.com/photo/elegant-woman-in-black-dress-posing-outdoors-32332033/",
       "alt": "",
-      "focal": "50% 50%",
-      "width": 1280,
-      "file": "studio-real-service-income-v1.webp",
-      "thumbnail": "studio-real-service-income-v1-640w.webp",
+      "focal": "50% 8%",
+      "width": 960,
+      "file": "studio-real-service-income-v2.webp",
+      "thumbnail": "studio-real-service-income-v2-640w.webp",
       "dimensions": [
-        1280,
-        853
+        960,
+        1620
       ],
-      "bytes": 84430,
-      "sha256": "9867b3a08074469e1a734454accc024b96f30c8b2b1f7972d17d11f324e6200f",
-      "source_download": "https://images.pexels.com/photos/8297080/pexels-photo-8297080.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+      "bytes": 80772,
+      "sha256": "b002740b549492475f8b7f15066d6d3de465186c6c1624fbd25076ed2f52e2c1",
+      "source_download": "https://images.pexels.com/photos/32332033/pexels-photo-32332033.jpeg?auto=compress&cs=tinysrgb&w=960&q=90",
+      "selection_note": "Real source photography selected for editorial variety; original photograph preserved."
     },
     {
       "role": "service-growth",
       "section": "services",
       "image_index": 4,
-      "id": 6954184,
-      "author": "George Milton",
-      "source": "https://www.pexels.com/photo/optimistic-woman-recording-live-podcast-6954184/",
+      "id": 40500517,
+      "author": "Pranav Das",
+      "source": "https://www.pexels.com/photo/glamorous-photographer-holding-camera-in-studio-40500517/",
       "alt": "",
-      "focal": "50% 35%",
-      "width": 1280,
-      "file": "studio-real-service-growth-v1.webp",
-      "thumbnail": "studio-real-service-growth-v1-640w.webp",
+      "focal": "50% 10%",
+      "width": 960,
+      "file": "studio-real-service-growth-v2.webp",
+      "thumbnail": "studio-real-service-growth-v2-640w.webp",
       "dimensions": [
-        1280,
-        1920
+        960,
+        1440
       ],
-      "bytes": 220180,
-      "sha256": "5221b08ae290e0eaf72220d94a8b9bae4cdedeea1c45db72eaa58daca34b0f39",
-      "source_download": "https://images.pexels.com/photos/6954184/pexels-photo-6954184.jpeg?auto=compress&cs=tinysrgb&w=1280&q=90"
+      "bytes": 125608,
+      "sha256": "6e1705dce9f4353c97e549c87a1320028d685fb5cb59ee6bc82b95f3ae1eecf0",
+      "source_download": "https://images.pexels.com/photos/40500517/pexels-photo-40500517.jpeg?auto=compress&cs=tinysrgb&w=960&q=90",
+      "selection_note": "Real source photography selected for editorial variety; original photograph preserved."
     },
     {
       "role": "process-apply",
@@ -366,5 +371,7 @@
       "sha256": "23a767d3ce61063cfa9facd8ea82cca5dff05b8452dc3852aae02952e7c6fc7f",
       "source_download": "https://images.pexels.com/photos/33365000/pexels-photo-33365000.jpeg?auto=compress&cs=tinysrgb&w=1920&q=90"
     }
-  ]
+  ],
+  "revision": "real-editorial-v2",
+  "review": "All 18 non-hero placements reviewed. Each uses a different photograph. Removed repeated podcast-shoot people and reduced literal office/handshake imagery."
 }
