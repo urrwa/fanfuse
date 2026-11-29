@@ -22,6 +22,11 @@
   background: var(--silk-bg, #1C0D05) !important;
 }
 
+/* ── Sticky scene: must have bg so previous sections don't bleed through ── */
+#services.kinetic-ready .kinetic-service-scene {
+  background: var(--silk-bg, #1C0D05) !important;
+}
+
 /* ── Heading: pinned top-center over the scroll sequence ── */
 #services.kinetic-ready .kinetic-service-heading {
   top: clamp(80px, 10svh, 120px) !important;
