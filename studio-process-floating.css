@@ -52,13 +52,6 @@
   white-space: nowrap;
 }
 #how .process-intro { max-width: 39ch; margin: 24px 20px 0; color: rgba(255,243,176,.66); font: 400 14px/1.65 'Inter',sans-serif; text-wrap: balance; }
-#how .process-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; pointer-events: auto; }
-#how .process-step { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(255,243,176,.24); border-radius: 3px; background: transparent; color: rgba(255,243,176,.68); cursor: pointer; font: 400 10px/1 'Inter',sans-serif; transition: color .2s,background .2s,border-color .2s; }
-#how .process-step-number { display: block; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
-#how .process-step-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#how .process-step:hover { color: #fff3b0; border-color: #fff3b0; }
-#how .process-step[aria-current="step"] { color: #28211e; border-color: #ff4d23; background: #ff4d23; }
-#how .process-step:focus-visible { outline: 2px solid #fff3b0; outline-offset: 5px; }
 #how .process-stack { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 80px 48px; width: min(100%,1440px); margin: 100px auto 0; padding: 0; list-style: none; }
 #how.process-pinned .process-card {
   position: relative;
@@ -109,8 +102,6 @@
   #how .process-heading { max-width: calc(100% - 40px); font-size: clamp(42px,13vw,78px) !important; letter-spacing: -.065em !important; }
   #how .process-heading em { margin-top: 0; font-size: clamp(42px,12.9vw,76px) !important; letter-spacing: -.035em !important; }
   #how .process-intro { max-width: 32ch; margin-top: 20px; font-size: 12px; line-height: 1.6; }
-  #how .process-nav { margin-top: 22px; gap: 7px; }
-  #how .process-step { width: 34px; height: 34px; }
   #how .process-stack { grid-template-columns: 1fr; gap: 64px; margin-top: 70px; }
   #how .process-card-copy { margin-left: -24px; padding: 18px; }
   #how .process-card:nth-child(odd) .process-card-copy { margin-right: -24px; }
@@ -123,7 +114,4 @@
   #how.process-ready .process-stack { width: calc(100% - 44px); }
   #how.process-ready .process-card:nth-child(3) { right: 0; }
   #how.process-ready .process-card:nth-child(4) { left: 0; }
-}
-@media(prefers-reduced-motion:reduce) {
-  #how .process-step { transition: none; }
 }
