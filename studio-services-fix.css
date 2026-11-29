@@ -1,0 +1,127 @@
+/**
+ * FANFUSE — SERVICES PANEL FIX
+ * Fixes text overflow and improves panel layout smoothness.
+ * Linked after studio-nav-casetelliano.css — wins cascade.
+ *
+ * Problems fixed:
+ *   1. description was in grid-col 2, align-self:end → overflowing panel bottom
+ *   2. panel layout too cramped on viewport height — text cut off
+ *   3. Panel transition: add content fade for smoother feel
+ */
+
+/* ─── PANEL: single clean vertical flow ──────────────────── */
+#services .services-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  align-items: flex-start !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 32px 40px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* panel-copy: stack number → title → description vertically */
+#services .services-panel-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  width: 100% !important;
+}
+
+/* Number: small eyebrow above title */
+#services .services-panel-number {
+  grid-column: unset !important;
+  grid-row: unset !important;
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--accent, #FF4D23) !important;
+  margin-bottom: 14px !important;
+  line-height: 1.4 !important;
+}
+
+/* Title */
+#services .services-panel-title {
+  grid-column: unset !important;
+  grid-row: unset !important;
+  font-size: clamp(22px, 2.2vw, 30px) !important;
+  line-height: 1.15 !important;
+  margin: 0 0 18px 0 !important;
+  max-width: 24ch !important;
+}
+
+/* Description: now flows below title, no overflow */
+#services .services-panel-description {
+  grid-column: unset !important;
+  grid-row: unset !important;
+  align-self: unset !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  max-width: 36ch !important;
+  margin: 0 !important;
+  color: rgba(255, 243, 176, 0.65) !important;
+}
+
+/* When cube is active, the panel inside the face needs same treatment */
+#services.services-ready .services-face .services-panel {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 32px 40px !important;
+  background: transparent !important;
+  border: 0 !important;
+  justify-content: flex-end !important;
+}
+
+/* ─── PANEL CONTENT FADE on transition ───────────────────── */
+/* Fade the panel text in when it becomes active */
+#services .services-panel-number,
+#services .services-panel-title,
+#services .services-panel-description {
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+/* While cube is turning, dim outgoing content */
+#services .services-cube.is-turning .services-face-front .services-panel-number,
+#services .services-cube.is-turning .services-face-front .services-panel-title,
+#services .services-cube.is-turning .services-face-front .services-panel-description {
+  opacity: 0 !important;
+  transform: translateY(-6px) !important;
+}
+
+/* Incoming content slides up into view */
+#services .services-cube.is-turning .services-face-next .services-panel-number,
+#services .services-cube.is-turning .services-face-next .services-panel-title,
+#services .services-cube.is-turning .services-face-next .services-panel-description {
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+}
+
+/* ─── FOOTER: keep tight, no overflow ───────────────────── */
+#services .services-footer {
+  position: relative !important;
+  z-index: 3 !important;
+  flex-shrink: 0 !important;
+}
+
+/* ─── MOBILE: already flex column in original, keep clean ── */
+@media (max-width: 600px) {
+  #services .services-panel {
+    padding: 24px !important;
+    gap: 0 !important;
+  }
+  #services .services-panel-number {
+    margin-bottom: 10px !important;
+  }
+  #services .services-panel-title {
+    font-size: 22px !important;
+    margin-bottom: 12px !important;
+  }
+  #services .services-panel-description {
+    font-size: 14px !important;
+    max-width: 28ch !important;
+  }
+}
