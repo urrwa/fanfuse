@@ -1,0 +1,129 @@
+/* A still title with staggered photo-and-copy pairs travelling in front of it. */
+#how.process-pinned {
+  --process-photo-width: clamp(164px, 15.6vw, 220px);
+  --process-card-width: clamp(420px, 41.5vw, 570px);
+  --process-row: clamp(290px, 44svh, 440px);
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  background: #28211e !important;
+  scroll-margin-top: 0;
+}
+#how.process-pinned::before, #how.process-pinned::after { display: none !important; }
+#how .process-stage, #how .process-layout { position: relative; width: 100%; height: auto; background: #28211e; }
+#how .process-layout { max-width: none; margin: 0; padding: 120px 24px 100px; }
+#how .process-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+#how .process-eyebrow { margin: 0 0 24px; color: #fff3b0; font: 500 10px/1.5 'Inter',sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+#how .process-heading {
+  max-width: calc(100% - 36px);
+  margin: 0;
+  color: #fff3b0 !important;
+  font: 400 clamp(64px,8.6vw,132px)/.92 'Bodoni Moda',Didot,serif !important;
+  letter-spacing: -.065em !important;
+  text-transform: uppercase !important;
+}
+#how .process-heading em {
+  display: block;
+  position: relative;
+  margin-top: -.08em;
+  color: #ff4d23 !important;
+  font: 400 clamp(64px,7.8vw,120px)/1.08 'Mr Dafoe',cursive !important;
+  letter-spacing: -.025em !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+#how .process-intro { max-width: 39ch; margin: 24px 20px 0; color: rgba(255,243,176,.66); font: 400 14px/1.65 'Inter',sans-serif; text-wrap: balance; }
+#how .process-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; pointer-events: auto; }
+#how .process-step { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(255,243,176,.24); border-radius: 3px; background: transparent; color: rgba(255,243,176,.68); cursor: pointer; font: 400 10px/1 'Inter',sans-serif; transition: color .2s,background .2s,border-color .2s; }
+#how .process-step-number { display: block; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+#how .process-step-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#how .process-step:hover { color: #fff3b0; border-color: #fff3b0; }
+#how .process-step[aria-current="step"] { color: #28211e; border-color: #ff4d23; background: #ff4d23; }
+#how .process-step:focus-visible { outline: 2px solid #fff3b0; outline-offset: 5px; }
+#how .process-stack { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 80px 48px; width: min(100%,1440px); margin: 100px auto 0; padding: 0; list-style: none; }
+#how.process-pinned .process-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%,var(--process-card-width)) !important;
+  min-width: 0;
+  height: auto;
+  grid-area: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+#how .process-photo { position: relative; flex: 0 0 var(--process-photo-width); width: var(--process-photo-width); height: auto; aspect-ratio: 1/1.2875; overflow: hidden; border-radius: 2px; background: #342a24; }
+#how .process-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--real-focal-desktop,50% 45%) !important; }
+#how .process-image-number { position: absolute; top: 12px; left: 12px; padding: 6px 8px; border: 1px solid rgba(255,243,176,.24); border-radius: 2px; background: rgba(40,33,30,.82); color: #fff3b0; font: 500 9px/1.3 'Inter',sans-serif; letter-spacing: .08em; }
+#how .process-card-copy { position: relative; z-index: 1; flex: 1 0 0; min-width: 0; margin: 0 0 0 -30px; padding: 23px 25px; border: 0; border-radius: 1px; background: #fff3b0; color: #28211e; box-shadow: 0 9px 28px rgba(12,8,6,.08); text-align: left; }
+#how .process-card-category { margin: 0 0 10px; color: rgba(40,33,30,.62); font: 500 9px/1.45 'Inter',sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+#how .process-card h3 { margin: 0; color: #28211e !important; font: 400 clamp(24px,2.25vw,34px)/1.02 'Bodoni Moda',Didot,serif !important; letter-spacing: -.045em !important; text-transform: uppercase !important; text-wrap: balance; }
+#how .process-card-description { max-width: 30ch; margin: 13px 0 0; color: rgba(40,33,30,.82); font: 400 13px/1.55 'Inter',sans-serif; }
+#how .process-card:nth-child(odd) { flex-direction: row-reverse; justify-self: end; }
+#how .process-card:nth-child(odd) .process-card-copy { margin: 0 -30px 0 0; }
+#how .process-card:nth-child(1) { --process-order: 0; }
+#how .process-card:nth-child(2) { --process-order: 1; }
+#how .process-card:nth-child(3) { --process-order: 2; }
+#how .process-card:nth-child(4) { --process-order: 3; }
+#how .process-card:nth-child(5) { --process-order: 4; }
+#how.process-ready .process-layout { padding: 0; }
+#how.process-ready .process-copy { position: sticky; top: 0; height: 100svh; padding: 80px 0 24px; pointer-events: none; }
+#how.process-ready .process-stack { display: block; width: calc(100% - clamp(48px,8vw,160px)); height: calc(var(--process-row)*4 + var(--process-photo-width)*1.2875 + 18svh); margin: 0 auto; pointer-events: none; }
+#how.process-ready .process-card { position: absolute; top: calc(var(--process-row)*var(--process-order)); left: 0; right: auto; will-change: transform; pointer-events: auto; }
+#how.process-ready .process-card:nth-child(odd) { right: 0; left: auto; }
+#how.process-ready .process-card:nth-child(3) { right: 6%; }
+#how.process-ready .process-card:nth-child(4) { left: 5%; }
+#how.process-static .process-card { transform: none !important; will-change: auto; }
+@media(max-width:1000px) and (min-width:761px) {
+  #how.process-pinned { --process-photo-width: 164px; --process-card-width: 420px; }
+  #how .process-stack { grid-template-columns: 1fr; }
+}
+@media(max-width:760px) {
+  #how.process-pinned { --process-photo-width: clamp(122px,36vw,170px); --process-card-width: min(100%,420px); --process-row: clamp(280px,44svh,400px); }
+  #how .process-layout { padding: 110px 22px 70px; }
+  #how .process-eyebrow { margin-bottom: 20px; font-size: 9px; }
+  #how .process-heading { max-width: calc(100% - 40px); font-size: clamp(42px,13vw,78px) !important; letter-spacing: -.065em !important; }
+  #how .process-heading em { margin-top: 0; font-size: clamp(42px,12.9vw,76px) !important; letter-spacing: -.035em !important; }
+  #how .process-intro { max-width: 32ch; margin-top: 20px; font-size: 12px; line-height: 1.6; }
+  #how .process-nav { margin-top: 22px; gap: 7px; }
+  #how .process-step { width: 34px; height: 34px; }
+  #how .process-stack { grid-template-columns: 1fr; gap: 64px; margin-top: 70px; }
+  #how .process-card-copy { margin-left: -24px; padding: 18px; }
+  #how .process-card:nth-child(odd) .process-card-copy { margin-right: -24px; }
+  #how .process-card h3 { font-size: clamp(22px,6vw,28px) !important; line-height: 1.04 !important; }
+  #how .process-card-category { margin-bottom: 8px; font-size: 8px; letter-spacing: .06em; }
+  #how .process-card-description { margin-top: 10px; font-size: 12px; line-height: 1.5; }
+  #how .process-photo img { object-position: var(--real-focal-mobile,var(--real-focal-desktop,50% 45%)) !important; }
+  #how .process-image-number { top: 8px; left: 8px; padding: 5px 6px; font-size: 8px; }
+  #how.process-ready .process-copy { padding: 80px 0 20px; }
+  #how.process-ready .process-stack { width: calc(100% - 44px); }
+  #how.process-ready .process-card:nth-child(3) { right: 0; }
+  #how.process-ready .process-card:nth-child(4) { left: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #how .process-step { transition: none; }
+}
