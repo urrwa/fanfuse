@@ -665,6 +665,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 <link rel="stylesheet" href="studio-footer-reveal.css?v=footer-reveal-v2">
 <link rel="stylesheet" href="studio-process-floating.css?v=process-floating-v2">
 <link rel="stylesheet" href="studio-services-fix.css?v=svc-v2"><!-- kinetic services: overflow fix + smooth transitions -->
+<link rel="stylesheet" href="studio-contact.css?v=contact-v1"><!-- contact section -->
 <style>/* apply-modal inline */
 #apply-modal{display:none;position:fixed;inset:0;z-index:9000;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #apply-modal.is-open{display:flex}
@@ -732,12 +733,12 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
   <ul class="nav-links" role="list">
     <li><a class="nav-link" href="#hero"><span class="bsl-t">Home</span><span class="bsl-t dup" aria-hidden="true">Home</span></a></li>
     <li><a class="nav-link" href="#stats"><span class="bsl-t">About</span><span class="bsl-t dup" aria-hidden="true">About</span></a></li>
-    <li><a class="nav-link" href="#cta"><span class="bsl-t">Contact</span><span class="bsl-t dup" aria-hidden="true">Contact</span></a></li>
+    <li><a class="nav-link" href="#contact"><span class="bsl-t">Contact</span><span class="bsl-t dup" aria-hidden="true">Contact</span></a></li>
   </ul>
   <!-- Mobile hamburger (hidden on desktop) -->
   <button class="nav-menu nav-morph-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-dropdown" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="nav-toggle-ellipsis" fill="currentColor"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></g><path class="nav-toggle-cross" d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </div>
-  <div id="nav-dropdown" class="nav-dropdown" hidden inert aria-hidden="true"><ul class="nav-dropdown-list"><li><a class="nav-dropdown-link" href="#hero">Home</a></li><li><a class="nav-dropdown-link" href="#stats">About</a></li><li><a class="nav-dropdown-link" href="#cta">Contact</a></li></ul></div>
+  <div id="nav-dropdown" class="nav-dropdown" hidden inert aria-hidden="true"><ul class="nav-dropdown-list"><li><a class="nav-dropdown-link" href="#hero">Home</a></li><li><a class="nav-dropdown-link" href="#stats">About</a></li><li><a class="nav-dropdown-link" href="#contact">Contact</a></li></ul></div>
 </nav>
 
 <div class="page-wrap">
@@ -1093,6 +1094,98 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 
 <!-- ── FOOTER ── -->
 <div id="studio-footer" class="studio-footer-reveal">
+  <!-- ══════════ CONTACT SECTION ══════════ -->
+  <section id="contact" aria-labelledby="contact-heading">
+
+    <!-- Hero bar -->
+    <div class="contact-hero">
+      <p class="contact-hero-label">Get in touch</p>
+      <h2 class="contact-hero-title" id="contact-heading">Let's talk.</h2>
+      <p class="contact-hero-sub">Every collaboration starts with a conversation. Tell us where you are and where you want to go — we'll take care of the rest.</p>
+    </div>
+
+    <!-- Two-column body -->
+    <div class="contact-body">
+
+      <!-- Left: info -->
+      <div class="contact-info">
+        <div>
+          <p class="contact-info-heading">Fanfuse Studios</p>
+
+          <div class="contact-block">
+            <span class="contact-block-label">Email</span>
+            <p class="contact-block-value"><a href="mailto:fanfusestudios@gmail.com">fanfusestudios@gmail.com</a></p>
+          </div>
+
+          <div class="contact-block" style="margin-top:28px">
+            <span class="contact-block-label">Response time</span>
+            <p class="contact-block-value">Within 48 hours</p>
+          </div>
+
+          <div class="contact-block" style="margin-top:28px">
+            <span class="contact-block-label">We work with</span>
+            <p class="contact-block-value">Travel · Lifestyle · Fashion<br>Beauty · Wellness · Creators</p>
+          </div>
+
+          <div class="contact-block" style="margin-top:28px">
+            <span class="contact-block-label">Sessions available</span>
+            <div class="contact-hours">
+              <span class="day">Mon – Fri</span><span>By appointment</span>
+              <span class="day">Weekend</span><span>Select dates only</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-socials">
+          <a class="contact-social-link" href="https://www.instagram.com/fanfusestudios" target="_blank" rel="noopener">Instagram</a>
+          <a class="contact-social-link" href="https://www.tiktok.com/@fanfusestudios" target="_blank" rel="noopener">TikTok</a>
+          <a class="contact-social-link" href="mailto:fanfusestudios@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="contact-form-wrap">
+        <div class="contact-form-divider"></div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="contact-form-row">
+            <div class="contact-form-field">
+              <label class="contact-form-label" for="cf-name">Name <span style="color:#D2AF82">*</span></label>
+              <input class="contact-form-input" id="cf-name" name="name" type="text" placeholder="Your name" required autocomplete="given-name">
+            </div>
+            <div class="contact-form-field">
+              <label class="contact-form-label" for="cf-instagram">Instagram</label>
+              <input class="contact-form-input" id="cf-instagram" name="instagram" type="text" placeholder="@handle">
+            </div>
+          </div>
+
+          <div class="contact-form-field">
+            <label class="contact-form-label" for="cf-email">Email <span style="color:#D2AF82">*</span></label>
+            <input class="contact-form-input" id="cf-email" name="email" type="email" placeholder="you@email.com" required autocomplete="email">
+          </div>
+
+          <div class="contact-form-field">
+            <label class="contact-form-label" for="cf-message">Message</label>
+            <textarea class="contact-form-textarea" id="cf-message" name="message" placeholder="Tell us about your vision, audience, goals — anything that helps us understand you."></textarea>
+          </div>
+
+          <button class="contact-form-submit" type="submit">
+            <span class="contact-form-submit-line" aria-hidden="true"></span>
+            Send message
+          </button>
+        </form>
+
+        <div class="contact-form-success" id="contact-form-success" aria-live="polite">
+          <span class="contact-form-success-mark">✦</span>
+          <p class="contact-form-success-title">Message sent.</p>
+          <p class="contact-form-success-text">We'll review your note and get back within 48 hours. Keep creating.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ══════════ / CONTACT SECTION ══════════ -->
+
   <section id="cta" class="footer-photo-cta" aria-labelledby="footer-invitation-title">
     <picture class="footer-photo">
       <img src="editorial-ai-footer-invitation.webp" srcset="editorial-ai-footer-invitation-640w.webp 640w, editorial-ai-footer-invitation.webp 1536w" sizes="100vw" width="1536" height="1024" alt="A creator in a black satin dress on a professional studio set with camera and softbox" loading="lazy" decoding="async" style="object-position:72% 0%!important">
@@ -1596,6 +1689,39 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
     window.location.href = mailto;
 
     // Show success state
+    form.classList.add('is-sent');
+    success.classList.add('is-visible');
+  });
+})();
+</script>
+<script>
+/* Contact form → mailto */
+(function(){
+  var form = document.getElementById('contact-form');
+  var success = document.getElementById('contact-form-success');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cf-name').value.trim();
+    var email = document.getElementById('cf-email').value.trim();
+    var instagram = document.getElementById('cf-instagram').value.trim();
+    var message = document.getElementById('cf-message').value.trim();
+    if(!name || !email){
+      [['cf-name',name],['cf-email',email]].forEach(function(p){
+        var el = document.getElementById(p[0]);
+        if(!p[1]) el.style.borderColor = 'rgba(210,175,130,0.6)';
+        else el.style.borderColor = '';
+      });
+      return;
+    }
+    var subject = encodeURIComponent('Fanfuse Enquiry — ' + name);
+    var body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      (instagram ? 'Instagram: ' + instagram + '\n' : '') +
+      (message ? '\n' + message : '')
+    );
+    window.location.href = 'mailto:fanfusestudios@gmail.com?subject=' + subject + '&body=' + body;
     form.classList.add('is-sent');
     success.classList.add('is-visible');
   });
