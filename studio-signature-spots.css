@@ -1,0 +1,30 @@
+/* Original Signature Spots structure, adapted to Fanfuse's editorial palette. */
+#signature-spots{position:relative;isolation:isolate;width:100%;max-width:none;margin:0;padding:94px 0 32px;background:#28211E!important;color:#F3EBDD;overflow:hidden;scroll-margin-top:96px}
+#signature-spots .signature-heading{max-width:900px;margin:0 auto 58px;padding:0 24px;text-align:center}
+#signature-spots h2{margin:0 0 20px;color:#F3EBDD;font:400 clamp(46px,5.1vw,74px)/1.08 'Bodoni Moda',Georgia,serif;letter-spacing:-.045em}
+#signature-spots h2 em{color:#C3A578;font:italic 400 1em/1.08 'Bodoni Moda',Georgia,serif}
+#signature-spots .signature-heading p{max-width:53ch;margin:auto;color:rgba(243,235,221,.72);font:400 16px/1.75 'Manrope',sans-serif}
+#signature-spots .signature-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;padding:0;margin:0;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain;-ms-overflow-style:none;touch-action:pan-x pan-y}
+#signature-spots .signature-track::-webkit-scrollbar{display:none}
+#signature-spots .signature-track:focus-visible{outline:2px solid #C3A578;outline-offset:-4px}
+#signature-spots .signature-card{position:relative;display:block;flex:0 0 25%;min-width:0;width:25%;margin:0;padding:0;aspect-ratio:3/4;overflow:hidden;border:0;border-radius:0;background:#352C26;color:#F3EBDD;cursor:pointer;text-align:center;text-decoration:none;scroll-snap-align:start;user-select:none;-webkit-user-select:none}
+#signature-spots .signature-card>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.7,.3,1);user-select:none;-webkit-user-drag:none}
+#signature-spots .signature-card[data-film-spot="Bali"]>img{object-position:50% 30%}
+#signature-spots .signature-card::after{content:'';position:absolute;inset:0;background:rgba(27,21,17,.39);pointer-events:none;transition:background .5s ease}
+#signature-spots .signature-card:hover::after,#signature-spots .signature-card:focus-visible::after{background:rgba(27,21,17,.17)}
+#signature-spots .signature-card:hover>img{transform:scale(1.05)}
+#signature-spots .signature-overlay{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:15px;pointer-events:none}
+#signature-spots .signature-play{display:grid;place-items:center;width:64px;height:64px;border:1.5px solid rgba(195,165,120,.9);border-radius:50%;background:rgba(40,33,30,.25);backdrop-filter:blur(6px);box-shadow:0 0 20px rgba(195,165,120,.15);transition:transform .3s,box-shadow .3s}
+#signature-spots .signature-play svg{width:23px;height:23px;margin-left:3px;fill:#C3A578}
+#signature-spots .signature-card:hover .signature-play{transform:scale(1.08);box-shadow:0 0 30px rgba(195,165,120,.28)}
+#signature-spots .signature-name{display:block;max-width:100%;color:#F3EBDD;font:600 clamp(19px,2.25vw,32px)/1.3 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.2)}
+#signature-spots .signature-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;min-height:44px;margin:11px 20px 0}
+#signature-spots .signature-dot{position:relative;display:grid;place-items:center;width:22px;height:36px;padding:0;border:0;border-radius:0;background:transparent;color:#C3A578;cursor:pointer}
+#signature-spots .signature-dot::after{content:'';display:block;width:5px;height:5px;border-radius:8px;background:rgba(243,235,221,.3);transition:width .25s,background .25s}
+#signature-spots .signature-dot[aria-current="true"]::after{width:17px;background:#C3A578}
+#signature-spots .signature-card:focus-visible{outline:2px solid #C3A578!important;outline-offset:-5px!important}
+#signature-spots .signature-track.is-dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+#signature-spots .signature-track.is-dragging .signature-card{cursor:grabbing}
+@media(min-width:761px) and (max-width:1023px){#signature-spots .signature-card{flex-basis:33.333333%;width:33.333333%}#signature-spots .signature-name{font-size:23px}}
+@media(max-width:760px){#signature-spots{padding-top:72px;padding-bottom:20px}#signature-spots .signature-heading{margin-bottom:36px;padding:0 25px}#signature-spots h2{font-size:48px;margin-bottom:17px}#signature-spots .signature-heading p{font-size:16px;max-width:32ch}#signature-spots .signature-card{flex-basis:76%;width:76%}#signature-spots .signature-name{font-size:24px;letter-spacing:.13em}#signature-spots .signature-play{width:58px;height:58px}#signature-spots .signature-pagination{margin-top:10px}#signature-spots .signature-dot{width:20px}}
+@media(prefers-reduced-motion:reduce){#signature-spots .signature-track{scroll-behavior:auto}#signature-spots .signature-card>img,#signature-spots .signature-card::after,#signature-spots .signature-play,#signature-spots .signature-dot::after{transition:none}#signature-spots .signature-card:hover>img,#signature-spots .signature-card:hover .signature-play{transform:none}}

@@ -56,14 +56,14 @@
   text-align: center;
 }
 #scroll-sequence .scroll-text-line {
-  font-family: 'Inter', 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope', sans-serif;
   font-size: inherit !important;
   font-weight: 800;
   line-height: .98;
   letter-spacing: -.05em;
 }
 #scroll-sequence .scroll-text-line.orange-script {
-  font-family: 'Mr Dafoe', cursive;
+  font-family: 'Bodoni Moda', cursive;
   font-size: 1.25em !important;
   font-weight: 400;
   font-style: normal;
@@ -72,7 +72,7 @@
   letter-spacing: -.015em;
 }
 #scroll-sequence .scroll-text-line[style] {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: .48em !important;
   line-height: 1.4 !important;
   letter-spacing: -.02em !important;

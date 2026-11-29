@@ -1,20 +1,20 @@
 /* FanFuse: a continuous, light editorial canvas around the approved films. */
 :root{--paper:#f7f9f7;--ink:#192d27;--sage:#476956;--sage-soft:#e8efea;--accent:#476956;--gold:#b28b58;--border:#dce4de;--studio-muted:#5b6d63;--studio-soft:#718078;--studio-surface:#fff;--studio-space:clamp(4.5rem,7vw,6.5rem);--content:1280px}
 html{background:var(--paper);scroll-padding-top:112px}
-body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7}
+body{background:var(--paper);color:var(--ink);font-family:'Manrope',sans-serif;line-height:1.7}
 ::selection{background:#cfe1d4;color:#173528}
 .page-wrap{background:transparent}
 .section-dark,#problem,#about,#how,#tiers,#spots,#lifestyle,#testimonials,#showcase,#partners,#faq{background:var(--paper);border:0;box-shadow:none}
 .section-dark::before{display:none}
 .bg-fade{display:none!important}
 .section-inner{max-width:1280px;padding-left:clamp(1.5rem,5vw,4rem);padding-right:clamp(1.5rem,5vw,4rem)}
-.display-heading,.display-heading em,.hero-headline,.hero-headline em,.services-main-title,.services-main-title em,#how .how-title,#how .how-title em,.footer-invitation h2,.footer-invitation h2 em{font-family:'Manrope','Inter',sans-serif;font-style:normal;font-weight:500;letter-spacing:-.052em;line-height:1.1}
+.display-heading,.display-heading em,.hero-headline,.hero-headline em,.services-main-title,.services-main-title em,#how .how-title,#how .how-title em,.footer-invitation h2,.footer-invitation h2 em{font-family:'Manrope','Manrope',sans-serif;font-style:normal;font-weight:500;letter-spacing:-.052em;line-height:1.1}
 .display-heading{font-size:clamp(2.35rem,4.1vw,3.5rem);color:var(--ink);max-width:21ch;text-wrap:balance}
 .display-heading em{color:var(--sage)}
-.eyebrow,.studio-kicker{font-family:'Inter',sans-serif;color:var(--sage);font-size:.8125rem;font-weight:500;letter-spacing:.1em;line-height:1.5}
+.eyebrow,.studio-kicker{font-family:'Manrope',sans-serif;color:var(--sage);font-size:.8125rem;font-weight:500;letter-spacing:.1em;line-height:1.5}
 .eyebrow{margin-bottom:1.25rem}
 .eyebrow::before{display:none}
-.section-body,.body-copy,.studio-caption,.studio-trust-note,.studio-earnings-note{color:var(--studio-muted);font-family:'Inter',sans-serif;font-size:1rem;line-height:1.8}
+.section-body,.body-copy,.studio-caption,.studio-trust-note,.studio-earnings-note{color:var(--studio-muted);font-family:'Manrope',sans-serif;font-size:1rem;line-height:1.8}
 .section-body strong,.body-copy strong{color:var(--ink)}
 .split-layout{gap:clamp(2rem,6vw,6rem)}
 .section-heading-row{align-items:end;margin-bottom:2.75rem}
@@ -46,7 +46,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;lin
 #hero .hero-headline{font-size:clamp(3rem,6.4vw,5.5rem);font-weight:500;line-height:1.02;max-width:18ch;color:#fff;mix-blend-mode:normal;text-shadow:0 2px 16px rgba(0,0,0,.12);margin:0 0 1.8rem;letter-spacing:-.057em}
 #hero .hero-headline em{color:#fff;font-weight:500}
 .hero-intro-row{display:flex;align-items:end;justify-content:space-between;gap:2rem;max-width:1120px}
-#hero .hero-desc{font-family:'Inter',sans-serif;color:rgba(255,255,255,.94);font-size:1.05rem;line-height:1.7;text-align:left;max-width:35ch;margin:0}
+#hero .hero-desc{font-family:'Manrope',sans-serif;color:rgba(255,255,255,.94);font-size:1.05rem;line-height:1.7;text-align:left;max-width:35ch;margin:0}
 #hero .hero-cta{border:0;background:#fff;color:var(--ink);border-radius:100px;min-height:3.5rem;white-space:nowrap;flex-shrink:0;overflow:hidden;box-shadow:none}
 #hero .hero-cta::before,#hero .hero-cta-arr{display:none}
 #hero .hero-cta-label{font-size:.875rem;letter-spacing:0;text-transform:none;padding:1rem 1.5rem;color:var(--ink)}
@@ -117,7 +117,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;lin
 #spots .spots-dot[aria-current="true"]::after{background:var(--sage)}
 #spots .spots-autoplay:active,#spots .spots-arrow:active{background:var(--sage-soft);color:var(--ink)}
 #spots .spots-player{border-radius:1.25rem;border-color:#43594b}
-#spots .spots-player-title{font-family:'Inter',sans-serif;color:#fff}
+#spots .spots-player-title{font-family:'Manrope',sans-serif;color:#fff}
 #spots .spots-player-close{border-radius:50%;color:#fff}
 #spots .spots-player-link{color:#d2e2d4;font-size:.875rem}
 /* Keep the requested asymmetric photo grid, now with luminous detail panels. */
@@ -171,7 +171,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;lin
 #faq .faq-list{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:.75rem;margin:0}
 #faq .fitem{border:1px solid #dfe7e1;background:#fff;border-radius:1.1rem;padding:0 1.4rem;overflow:hidden}
 #faq .fq{padding:1.3rem 0;min-height:4.2rem;background:transparent;color:var(--ink);gap:1rem}
-#faq .fq-txt{font-family:'Inter',sans-serif;font-size:1rem;line-height:1.5;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+#faq .fq-txt{font-family:'Manrope',sans-serif;font-size:1rem;line-height:1.5;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 #faq .ftog{color:var(--sage);font-size:1.4rem;font-weight:300}
 #faq .fa-inner{font-size:.9375rem;line-height:1.8;color:var(--studio-muted);padding:0 0 1.4rem;max-width:none}
 #faq .fq:hover .fq-txt{color:var(--sage)}

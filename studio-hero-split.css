@@ -101,7 +101,7 @@
   padding: 0;
 }
 .hero-photo-dot.active {
-  background: var(--orange, #FF4D23);
+  background: var(--orange, #C3A578);
   transform: scale(1.3);
 }
 
@@ -125,12 +125,12 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Manrope', 'Inter', sans-serif;
+  font-family: 'Manrope', 'Manrope', sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #F3EBDD);
   text-decoration: none;
   opacity: 0.75;
   transition: opacity 0.2s;
@@ -139,12 +139,12 @@
 
 /* Brand eyebrow */
 .hero-split-eyebrow {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--orange, #FF4D23);
+  color: var(--orange, #C3A578);
   margin-bottom: 36px;
   display: flex;
   align-items: center;
@@ -155,19 +155,19 @@
   display: block;
   width: 28px;
   height: 1px;
-  background: var(--orange, #FF4D23);
+  background: var(--orange, #C3A578);
   flex-shrink: 0;
 }
 
 /* Main tagline — big bold caps + italic script mix */
 .hero-split-tagline {
-  font-family: 'Syne', 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope', sans-serif;
   font-size: clamp(44px, 4.4vw, 72px);
   font-weight: 700;
   line-height: 1.0;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #F3EBDD);
   margin: 0 0 48px;
   max-width: 12ch;
 }
@@ -181,7 +181,7 @@
   font-size: 0.82em;
   text-transform: none;
   letter-spacing: -0.02em;
-  color: var(--orange, #FF4D23);
+  color: var(--orange, #C3A578);
   line-height: 1.1;
   margin-bottom: 2px;
 }
@@ -193,15 +193,15 @@
 
 /* Orange period accent */
 .hero-split-tagline .orange-dot {
-  color: var(--orange, #FF4D23);
+  color: var(--orange, #C3A578);
 }
 
 /* Body text under tagline */
 .hero-split-body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 15px;
   line-height: 1.72;
-  color: rgba(255,243,176,0.60);
+  color: rgba(243,235,221,0.60);
   max-width: 36ch;
   margin-bottom: 44px;
 }
@@ -212,27 +212,27 @@
   align-items: center;
   gap: 0;
   text-decoration: none;
-  border: 1.5px solid rgba(255,243,176,0.4);
+  border: 1.5px solid rgba(243,235,221,0.4);
   overflow: hidden;
   transition: border-color 0.25s;
   position: relative;
 }
 .hero-split-btn:hover {
-  border-color: var(--ink, #FFF3B0);
+  border-color: var(--ink, #F3EBDD);
 }
 .hero-split-btn-label {
   padding: 13px 20px;
-  font-family: 'Manrope', 'Inter', sans-serif;
+  font-family: 'Manrope', 'Manrope', sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #F3EBDD);
 }
 .hero-split-btn-arr {
   width: 44px;
   height: 44px;
-  background: var(--ink, #FFF3B0);
+  background: var(--ink, #F3EBDD);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -242,7 +242,7 @@
   transition: background 0.25s;
 }
 .hero-split-btn:hover .hero-split-btn-arr {
-  background: var(--orange, #FF4D23);
+  background: var(--orange, #C3A578);
   color: #fff;
 }
 
@@ -251,12 +251,12 @@
   position: absolute;
   bottom: 32px;
   left: 56px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255,243,176,0.38);
+  color: rgba(243,235,221,0.38);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -334,13 +334,13 @@
 }
 
 .hero-video-headline {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: clamp(36px, 5vw, 76px);
   font-weight: 700;
   line-height: 1.0;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #F3EBDD);
   max-width: 18ch;
   text-wrap: balance;
 }
@@ -352,17 +352,17 @@
   font-size: 0.88em;
   text-transform: none;
   letter-spacing: -0.02em;
-  color: var(--orange, #FF4D23);
+  color: var(--orange, #C3A578);
 }
 
 .hero-video-sub {
   margin-top: 28px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.72;
   letter-spacing: 0.01em;
-  color: rgba(255,243,176,0.60);
+  color: rgba(243,235,221,0.60);
   max-width: 44ch;
 }
 
@@ -374,13 +374,13 @@
   z-index: 10;
   min-height: 40px;
   padding: 8px 14px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #F3EBDD);
   background: rgba(40,33,30,0.82);
-  border: 1px solid rgba(255,243,176,0.25);
+  border: 1px solid rgba(243,235,221,0.25);
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: background 0.2s;
