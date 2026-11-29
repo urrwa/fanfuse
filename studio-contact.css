@@ -7,7 +7,7 @@
 /* ── Section wrapper ── */
 #contact {
   position: relative;
-  background: #1A1108;
+  background: #1A1108 !important;
   overflow: hidden;
 }
 
