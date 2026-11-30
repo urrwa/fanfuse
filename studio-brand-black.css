@@ -20,26 +20,33 @@
   display: block !important;
 }
 
-/* Badge parts — high specificity to beat any fill/color overrides */
+/* Badge parts */
 .nav-brand-icon svg .brand-badge-outer { fill: #3D2E20; }
 .nav-brand-icon svg .brand-badge-inner { fill: #0B0B0B; }
 .nav-brand-icon svg .brand-f           { fill: #D4AF7A !important; }
 
-/* Nav-morph state: keep F gold, never let it go dark */
+/* Nav-morph state: keep F gold always */
 #nav.nav-morph .nav-brand-icon svg .brand-f { fill: #D4AF7A !important; }
 
-/* ── Header: deep black pill background ────────────────────────────────── */
-#nav {
-  background: rgba(11,11,11,.88) !important;
-  border-color: rgba(212,175,122,.22) !important;
+/* ── Nav liquid-motion: override via CSS variable + fallback for non-ready state ── */
+/* nav-motion.js reads --nav-motion-fill to paint its plate. Override it here.      */
+html body #nav.nav-morph {
+  --nav-motion-fill: rgba(11,11,11,.94) !important;
 }
-#nav.scrolled {
-  background: rgba(11,11,11,.97) !important;
-  border-color: rgba(212,175,122,.30) !important;
+/* Before JS initialises the motion plate, paint the shell itself */
+html body #nav.nav-morph:not(.nav-motion-ready) {
+  background: rgba(11,11,11,.94) !important;
 }
-
-/* ── Dropdown: solid black ─────────────────────────────────────────────── */
-.nav-dropdown {
+/* Compact pill state */
+html body #nav.nav-morph.nav-is-compact {
+  --nav-motion-fill: rgba(11,11,11,.97) !important;
+}
+/* Menu-open state */
+html body #nav.nav-morph.nav-menu-open {
+  --nav-motion-fill: rgba(11,11,11,.96) !important;
+}
+/* Dropdown panel */
+html body #nav.nav-morph .nav-dropdown {
   background: #0B0B0B !important;
   border: 1px solid rgba(212,175,122,.18) !important;
 }
@@ -53,8 +60,10 @@
   background: #111111 !important;
 }
 
-/* ── Footer base: deep black ───────────────────────────────────────────── */
-#studio-footer {
+/* ── Footer: override studio-footer-reveal (background:#241A13!important) ── */
+html body #studio-footer.studio-footer-reveal {
   background: #0B0B0B !important;
-  color: #A3917A !important;
+}
+html body #studio-footer.studio-footer-reveal .reveal-footer-base {
+  background: #0B0B0B !important;
 }
