@@ -94,7 +94,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.35);
+  background: rgba(163,145,122,0.35);
   transition: background 0.3s, transform 0.3s;
   cursor: pointer;
   border: none;

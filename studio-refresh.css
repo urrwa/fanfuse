@@ -26,7 +26,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;lin
 #nav .nav-cta{min-height:2.85rem;padding:.7rem 1.3rem;background:#241A13;border:0;border-radius:100px;color:var(--ink);font-size:.8125rem;letter-spacing:0;text-transform:none;display:inline-flex;align-items:center}
 #nav .nav-cta:hover{background:#e6eee8;color:var(--ink)}
 #nav .nav-menu{color:inherit;width:2.5rem;height:2.5rem}
-#nav.scrolled{background:rgba(255,255,255,.97);border-color:#e0e7e1;color:var(--ink);box-shadow:0 8px 30px rgba(25,45,39,.06);backdrop-filter:none}
+#nav.scrolled{background:rgba(163,145,122,.97);border-color:#e0e7e1;color:var(--ink);box-shadow:0 8px 30px rgba(25,45,39,.06);backdrop-filter:none}
 #nav.scrolled .nav-cta{background:var(--ink);color:#D4AF7A}
 #nav.scrolled .nav-cta:hover{background:var(--sage)}
 .nav-overlay{background:var(--paper);color:var(--ink)}
@@ -52,7 +52,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;lin
 #hero .hero-cta-label{font-size:.875rem;letter-spacing:0;text-transform:none;padding:1rem 1.5rem;color:var(--ink)}
 #hero .hero-cta:hover,#hero .hero-cta:active{background:#e8efea;color:var(--ink)}
 #hero .hero-scroll-hint{display:none}
-#hero .hero-motion-toggle{bottom:6rem;right:clamp(1.5rem,5vw,4rem);background:rgba(255,255,255,.92);color:var(--ink);border:0;border-radius:100px;font-size:.75rem;padding:.5rem .9rem;min-height:2.3rem}
+#hero .hero-motion-toggle{bottom:6rem;right:clamp(1.5rem,5vw,4rem);background:rgba(163,145,122,.92);color:var(--ink);border:0;border-radius:100px;font-size:.75rem;padding:.5rem .9rem;min-height:2.3rem}
 /* The first card bridges film and page, rather than creating another dark band. */
 #stats{background:linear-gradient(transparent,var(--paper) 2.5rem);position:relative;z-index:3;margin-top:-2.5rem;padding:0 clamp(1.5rem,5vw,4rem);border:0}
 #stats .stats-grid{max-width:1152px;margin:0 auto;background:#241A13;border:1px solid rgba(212,175,122,.15);border-radius:1.5rem;overflow:hidden;box-shadow:0 18px 45px rgba(25,45,39,.045)}
@@ -155,7 +155,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;lin
 #showcase .film-card-copy strong{font-family:'Manrope',sans-serif;color:var(--ink);font-size:1.25rem;font-weight:500}
 #showcase .film-card-copy small{color:var(--studio-muted)}
 #showcase .film-card-copy .studio-kicker{color:var(--sage);font-size:.75rem}
-#showcase .film-play{top:40%;width:3.5rem;height:3.5rem;background:rgba(255,255,255,.95);color:var(--ink);border:0;box-shadow:0 5px 24px rgba(20,40,28,.08)}
+#showcase .film-play{top:40%;width:3.5rem;height:3.5rem;background:rgba(163,145,122,.95);color:var(--ink);border:0;box-shadow:0 5px 24px rgba(20,40,28,.08)}
 #showcase .film-card:hover .film-play{background:#e6eee8;color:var(--ink)}
 /* A small brand-positioning interlude, followed by a two-column FAQ. */
 #partners .section-inner{padding-top:2rem;padding-bottom:2rem}
@@ -163,7 +163,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;lin
 #partners .display-heading{font-size:clamp(2rem,3.2vw,2.75rem);max-width:19ch}
 #partners .section-body{max-width:40ch;margin-bottom:1.35rem}
 #partners .studio-sectors{display:flex;flex-wrap:wrap;gap:.5rem}
-#partners .studio-sectors span{border:1px solid #bccfc2;color:#3f5b49;background:rgba(255,255,255,.35);border-radius:100px;padding:.5rem .8rem;font-size:.75rem;letter-spacing:0}
+#partners .studio-sectors span{border:1px solid #bccfc2;color:#3f5b49;background:rgba(163,145,122,.35);border-radius:100px;padding:.5rem .8rem;font-size:.75rem;letter-spacing:0}
 #partners .studio-trust-note{font-size:.8125rem;margin-top:1.5rem;color:#64796b}
 #faq .section-inner{display:grid;grid-template-columns:.8fr 1.2fr;column-gap:5rem;row-gap:0;align-items:start}
 #faq .section-inner>.eyebrow{grid-column:1;grid-row:1;margin-bottom:1.2rem}
