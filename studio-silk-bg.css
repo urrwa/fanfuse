@@ -1,16 +1,14 @@
 /*
   studio-silk-bg.css
-  Astronomia-inspired cognac brown — single colour, full site.
-  Silk shimmer: a slow drifting radial glow that feels like light
-  moving across woven silk/satin. No heavy animations, no jarring FX.
+  Deep espresso — single colour, full site. Restrained shimmer.
 */
 
 /* ── 1. Root colour tokens ── */
 :root {
-  --silk-bg:      #1C0D05;   /* base: deep burnt cognac */
-  --silk-mid:     #2B1508;   /* midtone warm mahogany   */
-  --silk-sheen:   #3D1E0A;   /* highlight band          */
-  --silk-glow:    #5C2E0F;   /* brightest shimmer point */
+  --silk-bg:      #161310;   /* base: deep espresso */
+  --silk-mid:     #1E1A16;   /* midtone */
+  --silk-sheen:   #272219;   /* highlight band */
+  --silk-glow:    #312B22;   /* brightest shimmer point */
 }
 
 /* ── 2. Body & html — override everything ── */
@@ -26,16 +24,15 @@ body::before {
   z-index: 0;
   pointer-events: none;
 
-  /* Two overlapping radial glows that drift independently */
   background:
     radial-gradient(
       ellipse 70% 55% at var(--sx, 30%) var(--sy, 40%),
-      rgba(92,46,15, 0.18) 0%,
+      rgba(49,43,34, 0.14) 0%,
       transparent 70%
     ),
     radial-gradient(
       ellipse 50% 40% at var(--sx2, 70%) var(--sy2, 65%),
-      rgba(61,30,10, 0.14) 0%,
+      rgba(39,34,25, 0.10) 0%,
       transparent 65%
     );
 
@@ -50,7 +47,7 @@ body::before {
   100% { opacity: 1.0; filter: blur(1.5px); }
 }
 
-/* ── 4. Moving glow — JS-free, pure CSS custom-property animation ── */
+/* ── 4. Moving glow ── */
 @property --silk-x {
   syntax: '<percentage>';
   inherits: false;
@@ -70,7 +67,7 @@ body::after {
   pointer-events: none;
   background: radial-gradient(
     ellipse 60% 45% at var(--silk-x) var(--silk-y),
-    rgba(80, 38, 10, 0.22) 0%,
+    rgba(49, 43, 34, 0.16) 0%,
     transparent 68%
   );
   animation:
@@ -149,61 +146,60 @@ footer,
   background-image: none !important;
 }
 
-/* bg-fade curtain — warm it so when it draws in it matches */
+/* bg-fade curtain */
 .bg-fade { background: var(--silk-bg) !important; }
 
-/* bg-vid-wrap fallback poster bg — warm not black */
+/* bg-vid-wrap fallback poster bg */
 .bg-vid-wrap { background-color: var(--silk-bg) !important; }
 
 /* scroll sequence bg var */
 :root { --studio-page-bg: var(--silk-bg); }
 
-/* footer scene keep its subtle dark gradient but warm it */
+/* footer scene shade */
 .footer-scene-shade {
   background: linear-gradient(
     180deg,
-    rgba(28,13,5,0.0) 0%,
-    rgba(28,13,5,0.5) 60%,
+    rgba(22,19,16,0.0) 0%,
+    rgba(22,19,16,0.5) 60%,
     var(--silk-bg) 100%
   ) !important;
 }
 
 .studio-footer {
-  border-top: 1px solid rgba(210,160,100,.12) !important;
+  border-top: 1px solid rgba(199,177,138,.12) !important;
 }
 
-/* Tier cards — semi-transparent so silk shows through */
-.tier { background: rgba(44,22,8,0.55) !important; }
+/* Tier cards */
+.tier { background: rgba(33,29,25,0.55) !important; }
 
-/* Service cards, prob cards, partner/award cards — warm dark */
+/* Service cards, prob cards */
 .prob-card,
 .partner-card,
 .award-item,
 .brand-card {
-  background: rgba(36,18,6,0.7) !important;
+  background: rgba(26,22,18,0.7) !important;
 }
 
 /* Spots film placeholders */
-#spots .spot-film { background: rgba(28,13,5,0.8) !important; }
+#spots .spot-film { background: rgba(22,19,16,0.8) !important; }
 
 /* Nav dropdown */
 .nav-dropdown,
 .nav-overlay,
 .nav-overlay-header { background: var(--silk-mid) !important; }
 
-/* hero video area — stays transparent so video shows through */
+/* hero video area */
 #hero,
 .hero-section,
 .hero-opening { background: transparent !important; }
 
 /* How-section card image placeholders */
-#how .how-card-img { background: rgba(36,18,6,0.8) !important; }
+#how .how-card-img { background: rgba(26,22,18,0.8) !important; }
 
-/* Apply modal — keep it slightly distinct but warm */
-.apply-sheet { background: #160c04 !important; }
+/* Apply modal */
+.apply-sheet { background: #131110 !important; }
 
-/* ── 7. Fix #28211e shades — unify to silk-bg ── */
-/* These are set directly in component CSS files and beat the section overrides */
+/* ── 7. Unify dark shades to silk-bg ── */
 #stats.studio-approach,
 .studio-footer-reveal .reveal-footer-base,
 .studio-footer-reveal,
@@ -213,6 +209,6 @@ footer,
 .hero-opening,
 [class*="layout"] { background: var(--silk-bg) !important; }
 
-/* possibility cream panels stay cream — only the dark ones get unified */
+/* possibility cream panels stay ivory — only dark ones get unified */
 #problem .possibility-identity,
-#problem .possibility-partnerships { background: #fff3b0 !important; }
+#problem .possibility-partnerships { background: #F4EFE6 !important; }

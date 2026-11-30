@@ -1,35 +1,35 @@
-/* Warm espresso + butter cream + vermilion orange. Layout, photographs and approved film stay intact. */
+/* Premium espresso palette — restrained champagne accent, no red/orange. */
 :root{
-  --paper:        #0B0A09;   /* velours near-black — primary background (85%) */
-  --ink:          #FFF3B0;   /* pale butter cream — primary text (13%) */
-  --sage:         #FFF3B0;   /* mapped to ink for compat */
-  --sage-soft:    #3D2D29;   /* mid espresso */
-  --accent:       #FF4D23;   /* vermilion orange-red — accent (2%) */
-  --gold:         #FFF3B0;   /* cream used where gold was — buttons, highlights */
-  --gold-light:   #FFF9D6;   /* lighter cream — hover states, labels */
-  --button-ink:   #0B0A09;   /* velours near-black for text on cream buttons */
-  --plum-card:    #332520;   /* card surface — slightly lighter espresso */
-  --plum-raised:  #3D2D29;   /* raised / featured surface */
-  --border:       #4A3530;   /* warm espresso border */
-  --studio-muted: rgba(255,243,176,0.60); /* dimmed cream — secondary text */
-  --studio-soft:  rgba(255,243,176,0.40); /* softer cream */
-  --studio-surface:#332520;
-  --orange:       #FF4D23;   /* vermilion — used sparingly (≤2%) */
+  --paper:        #161310;   /* deep espresso — primary background */
+  --ink:          #F4EFE6;   /* warm ivory — primary text */
+  --sage:         #F4EFE6;   /* compat alias */
+  --sage-soft:    #29241F;   /* mid espresso */
+  --accent:       #C7B18A;   /* muted champagne — primary accent */
+  --gold:         #C7B18A;   /* champagne — buttons, highlights */
+  --gold-light:   #D4C4A4;   /* lighter champagne — hover states, labels */
+  --button-ink:   #161310;   /* espresso for text on champagne buttons */
+  --plum-card:    #211D19;   /* card surface */
+  --plum-raised:  #29241F;   /* raised / featured surface */
+  --border:       #3A342E;   /* warm espresso border */
+  --studio-muted: rgba(212,196,164,0.60); /* dimmed champagne — secondary text */
+  --studio-soft:  rgba(212,196,164,0.40); /* softer champagne */
+  --studio-surface:#211D19;
+  --orange:       #C7B18A;   /* remapped: champagne replaces vermilion everywhere */
 }
 html,body{background:var(--paper);color:var(--ink)}
 ::selection{background:var(--gold);color:var(--button-ink)}
 .section-body,.body-copy,.studio-caption,.studio-trust-note,.studio-earnings-note{color:var(--studio-muted)}
 
 /* Nav */
-#nav{background:rgba(40,33,30,.40);border-color:rgba(255,243,176,.18);color:var(--ink)}
-#nav.scrolled{background:rgba(28,22,20,.96);color:var(--ink);border-color:rgba(255,243,176,.24);box-shadow:0 8px 30px rgba(0,0,0,.22)}
+#nav{background:rgba(22,19,16,.40);border-color:rgba(199,177,138,.18);color:var(--ink)}
+#nav.scrolled{background:rgba(22,19,16,.96);color:var(--ink);border-color:rgba(199,177,138,.24);box-shadow:0 8px 30px rgba(0,0,0,.28)}
 #nav .nav-cta,#nav.scrolled .nav-cta,#hero .hero-cta,#services .services-cta,#studio-footer .footer-apply{background:var(--gold);border-color:var(--gold);color:var(--button-ink)}
 #nav .nav-cta:hover,#nav.scrolled .nav-cta:hover,#hero .hero-cta:hover,#hero .hero-cta:active,#services .services-cta:hover,#services .services-cta:active,#studio-footer .footer-apply:hover,#studio-footer .footer-apply:active{background:var(--gold-light);border-color:var(--gold-light);color:var(--button-ink)}
 #hero .hero-cta-label{color:var(--button-ink)}
-#hero .hero-label{border-color:rgba(255,243,176,.4);background:rgba(40,33,30,.30);color:var(--ink)}
+#hero .hero-label{border-color:rgba(199,177,138,.4);background:rgba(22,19,16,.30);color:var(--ink)}
 
-/* Pause film button — warm brown, gold text */
-#hero .hero-motion-toggle{background:rgba(40,33,30,.88);color:var(--gold-light);border:1px solid rgba(255,243,176,.25)}
+/* Pause film button */
+#hero .hero-motion-toggle{background:rgba(22,19,16,.88);color:var(--gold-light);border:1px solid rgba(199,177,138,.25)}
 
 /* Mobile nav overlay */
 .nav-overlay,.nav-overlay-header{background:var(--paper);color:var(--ink)}
@@ -37,35 +37,35 @@ html,body{background:var(--paper);color:var(--ink)}
 .nav-overlay-link:hover,.nav-overlay-link[aria-current]{color:var(--gold-light)}
 
 /* Stats */
-#stats .stats-grid{background:var(--plum-card);border-color:rgba(255,243,176,.18);box-shadow:0 18px 45px rgba(0,0,0,.14)}
-#stats .stat-cell+.stat-cell::before{background:rgba(255,243,176,.14)}
+#stats .stats-grid{background:var(--plum-card);border-color:rgba(199,177,138,.18);box-shadow:0 18px 45px rgba(0,0,0,.18)}
+#stats .stat-cell+.stat-cell::before{background:rgba(199,177,138,.14)}
 #stats .stat-label{color:var(--gold-light)}
 #stats .stat-desc{color:var(--studio-muted)}
 
 /* Problem */
-#problem .prob-card,#problem .prob-card:last-child{background:var(--plum-card);border-color:rgba(255,243,176,.14)}
-#problem .prob-icon{background:#5A3E28;color:var(--gold-light)}
+#problem .prob-card,#problem .prob-card:last-child{background:var(--plum-card);border-color:rgba(199,177,138,.14)}
+#problem .prob-icon{background:#2E281F;color:var(--gold-light)}
 #problem .prob-title{color:var(--ink)}
 #problem .prob-desc{color:var(--studio-muted)}
 
 /* About */
 #about .studio-visual{background:var(--plum-card)}
-#about .outlined-btn{background:transparent;border-color:#8A6040;color:var(--gold-light)}
+#about .outlined-btn{background:transparent;border-color:#5A5248;color:var(--gold-light)}
 #about .outlined-btn-txt{color:inherit}
 #about .outlined-btn:hover,#about .outlined-btn:active{background:var(--gold);border-color:var(--gold);color:var(--button-ink)}
 
 /* Services */
 #services{background:var(--paper);color:var(--ink)}
-#services .services-backdrops{background:#5A3E28}
+#services .services-backdrops{background:#2E281F}
 #services .services-main-title em{color:var(--gold-light)}
-#services .services-face,#services .services-panel,#services .services-footer{background:var(--plum-card);color:var(--ink);border-color:rgba(255,243,176,.16)}
-#services .services-cap{background:#48331F;border-color:#7A5538}
+#services .services-face,#services .services-panel,#services .services-footer{background:var(--plum-card);color:var(--ink);border-color:rgba(199,177,138,.16)}
+#services .services-cap{background:#241F18;border-color:#4A4238}
 #services .services-panel-title{color:var(--ink)}
 #services .services-panel-number,#services .services-progress{color:var(--gold-light)}
 #services .services-panel-description{color:var(--studio-muted)}
-#services .services-footer{border-top-color:rgba(255,243,176,.12)}
-#services .services-arrow{background:#48331F;border-color:#7A5538;color:var(--gold-light)}
-#services .services-arrow:hover,#services .services-arrow:active{background:#5A3E28;border-color:var(--gold);color:var(--gold-light)}
+#services .services-footer{border-top-color:rgba(199,177,138,.12)}
+#services .services-arrow{background:#241F18;border-color:#4A4238;color:var(--gold-light)}
+#services .services-arrow:hover,#services .services-arrow:active{background:#2E281F;border-color:var(--gold);color:var(--gold-light)}
 #services .services-tab[aria-selected="true"]::after{background:var(--gold)}
 #services .services-tab:focus-visible{outline-color:var(--gold-light)}
 
@@ -77,34 +77,34 @@ html,body{background:var(--paper);color:var(--ink)}
 #how .how-intro{color:var(--studio-muted)}
 #how .how-card-img{background:var(--plum-card)}
 #how .how-tag{color:var(--gold-light)}
-#how .how-tag+.how-tag::before{color:#9A7050}
+#how .how-tag+.how-tag::before{color:#6B6050}
 #how .how-step-num{background:var(--gold);color:var(--button-ink)}
 
 /* Tiers */
-#tiers .tier{background:var(--plum-card);border-color:rgba(255,243,176,.14);color:var(--ink)}
+#tiers .tier{background:var(--plum-card);border-color:rgba(199,177,138,.14);color:var(--ink)}
 #tiers .tier.featured{background:var(--plum-raised);border-color:var(--gold)}
-#tiers .tier:hover{background:#42301C;border-color:var(--gold)}
-#tiers .tier.featured:hover{background:#523C22}
+#tiers .tier:hover{background:#272219;border-color:var(--gold)}
+#tiers .tier.featured:hover{background:#312B24}
 #tiers .tier-tag{color:var(--gold-light)}
 #tiers .tier-name,#tiers .tier-price{color:var(--ink)}
 #tiers .tier-price sub,#tiers .tier-period,#tiers .tier-perks li{color:var(--studio-muted)}
-#tiers .tier-divider{background:rgba(255,243,176,.12)}
+#tiers .tier-divider{background:rgba(199,177,138,.12)}
 #tiers .tier-perks li::before{color:var(--gold-light)}
-#tiers .tier-btn{background:transparent;border-color:#8A6040;color:var(--gold-light)}
+#tiers .tier-btn{background:transparent;border-color:#5A5248;color:var(--gold-light)}
 #tiers .tier.featured .tier-btn,#tiers .tier-btn:hover,#tiers .tier-btn:active{background:var(--gold);border-color:var(--gold);color:var(--button-ink)}
 #tiers .tier-btn-txt{color:inherit}
 
 /* Spots / locations */
 #spots .spot-film{background:var(--plum-card)}
-#spots .spots-arrow,#spots .spots-autoplay{background:var(--plum-card);color:var(--gold-light);border-color:#6A4830}
+#spots .spots-arrow,#spots .spots-autoplay{background:var(--plum-card);color:var(--gold-light);border-color:#4A4238}
 #spots .spots-arrow:hover,#spots .spots-autoplay:hover,#spots .spots-autoplay:active,#spots .spots-arrow:active{background:var(--plum-raised);color:var(--gold-light);border-color:var(--gold)}
-#spots .spots-arrow:disabled{background:#38281A;color:#8A6840}
-#spots .spots-dot::after{background:#8A6840}
+#spots .spots-arrow:disabled{background:#1C1814;color:#5A5248}
+#spots .spots-dot::after{background:#5A5248}
 #spots .spots-dot[aria-current="true"]::after{background:var(--gold)}
 
 /* Lifestyle / creator life */
-#lifestyle .creator-life-card{background:var(--plum-card);border-color:rgba(255,243,176,.14)}
-#lifestyle .creator-life-card::after{background:rgba(58,41,24,.97)}
+#lifestyle .creator-life-card{background:var(--plum-card);border-color:rgba(199,177,138,.14)}
+#lifestyle .creator-life-card::after{background:rgba(33,29,25,.97)}
 #lifestyle .creator-life-card.is-open{border-color:var(--gold)}
 #lifestyle .creator-life-card.is-open .creator-life-title,#lifestyle:not(.creator-life-enhanced) .creator-life-title{color:var(--ink)}
 #lifestyle .creator-life-card.is-open .creator-life-plus,#lifestyle .creator-life-card.is-open .creator-life-kicker,#lifestyle:not(.creator-life-enhanced) .creator-life-kicker{color:var(--gold-light)}
@@ -124,11 +124,11 @@ html,body{background:var(--paper);color:var(--ink)}
 
 /* Partners */
 #partners .split-layout{background:var(--plum-raised)}
-#partners .studio-sectors span{background:rgba(255,243,176,.06);color:var(--gold-light);border-color:rgba(255,243,176,.20)}
+#partners .studio-sectors span{background:rgba(199,177,138,.06);color:var(--gold-light);border-color:rgba(199,177,138,.20)}
 #partners .studio-trust-note{color:var(--studio-muted)}
 
 /* FAQ */
-#faq .fitem{background:var(--plum-card);border-color:rgba(255,243,176,.13)}
+#faq .fitem{background:var(--plum-card);border-color:rgba(199,177,138,.13)}
 #faq .fq-txt{color:var(--ink)}
 #faq .ftog,#faq .fq:hover .fq-txt{color:var(--gold-light)}
 #faq .fa-inner{color:var(--studio-muted)}
@@ -136,7 +136,7 @@ html,body{background:var(--paper);color:var(--ink)}
 /* Footer */
 #studio-footer{background:var(--paper);color:var(--ink)}
 #studio-footer::before{background-color:var(--plum-raised)}
-#studio-footer .footer-scene-shade{background:linear-gradient(90deg,rgba(28,22,20,.02),rgba(28,22,20,.04) 38%,rgba(28,22,20,.58) 72%,rgba(28,22,20,.72))}
+#studio-footer .footer-scene-shade{background:linear-gradient(90deg,rgba(22,19,16,.02),rgba(22,19,16,.04) 38%,rgba(22,19,16,.58) 72%,rgba(22,19,16,.72))}
 #studio-footer .footer-invitation h2 em{color:var(--gold-light)}
 #studio-footer .footer-wordmark,#studio-footer .footer-column h3{color:var(--ink)}
 #studio-footer .footer-wordmark span{color:var(--gold-light)}
@@ -145,19 +145,15 @@ html,body{background:var(--paper);color:var(--ink)}
 #studio-footer .footer-column a:hover,#studio-footer .footer-bottom a:hover{color:var(--gold-light);text-decoration-color:var(--gold)}
 #studio-footer a:focus-visible{outline-color:var(--gold-light)}
 
-/* Vermilion orange accent (≤2% usage) — only key micro-highlights */
-/* "real." italic in hero headline */
-.hero-headline em,.hero-headline i{color:var(--orange) !important}
-/* Step numbers or numbered counters */
-#how .how-step-num{background:var(--orange) !important;color:#fff !important}
-/* Active nav dot / progress indicator */
-#spots .spots-dot[aria-current="true"]::after{background:var(--orange) !important}
-/* Gold-mapped elements that should stay cream, not orange */
+/* Accent micro-highlights — champagne, no orange */
+.hero-headline em,.hero-headline i{color:var(--accent) !important}
+#how .how-step-num{background:var(--accent) !important;color:var(--button-ink) !important}
+#spots .spots-dot[aria-current="true"]::after{background:var(--accent) !important}
 #tiers .tier.featured .tier-btn,#tiers .tier-btn:hover,#tiers .tier-btn:active{background:var(--ink) !important;border-color:var(--ink) !important;color:var(--paper) !important}
-/* Button hover → orange */
-#nav .nav-cta:hover,#nav.scrolled .nav-cta:hover{background:var(--orange) !important;border-color:var(--orange) !important;color:#fff !important}
-#studio-footer .footer-apply:hover{background:var(--orange) !important;border-color:var(--orange) !important;color:#fff !important}
+/* Button hover → champagne */
+#nav .nav-cta:hover,#nav.scrolled .nav-cta:hover{background:var(--accent) !important;border-color:var(--accent) !important;color:var(--button-ink) !important}
+#studio-footer .footer-apply:hover{background:var(--accent) !important;border-color:var(--accent) !important;color:var(--button-ink) !important}
 
 @media(max-width:800px){
-  #studio-footer .footer-scene-shade{background:linear-gradient(180deg,rgba(28,22,20,.01),rgba(28,22,20,.03) 29%,rgba(28,22,20,.38) 55%,rgba(28,22,20,.82))}
+  #studio-footer .footer-scene-shade{background:linear-gradient(180deg,rgba(22,19,16,.01),rgba(22,19,16,.03) 29%,rgba(22,19,16,.38) 55%,rgba(22,19,16,.82))}
 }
