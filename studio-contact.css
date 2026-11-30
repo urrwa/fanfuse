@@ -1,13 +1,13 @@
 /*
   studio-contact.css
   Contact section — Sincerotto-inspired layout, Fanfuse velours-brown palette.
-  Single-colour: everything lives in the #2B1F14 → #1A1108 dark silk brown spectrum.
+  Single-colour: everything lives in the #211D19 → #161310 dark silk brown spectrum.
 */
 
 /* ── Section wrapper ── */
 #contact {
   position: relative;
-  background: #1A1108 !important;
+  background: #161310 !important;
   overflow: hidden;
 }
 

@@ -8,27 +8,27 @@
    DESIGN TOKENS
 ═══════════════════════════════════════════════ */
 :root {
-  --r-bg:          #0B0A09;   /* warm espresso brown */
-  --r-bg-alt:      #332520;   /* slightly lighter espresso */
-  --r-bg-glass:    rgba(40,33,30,0.78);
+  --r-bg:          #161310;   /* warm espresso brown */
+  --r-bg-alt:      #211D19;   /* slightly lighter espresso */
+  --r-bg-glass:    rgba(41,36,31,0.78);
   --r-bg-card:     rgba(51,37,32,0.90);
   --r-bg-hover:    rgba(61,45,41,0.95);
 
   /* Text */
-  --r-text:        #FFF3B0;
-  --r-text-dim:    rgba(255,243,176,0.55);
-  --r-text-dimmer: rgba(255,243,176,0.32);
+  --r-text:        #F4EFE6;
+  --r-text-dim:    rgba(244,239,230,0.55);
+  --r-text-dimmer: rgba(244,239,230,0.32);
 
   /* Accent — vermilion + cream */
-  --r-gold:        #FFF3B0;   /* cream as primary accent */
-  --r-gold-dim:    rgba(255,243,176,0.12);
-  --r-gold-line:   rgba(255,243,176,0.22);
+  --r-gold:        #F4EFE6;   /* cream as primary accent */
+  --r-gold-dim:    rgba(244,239,230,0.12);
+  --r-gold-line:   rgba(244,239,230,0.22);
 
   /* Surfaces */
   --r-border:      rgba(255,255,255,0.08);
-  --r-border-warm: rgba(255,243,176,0.16);
+  --r-border-warm: rgba(244,239,230,0.16);
   --r-pill-bg:     rgba(28,20,18,0.85);
-  --r-pill-border: rgba(255,243,176,0.14);
+  --r-pill-border: rgba(244,239,230,0.14);
 
   /* Type — lighter scale */
   --r-display:     clamp(34px, 4vw, 58px);
@@ -112,10 +112,10 @@ footer {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  background: rgba(40,33,30,0.78) !important;
+  background: rgba(41,36,31,0.78) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(255,243,176,0.14) !important;
+  border: 1px solid rgba(244,239,230,0.14) !important;
   border-radius: 100px !important;
   box-shadow: 0 4px 24px rgba(0,0,0,0.35) !important;
   transition: background 0.3s, top 0.3s !important;
@@ -127,7 +127,7 @@ footer {
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   top: 14px !important;
-  border-color: rgba(255,243,176,0.20) !important;
+  border-color: rgba(244,239,230,0.20) !important;
 }
 
 /* ── Brand link (icon + wordmark) ── */
@@ -189,7 +189,7 @@ footer {
   display: block !important;
   width: 1px !important;
   height: 20px !important;
-  background: rgba(255,243,176,0.25) !important;
+  background: rgba(244,239,230,0.25) !important;
   flex-shrink: 0 !important;
   margin: 0 4px !important;
 }
@@ -214,14 +214,14 @@ footer {
   font-size: 14px !important;
   font-weight: 500 !important;
   line-height: 1 !important;
-  color: rgba(255,243,176,0.85) !important;
+  color: rgba(244,239,230,0.85) !important;
   text-decoration: none !important;
   overflow: hidden !important;
   border-radius: 6px !important;
   transition: color 0.2s !important;
 }
 .nav-link:hover {
-  color: var(--orange, #FF4D23) !important;
+  color: var(--orange, #C7B18A) !important;
 }
 
 /* Sliding-text hover (matches .btn-primary .bsl-t pattern already in CSS) */
@@ -314,7 +314,7 @@ footer {
   font-family: 'Bodoni Moda', 'Georgia', serif !important;
   font-weight: 400 !important;
   font-style: italic !important;
-  color: var(--orange, #FF4D23) !important;
+  color: var(--orange, #C7B18A) !important;
   letter-spacing: 0 !important;
 }
 
@@ -706,13 +706,13 @@ footer {
 .tier.featured .tier-btn {
   background: var(--r-gold) !important;
   border-color: var(--r-gold) !important;
-  color: #0B0A09 !important;
+  color: #161310 !important;
 }
 
 .tier.featured .tier-cta:hover,
 .tier.featured .tier-btn:hover {
   opacity: 0.88 !important;
-  color: #0B0A09 !important;
+  color: #161310 !important;
 }
 
 .studio-earnings-note {
@@ -1387,7 +1387,7 @@ footer {
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: #0B0A09 !important;
+  color: #161310 !important;
   background: var(--r-gold) !important;
   padding: 15px 32px !important;
   border-radius: 100px !important;
@@ -1396,7 +1396,7 @@ footer {
 }
 
 .footer-apply:hover {
-  background: var(--orange, #FF4D23) !important;
+  background: var(--orange, #C7B18A) !important;
   color: #fff !important;
   opacity: 1 !important;
   transform: translateY(-2px) !important;

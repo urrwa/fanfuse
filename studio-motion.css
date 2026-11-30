@@ -23,7 +23,7 @@ html.motion-ready #how .how-card.motion-enter.in{opacity:1;transform:none}
  #services .services-tab:active::after,#spots .spots-dot:active::after{background:#fff}
  .film-card:active .film-play,#spots .spot-film:active .spot-play{background:rgba(213,177,129,.2);border-color:#fff}
  .fq:active .fq-txt{color:var(--accent)}
- .footer-apply:active,.btn-primary:active{background:#ebcda6;border-color:#ebcda6;color:#15110a}
+ .footer-apply:active,.btn-primary:active{background:#C7B18A;border-color:#C7B18A;color:#15110a}
  .footer-column a:active,.footer-bottom a:active,.footer-call:active{color:#efc994}
 }
 

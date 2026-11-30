@@ -1,6 +1,6 @@
 /* Continuous document entry. Only the video sequence is overridden here. */
 #scroll-sequence {
-  --scroll-page-bg: #0b0a09;
+  --scroll-page-bg: #161310;
   height: 400svh;
   background: var(--scroll-page-bg);
 }

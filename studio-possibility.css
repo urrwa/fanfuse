@@ -1,35 +1,35 @@
 /* A single tall portrait, moving more slowly than the foreground content. */
-#problem.possibility-portrait{position:relative;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;padding:0!important;margin:0;border:0!important;overflow:clip;background:#28211e!important;scroll-margin-top:0}
+#problem.possibility-portrait{position:relative;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;padding:0!important;margin:0;border:0!important;overflow:clip;background:#211D19!important;scroll-margin-top:0}
 #problem.possibility-portrait::before,#problem.possibility-portrait::after{display:none!important}
 #problem .possibility-backdrop{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#8c5735}
 #problem .possibility-photo{position:absolute;top:-8%;left:0;display:block;width:100%;height:140%;max-width:none;object-fit:cover;object-position:50% 50%;transform:translate3d(0,var(--possibility-photo-y,0px),0);will-change:transform;filter:none;opacity:1}
-#problem .possibility-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,33,30,.12),rgba(40,33,30,.02) 40%,rgba(40,33,30,.16));pointer-events:none}
+#problem .possibility-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(41,36,31,.12),rgba(41,36,31,.02) 40%,rgba(41,36,31,.16));pointer-events:none}
 #problem .possibility-content{position:relative;grid-area:1/1;z-index:1;min-width:0;padding:0 clamp(22px,2vw,40px) clamp(40px,7svh,80px)}
 #problem .possibility-title-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:240svh;padding:clamp(145px,22svh,230px) 20px 0;text-align:center}
-#problem .possibility-eyebrow{margin:0 0 28px;color:#fff3b0;font:600 10px/1.5 'Inter',sans-serif;letter-spacing:.17em;text-transform:uppercase}
-#problem .possibility-heading{position:relative;display:flex;flex-direction:column;align-items:center;max-width:100%;margin:0;color:#fff3b0!important;font-family:'Bodoni Moda',Georgia,serif!important;font-size:clamp(104px,12.2vw,208px)!important;font-weight:400!important;line-height:.8!important;letter-spacing:-.065em!important;text-transform:uppercase!important;text-align:center!important}
+#problem .possibility-eyebrow{margin:0 0 28px;color:#F4EFE6;font:600 10px/1.5 'Inter',sans-serif;letter-spacing:.17em;text-transform:uppercase}
+#problem .possibility-heading{position:relative;display:flex;flex-direction:column;align-items:center;max-width:100%;margin:0;color:#F4EFE6!important;font-family:'Bodoni Moda',Georgia,serif!important;font-size:clamp(104px,12.2vw,208px)!important;font-weight:400!important;line-height:.8!important;letter-spacing:-.065em!important;text-transform:uppercase!important;text-align:center!important}
 #problem .possibility-heading>span{display:block;position:relative}
-#problem .possibility-heading em{display:block;position:relative;z-index:2;white-space:nowrap;max-width:100%;margin:-.03em 0 0;color:#ff4d23!important;font-family:'Mr Dafoe',cursive!important;font-size:.61em!important;font-weight:400!important;font-style:normal!important;line-height:.73!important;letter-spacing:-.025em!important;text-transform:none!important;transform:rotate(-4deg)}
-#problem .possibility-intro{max-width:43ch;margin:52px 0 0;color:#fff3b0!important;font:400 clamp(14px,1.15vw,18px)/1.65 'Inter',sans-serif;text-align:center;text-wrap:balance}
+#problem .possibility-heading em{display:block;position:relative;z-index:2;white-space:nowrap;max-width:100%;margin:-.03em 0 0;color:#C7B18A!important;font-family:'Mr Dafoe',cursive!important;font-size:.61em!important;font-weight:400!important;font-style:normal!important;line-height:.73!important;letter-spacing:-.025em!important;text-transform:none!important;transform:rotate(-4deg)}
+#problem .possibility-intro{max-width:43ch;margin:52px 0 0;color:#F4EFE6!important;font:400 clamp(14px,1.15vw,18px)/1.65 'Inter',sans-serif;text-align:center;text-wrap:balance}
 #problem .possibility-panels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0;max-width:1840px;margin:0 auto;--possibility-panel-height:clamp(620px,84svh,780px)}
 #problem .possibility-panel{position:relative;min-width:0;height:var(--possibility-panel-height);margin:0;border:0;border-radius:0;overflow:hidden;opacity:1;transform:none}
-#problem .possibility-production{background:#28211e;color:#fff3b0}
+#problem .possibility-production{background:#211D19;color:#F4EFE6}
 #problem .possibility-panel-photo{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:none}
 #problem .possibility-production::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,14,10,.36),rgba(22,14,10,.02) 40%,rgba(22,14,10,.74));pointer-events:none;z-index:1}
 #problem .possibility-production-copy{position:absolute;inset:30px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
 #problem .possibility-panel h3{max-width:100%;margin:0;font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(40px,4.3vw,80px);font-weight:400;line-height:.93;letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
 #problem .possibility-panel h3 em{display:block;margin:-.03em 0 -.08em;font-family:'Mr Dafoe',cursive;font-size:.95em;font-weight:400;font-style:normal;line-height:1;letter-spacing:-.02em;text-transform:none}
-#problem .possibility-production h3,#problem .possibility-production p{color:#fff3b0!important}
+#problem .possibility-production h3,#problem .possibility-production p{color:#F4EFE6!important}
 #problem .possibility-panel p{max-width:31ch;margin:0;font-family:'Inter',sans-serif;font-size:clamp(13px,1vw,16px);line-height:1.6;font-weight:400;text-wrap:balance}
-#problem .possibility-identity{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:32px;padding:36px 28px;background:#fff3b0;color:#28211e;text-align:center}
-#problem .possibility-identity h3,#problem .possibility-identity p{color:#28211e!important}
-#problem .possibility-brand-symbol{display:block;color:#ff4d23;font-family:'Mr Dafoe',cursive;font-size:clamp(100px,12vw,190px);font-weight:400;font-style:normal;line-height:1;transform:rotate(-8deg)}
-#problem .possibility-panel-kicker{display:block;color:#28211e;font:500 10px/1.5 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#problem .possibility-identity{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:32px;padding:36px 28px;background:#F4EFE6;color:#211D19;text-align:center}
+#problem .possibility-identity h3,#problem .possibility-identity p{color:#211D19!important}
+#problem .possibility-brand-symbol{display:block;color:#C7B18A;font-family:'Mr Dafoe',cursive;font-size:clamp(100px,12vw,190px);font-weight:400;font-style:normal;line-height:1;transform:rotate(-8deg)}
+#problem .possibility-panel-kicker{display:block;color:#211D19;font:500 10px/1.5 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 #problem .possibility-identity-heading{display:flex;flex-direction:column;align-items:center;gap:22px}
-#problem .possibility-partnerships{display:grid;grid-template-rows:1fr 1fr;background:#fff3b0;color:#28211e}
+#problem .possibility-partnerships{display:grid;grid-template-rows:1fr 1fr;background:#F4EFE6;color:#211D19}
 #problem .possibility-partnerships-copy{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:30px 28px;text-align:left}
-#problem .possibility-partnerships h3{color:#28211e!important;font-size:clamp(34px,3.45vw,62px);text-align:left}
-#problem .possibility-partnerships p{color:#28211e!important}
+#problem .possibility-partnerships h3{color:#211D19!important;font-size:clamp(34px,3.45vw,62px);text-align:left}
+#problem .possibility-partnerships p{color:#211D19!important}
 #problem .possibility-partnerships-photo{position:relative;min-height:0;overflow:hidden}
 @media(min-width:761px) and (max-width:1100px){#problem .possibility-production-copy{inset:24px}#problem .possibility-identity,#problem .possibility-partnerships-copy{padding:28px 22px}#problem .possibility-panel h3{font-size:42px}#problem .possibility-partnerships h3{font-size:34px}}
 @media(max-width:760px){
