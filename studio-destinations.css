@@ -1,0 +1,234 @@
+/* ============================================================
+   #destinations — Orbit Wheel Scroll Section
+   Palette: #241A13 brown · #D4AF7A gold · #A3917A taupe · #0B0B0B black
+   Namespaced: #destinations, .orbit-*
+   ============================================================ */
+
+/* ---- Section wrapper ---- */
+#destinations {
+  position: relative;
+  /* JS sets height to: viewport-height + (6 destinations × 320px per step) */
+  /* Height is set inline by JS */
+  background: #241A13;
+}
+
+/* ---- Sticky viewport ---- */
+.orbit-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Full-bleed background crossfade ---- */
+.orbit-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.orbit-bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: opacity;
+}
+
+.orbit-bg-slide.orbit-active {
+  opacity: 1;
+}
+
+/* Dark overlay so text stays legible */
+.orbit-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11,11,11,0.55) 0%,
+    rgba(11,11,11,0.25) 45%,
+    rgba(11,11,11,0.70) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---- Orbit canvas ---- */
+.orbit-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* ---- Thumbnails ---- */
+.orbit-thumb {
+  position: absolute;
+  /* size and position set by JS; transform-origin = center */
+  transform-origin: center center;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    width 0.45s cubic-bezier(.4,0,.2,1),
+    height 0.45s cubic-bezier(.4,0,.2,1),
+    box-shadow 0.45s ease,
+    opacity 0.4s ease;
+  will-change: transform, width, height, opacity;
+  /* counter-rotation keeps thumb upright; set via JS inline style */
+}
+
+.orbit-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Normal state */
+.orbit-thumb {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  opacity: 0.75;
+}
+
+/* Selected state */
+.orbit-thumb.orbit-selected {
+  box-shadow: 0 0 0 2.5px #D4AF7A, 0 4px 24px rgba(0,0,0,0.7);
+  opacity: 1;
+}
+
+/* Back-of-orbit state (behind center, further away) */
+.orbit-thumb.orbit-back {
+  opacity: 0.45;
+}
+
+/* ---- UI overlays ---- */
+/* Top-left label */
+.orbit-label {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  z-index: 10;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(212,175,122,0.72);
+  font-family: inherit;
+}
+
+/* Top-right counter */
+.orbit-counter {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 10;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(212,175,122,0.60);
+  font-family: inherit;
+}
+
+/* Title at bottom of orbit */
+.orbit-title-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+.orbit-destination-name {
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: #D4AF7A;
+  text-align: center;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  margin: 0;
+  font-family: inherit;
+}
+
+.orbit-destination-name.orbit-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.orbit-destination-sub {
+  font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(163,145,122,0.75);
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease 0.07s, transform 0.4s ease 0.07s;
+}
+
+.orbit-destination-sub.orbit-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Headline / section intro ---- */
+.orbit-intro {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.orbit-section-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(163,145,122,0.65);
+  margin: 0;
+}
+
+/* ---- Reduced motion fallback ---- */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-thumb,
+  .orbit-destination-name,
+  .orbit-destination-sub,
+  .orbit-bg-slide {
+    transition: none !important;
+  }
+  .orbit-bg-slide { opacity: 0 !important; }
+  .orbit-bg-slide.orbit-active { opacity: 1 !important; }
+}
+
+/* ---- Mobile layout ---- */
+@media (max-width: 600px) {
+  .orbit-label,
+  .orbit-counter {
+    font-size: 10px;
+  }
+  .orbit-destination-name {
+    font-size: clamp(1.6rem, 10vw, 2.4rem);
+  }
+}
