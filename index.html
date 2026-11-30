@@ -102,17 +102,20 @@ body{background:#000;color:#fff;font-family:'Inter',sans-serif;font-size:15px;li
 /* ── HOW IT WORKS — CubeFlow scroll-driven cube ── */
 /* Section is N×100vh tall; sticky viewport holds the display */
 #how{position:relative;background:var(--silk-bg,#1C0D05);overflow:clip}
+/* Override --accent to warm cream/gold for all #how elements — must come after global :root */
+#how{--accent:#fff3b0}
 /* Scroll container height is set by JS (5 × 100vh) */
 .cube-scroll-track{position:relative}
-/* Sticky viewport — pinned while user scrolls through the track */
-.cube-viewport{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 24px}
+/* Sticky viewport — pinned while user scrolls through the track.
+   padding-top accounts for the fixed nav (~64px) so eyebrow/heading are never clipped. */
+.cube-viewport{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:clamp(64px,8vh,88px) 24px 16px}
 /* Header block: eyebrow + heading + intro */
-.cube-header{text-align:center;padding:0 0 32px;flex-shrink:0;max-width:640px}
+.cube-header{text-align:center;padding:0 0 24px;flex-shrink:0;max-width:640px}
 .cube-eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin:0 0 18px;display:flex;align-items:center;justify-content:center;gap:12px}
 .cube-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
-.cube-heading{font-family:'Syne',sans-serif;font-size:clamp(32px,4.2vw,56px);font-weight:400;line-height:1.06;letter-spacing:-0.04em;color:var(--accent);text-wrap:balance;margin:0 0 16px}
+.cube-heading{font-family:'Syne',sans-serif;font-size:clamp(28px,4.2vw,56px);font-weight:400;line-height:1.06;letter-spacing:-0.04em;color:var(--accent);text-wrap:balance;margin:0 0 12px}
 .cube-heading em{font-style:italic;font-weight:400;color:inherit}
-.cube-intro{font-size:14px;line-height:1.75;color:rgba(255,255,255,0.6);max-width:40ch;margin:0 auto}
+.cube-intro{font-size:13px;line-height:1.75;color:rgba(255,255,255,0.6);max-width:40ch;margin:0 auto}
 /* Stage: left = 3D text cube, right = vertical photo slide */
 .cube-stage{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,48px);perspective:1200px;flex-shrink:0}
 /* Left: 3D cube wrapper — rotateX driven by scroll */
@@ -127,37 +130,54 @@ body{background:#000;color:#fff;font-family:'Inter',sans-serif;font-size:15px;li
 /* Left cube: text card */
 .cube-left .cube-face{background:#241208;border:1px solid rgba(255,243,176,0.12);border-radius:4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:clamp(18px,2.5vw,32px)}
 .cube-step-num{font-family:'Syne',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.14em;color:rgba(255,243,176,0.5);margin:0 0 8px}
-.cube-step-label{font-family:'Syne',sans-serif;font-size:clamp(22px,3vw,38px);font-weight:400;line-height:1.1;letter-spacing:-0.03em;color:var(--accent,#fff3b0);margin:0 0 10px}
+.cube-step-label{font-family:'Syne',sans-serif;font-size:clamp(20px,3vw,38px);font-weight:400;line-height:1.1;letter-spacing:-0.03em;color:#fff3b0;margin:0 0 10px}
 .cube-step-category{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin:0 0 10px}
 .cube-step-desc{font-size:12px;line-height:1.65;color:rgba(255,255,255,0.55);margin:0}
-/* Tab dots */
-.cube-tabs{display:flex;align-items:center;gap:10px;padding:24px 0 0;flex-shrink:0}
-.cube-tab-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,243,176,0.25);transition:background 0.3s,transform 0.3s;cursor:default}
-.cube-tab-dot.is-active{background:var(--accent,#fff3b0);transform:scale(1.4)}
-.cube-tab-label{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,243,176,0.5);transition:color 0.3s}
-.cube-tab-label.is-active{color:var(--accent,#fff3b0)}
+/* Tab nav — dots with labels for legibility */
+.cube-tabs{display:flex;align-items:center;gap:clamp(8px,1.5vw,16px);padding:20px 0 0;flex-shrink:0;flex-wrap:wrap;justify-content:center}
+.cube-tab-dot{display:flex;align-items:center;gap:6px;cursor:pointer;border:none;background:none;padding:4px 8px;border-radius:20px;transition:background 0.25s}
+.cube-tab-dot:hover{background:rgba(255,243,176,0.08)}
+.cube-tab-dot-pip{width:6px;height:6px;border-radius:50%;background:rgba(255,243,176,0.25);transition:background 0.3s,transform 0.3s;flex-shrink:0}
+.cube-tab-dot.is-active .cube-tab-dot-pip{background:#fff3b0;transform:scale(1.4)}
+.cube-tab-label{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,243,176,0.4);transition:color 0.3s;white-space:nowrap}
+.cube-tab-dot.is-active .cube-tab-label{color:#fff3b0}
 /* Responsive cube/slide sizes */
 :root{--cube-size:min(260px,38vw);--cube-half:calc(var(--cube-size)/2)}
 .cube-wrap{width:var(--cube-size);height:var(--cube-size)}
 .photo-slide{width:var(--cube-size);height:var(--cube-size)}
-/* 4 physical faces at 90deg increments — JS recycles content for step 5 */
-.cube-face[data-face="0"]{transform:rotateX(0deg)   translateZ(var(--cube-half))}
-.cube-face[data-face="1"]{transform:rotateX(90deg)  translateZ(var(--cube-half))}
-.cube-face[data-face="2"]{transform:rotateX(180deg) translateZ(var(--cube-half))}
-.cube-face[data-face="3"]{transform:rotateX(270deg) translateZ(var(--cube-half))}
+/* 4 physical faces at NEGATIVE 90deg increments.
+   Wrapper rotates POSITIVE: face exits upward, next enters from below — matching photo slide direction.
+   Face[0] at rotateX(0) = same geometry as rotateX(-360) → used for step 4 recycle at wrapper+360. */
+.cube-face[data-face="0"]{transform:rotateX(0deg)    translateZ(var(--cube-half))}
+.cube-face[data-face="1"]{transform:rotateX(-90deg)  translateZ(var(--cube-half))}
+.cube-face[data-face="2"]{transform:rotateX(-180deg) translateZ(var(--cube-half))}
+.cube-face[data-face="3"]{transform:rotateX(-270deg) translateZ(var(--cube-half))}
 /* Cube wrapper base transform — JS will drive rotateX via style.transform */
 .cube-wrap{transform:translateZ(calc(-1*var(--cube-half))) rotateX(0deg)}
-/* Mobile: stack vertically, shrink sizes */
+/* Mobile: stack vertically */
 @media(max-width:700px){
-  :root{--cube-size:min(200px,42vw)}
-  .cube-stage{flex-direction:column;gap:16px}
-  .cube-header{padding-bottom:20px}
-  .cube-heading{font-size:clamp(26px,6.5vw,36px)}
-  .cube-viewport{gap:0;padding:16px 20px}
+  :root{--cube-size:min(220px,44vw)}
+  .cube-stage{flex-direction:column;gap:14px}
+  .cube-header{padding-bottom:16px}
+  .cube-heading{font-size:clamp(24px,6.5vw,36px)}
+  .cube-viewport{padding:clamp(68px,9vh,88px) 20px 12px}
+  .cube-tab-label{display:none}
 }
 @media(max-width:420px){
-  :root{--cube-size:min(170px,46vw)}
+  :root{--cube-size:min(190px,47vw)}
   .cube-stage{gap:10px}
+}
+/* Short-screen fallback: compress header to keep cube visible */
+@media(max-height:700px){
+  .cube-header{padding-bottom:10px}
+  .cube-heading{font-size:clamp(22px,3.5vw,38px);margin-bottom:6px}
+  .cube-intro{display:none}
+  .cube-tabs{padding-top:10px}
+  :root{--cube-size:min(190px,34vw)}
+  .cube-viewport{padding-top:clamp(60px,7vh,80px)}
+}
+@media(max-height:700px) and (max-width:700px){
+  :root{--cube-size:min(170px,42vw)}
 }
 /* Reduced-motion fallback: show all steps stacked, no cube */
 @media(prefers-reduced-motion:reduce){
@@ -895,11 +915,11 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 
       <!-- Step indicator tabs -->
       <div class="cube-tabs" role="tablist" aria-label="Process steps">
-        <button class="cube-tab-dot is-active" data-step="0" role="tab" aria-selected="true"  aria-label="Step 1: Apply"></button>
-        <button class="cube-tab-dot"            data-step="1" role="tab" aria-selected="false" aria-label="Step 2: Free Test Shoot"></button>
-        <button class="cube-tab-dot"            data-step="2" role="tab" aria-selected="false" aria-label="Step 3: Strategy Call"></button>
-        <button class="cube-tab-dot"            data-step="3" role="tab" aria-selected="false" aria-label="Step 4: Production"></button>
-        <button class="cube-tab-dot"            data-step="4" role="tab" aria-selected="false" aria-label="Step 5: Build Partnerships"></button>
+        <button class="cube-tab-dot is-active" data-step="0" role="tab" aria-selected="true"  aria-label="Step 1: Apply"><span class="cube-tab-dot-pip"></span><span class="cube-tab-label">Apply</span></button>
+        <button class="cube-tab-dot"            data-step="1" role="tab" aria-selected="false" aria-label="Step 2: Free Test Shoot"><span class="cube-tab-dot-pip"></span><span class="cube-tab-label">Test Shoot</span></button>
+        <button class="cube-tab-dot"            data-step="2" role="tab" aria-selected="false" aria-label="Step 3: Strategy Call"><span class="cube-tab-dot-pip"></span><span class="cube-tab-label">Strategy</span></button>
+        <button class="cube-tab-dot"            data-step="3" role="tab" aria-selected="false" aria-label="Step 4: Production"><span class="cube-tab-dot-pip"></span><span class="cube-tab-label">Production</span></button>
+        <button class="cube-tab-dot"            data-step="4" role="tab" aria-selected="false" aria-label="Step 5: Build Partnerships"><span class="cube-tab-dot-pip"></span><span class="cube-tab-label">Partnerships</span></button>
       </div>
 
     </div><!-- /.cube-viewport -->
@@ -1491,11 +1511,13 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
   var targetSlide  = 0;
   var rafId      = 0;
   var lastStep   = -1;
-  var lastRecycleStep = -1; // tracks which step triggered last face recycle
+  var lastRecycleStep = -1; // tracks which rendered angle triggered last face recycle
+  var isFirstRender  = true; // snap on first call and after resize
 
   function lerp(a, b, t){ return a + (b - a) * t; }
 
-  /* Apply cube rotation: positive rotateX = current face exits upward, next enters from below */
+  /* Apply cube rotation: wrapper rotates positive so current face exits upward, next enters from below.
+     Faces are at negative angles (0, -90, -180, -270) so at wrapper+90 face[1] faces camera. */
   function applyCube(deg){
     cubeL.style.transform = 'translateZ(calc(-1 * var(--cube-half))) rotateX(' + deg + 'deg)';
   }
@@ -1507,31 +1529,25 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
     photoInner.style.transform = 'translateY(' + pct + '%)';
   }
 
-  /* Recycle cube face for step 5 (index 4):
-     When step 4 (Partnerships) needs to come in, face index (4 mod 4)=0
-     is now "behind" the visible face, so we can safely fill it. */
-  function maybeRecycleFace(step, rawProgress){
-    /* We only need to recycle when approaching step 4.
-       At progress >= 3.5 (halfway into step 3→4 transition),
-       face 0 (data-face="0") has already exited and is now the "incoming bottom" face
-       for step 4. Fill it with step 4 data. */
-    if (step >= 3 && lastRecycleStep !== 4){
+  /* Recycle cube face based on RENDERED angle (currentRot), not target step.
+     Face[0] sits at rotateX(0deg). It faces the camera when wrapper ≈ 0 or ≈ 360deg.
+     It is geometrically hidden (back-face culled) when wrapper is between ~90 and ~270deg.
+     Safe zone to load Partnerships into face[0]: currentRot >= 270 (Production face[3] is showing).
+     Safe zone to restore Apply into face[0]: currentRot <= 90 (Apply or FreeTest showing). */
+  function maybeRecycleFace(){
+    var face0 = cubeL.querySelector('.cube-face[data-face="0"]');
+    if (!face0) return;
+
+    if (currentRot >= 270 && lastRecycleStep !== 4){
       lastRecycleStep = 4;
-      /* face with data-face="0" gets step 4 content.
-         It sits at rotateX(0deg) in CSS, which after 4×90=360deg of wrapper rotation
-         is effectively the same physical slot as the "5th face" position.
-         The face is geometrically at the bottom when wrapper is at 360deg. */
-      var face0 = cubeL.querySelector('.cube-face[data-face="0"]');
-      if (face0 && parseInt(face0.getAttribute('data-step-idx'),10) !== 4){
+      if (parseInt(face0.getAttribute('data-step-idx'),10) !== 4){
         fillFace(face0, 4);
       }
     }
-    /* When scrolling back up: restore face 0 to step 0 content when back below step 2 */
-    if (step <= 1 && lastRecycleStep === 4){
+    if (currentRot <= 90 && lastRecycleStep === 4){
       lastRecycleStep = -1;
-      var face0b = cubeL.querySelector('.cube-face[data-face="0"]');
-      if (face0b && parseInt(face0b.getAttribute('data-step-idx'),10) !== 0){
-        fillFace(face0b, 0);
+      if (parseInt(face0.getAttribute('data-step-idx'),10) !== 0){
+        fillFace(face0, 0);
       }
     }
   }
@@ -1568,6 +1584,7 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
 
     applyCube(currentRot);
     applySlide(currentSlide);
+    maybeRecycleFace();
 
     if (needsRaf) rafId = requestAnimationFrame(tick);
   }
@@ -1583,27 +1600,38 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
     var raw     = scrolled / stepH;
     var clamped = Math.max(0, Math.min(STEPS - 1, raw));
 
-    /* Cube rotation: -90deg per step (wrapper rotates negative, faces at positive angles).
-       At step 0: wrapper=0, face[0] at rotateX(0deg) faces camera — Apply.
-       At step 1: wrapper=-90, face[1] at rotateX(90deg) faces camera — rolls up to exit, next enters from below.
-       Step 4: face[0] recycled to Partnerships, wrapper=-360 which is same as 0, face[0] faces camera. */
-    targetRot   = -(clamped * 90);
+    /* Cube rotation: +90deg per step. Wrapper rotates positive, faces at negative angles.
+       At step 0: wrapper=0,   face[0] at rotateX(0deg)    faces camera — Apply.
+       At step 1: wrapper=+90, face[1] at rotateX(-90deg)  faces camera — previous exits up, new enters from below.
+       At step 4: wrapper=+360 (≡0), face[0] recycled to Partnerships, faces camera. */
+    targetRot   = +(clamped * 90);
 
     /* Photo slide: direct translateY to show correct photo */
     targetSlide = clamped;
 
     var step = Math.min(STEPS - 1, Math.round(clamped));
     updateDots(step);
-    maybeRecycleFace(step, clamped);
+
+    /* On first call (load) or after resize, snap immediately — no lerp catch-up lag */
+    if (isFirstRender){
+      isFirstRender = false;
+      currentRot   = targetRot;
+      currentSlide = targetSlide;
+      applyCube(currentRot);
+      applySlide(currentSlide);
+      maybeRecycleFace();
+      return;
+    }
 
     if (!rafId) rafId = requestAnimationFrame(tick);
   }
 
   window.addEventListener('scroll', onScroll, {passive:true});
 
-  /* Resize: recompute height and re-run scroll calculation */
+  /* Resize: recompute height, then snap to correct position */
   window.addEventListener('resize', function(){
     setHeight();
+    isFirstRender = true; // force snap on next onScroll so no lerp lag after resize
     onScroll();
   }, {passive:true});
 
@@ -1617,10 +1645,8 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
     });
   });
 
-  /* Initialise on load */
+  /* Initialise on load — onScroll snaps immediately via isFirstRender flag */
   onScroll();
-  applyCube(0);
-  applySlide(0);
 })();
 </script>
 
