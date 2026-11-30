@@ -1,0 +1,60 @@
+/* studio-brand-black.css — logo icon + restrained black accents — loaded last */
+
+/* ── Nav icon: 40px framed-F badge, no circle ─────────────────────────── */
+.nav-brand-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+}
+.nav-brand-icon svg {
+  width: 40px !important;
+  height: 40px !important;
+  display: block !important;
+}
+
+/* Badge parts — high specificity to beat any fill/color overrides */
+.nav-brand-icon svg .brand-badge-outer { fill: #3D2E20; }
+.nav-brand-icon svg .brand-badge-inner { fill: #0B0B0B; }
+.nav-brand-icon svg .brand-f           { fill: #D4AF7A !important; }
+
+/* Nav-morph state: keep F gold, never let it go dark */
+#nav.nav-morph .nav-brand-icon svg .brand-f { fill: #D4AF7A !important; }
+
+/* ── Header: deep black pill background ────────────────────────────────── */
+#nav {
+  background: rgba(11,11,11,.88) !important;
+  border-color: rgba(212,175,122,.22) !important;
+}
+#nav.scrolled {
+  background: rgba(11,11,11,.97) !important;
+  border-color: rgba(212,175,122,.30) !important;
+}
+
+/* ── Dropdown: solid black ─────────────────────────────────────────────── */
+.nav-dropdown {
+  background: #0B0B0B !important;
+  border: 1px solid rgba(212,175,122,.18) !important;
+}
+
+/* ── Featured creator tier: black surface ──────────────────────────────── */
+#tiers .tier.featured {
+  background: #0B0B0B !important;
+  border-color: rgba(212,175,122,.35) !important;
+}
+#tiers .tier.featured:hover {
+  background: #111111 !important;
+}
+
+/* ── Footer base: deep black ───────────────────────────────────────────── */
+#studio-footer {
+  background: #0B0B0B !important;
+  color: #A3917A !important;
+}

@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://fanfusee.vercel.app/fast-hero-models-sea-poster-v4.webp">
 <meta property="og:url" content="https://fanfusee.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=brand-black-v1">
 <script>
 (function(){if(['','#hero','#stats','#problem'].indexOf(location.hash)===-1)return;[['fast-hero-models-sea-poster-v4.webp','(min-width:601px)'],['fast-hero-models-sea-mobile-poster-v4.webp','(max-width:600px)']].forEach(function(asset){var link=document.createElement('link');link.rel='preload';link.as='image';link.href=asset[0];link.media=asset[1];link.fetchPriority='high';document.head.appendChild(link);});})();
 </script>
@@ -595,12 +595,13 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 
 /* Match the site's butter-cream headings across every header state. */
 #nav.nav-morph,#nav.nav-morph .nav-brand-name,#nav.nav-morph .nav-link,#nav.nav-morph .nav-link .bsl-t,#nav.nav-morph .nav-dropdown-link{color:#D4AF7A!important}
-#nav.nav-morph .nav-brand-icon svg>circle:first-child{fill:#D4AF7A}
+#nav.nav-morph .nav-brand-icon svg .brand-f{fill:#D4AF7A}
 #nav.nav-morph .nav-divider{background:rgba(212,175,122,.35)!important}
 #nav.nav-morph .nav-morph-toggle::before{background:#D4AF7A}
 </style>
 <link rel="stylesheet" href="studio-footer-reveal.css?v=palette-v4">
 <link rel="stylesheet" href="studio-silk-bg.css?v=palette-v4">
+<link rel="stylesheet" href="studio-brand-black.css?v=brand-black-v1"><!-- logo icon + black accents — loaded last to win cascade -->
 <!-- studio-process-floating.css removed: replaced by inline cube styles -->
 <!-- studio-services-palmer.css removed -->
 <style>/* apply-modal inline */
@@ -656,11 +657,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
   <!-- Brand link -->
   <a href="#hero" class="nav-brand" aria-label="Fanfuse Studios — home">
     <span class="nav-brand-icon" aria-hidden="true">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="16" cy="16" r="16" fill="#D4AF7A"/>
-        <path d="M10 11h7v2h-5v2.5h4v2h-4V21h-2V11z" fill="#241A13"/>
-        <circle cx="20.5" cy="11.5" r="1.5" fill="#241A13"/>
-      </svg>
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect class="brand-badge-outer" x="1" y="1" width="38" height="38" rx="10" fill="#3D2E20" stroke="#D4AF7A" stroke-opacity=".2"/><rect class="brand-badge-inner" x="10" y="8" width="20" height="24" rx="2.5" fill="#0B0B0B"/><path class="brand-f" d="M15 11h11v2.5h-8v5h7V21h-7v8h-3V11Z" fill="#D4AF7A"/></svg>
     </span>
     <span class="nav-brand-name">Fanfuse Studios</span>
   </a>
