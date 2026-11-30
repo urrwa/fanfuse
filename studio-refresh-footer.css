@@ -44,7 +44,7 @@
   border-radius:2rem;
   background:transparent;
   text-align:left;
-  color:#fff;
+  color:#D4AF7A;
   overflow:visible;
 }
 #studio-footer #cta::before{display:none}
@@ -56,7 +56,7 @@
   font-weight:500;
   line-height:1.12;
   letter-spacing:-.055em;
-  color:#fff;
+  color:#D4AF7A;
 }
 #studio-footer .footer-invitation h2 em{
   font-family:inherit;
@@ -80,9 +80,9 @@
   min-width:10.75rem;
   min-height:3.3rem;
   padding:.9rem 1.55rem;
-  border:1px solid #fff;
+  border:1px solid #D4AF7A;
   border-radius:999px;
-  background:#fff;
+  background:#D4AF7A;
   color:#192d27;
   font-family:'Inter',sans-serif;
   font-size:.875rem;
@@ -211,7 +211,7 @@
   color:#748278;
 }
 #studio-footer a:focus-visible{outline:2px solid #476956;outline-offset:5px}
-#studio-footer .footer-apply:focus-visible{outline-color:#fff}
+#studio-footer .footer-apply:focus-visible{outline-color:#D4AF7A}
 @media(max-width:1200px){
   #studio-footer .footer-main{gap:1.5rem}
   #studio-footer .footer-bottom,#studio-footer .footer-media-note{margin-left:3rem;margin-right:3rem}

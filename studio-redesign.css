@@ -138,7 +138,7 @@ footer {
   height: 100% !important;
   padding: 0 14px 0 10px !important;
   text-decoration: none !important;
-  color: #FCFCFC !important;
+  color: #D4AF7A !important;
   flex-shrink: 0 !important;
   border-radius: 100px !important;
 }
@@ -169,7 +169,7 @@ footer {
   font-weight: 600 !important;
   line-height: 1 !important;
   letter-spacing: -0.1px !important;
-  color: #FCFCFC !important;
+  color: #D4AF7A !important;
   white-space: nowrap !important;
 }
 
@@ -237,7 +237,7 @@ footer {
 .nav-link:hover .bsl-t:not(.dup) { transform: translateY(-102%) !important; }
 .nav-link:hover .bsl-t.dup { transform: translateY(0) !important; }
 .nav-link:focus-visible {
-  outline: 2px solid #FCFCFC !important;
+  outline: 2px solid #D4AF7A !important;
   outline-offset: 2px !important;
 }
 
@@ -687,7 +687,7 @@ footer {
 .tier-cta,
 .tier-btn {
   color: var(--r-text) !important;
-  background: rgba(255,255,255,0.05) !important;
+  background: rgba(212,175,122,0.05) !important;
   border: 1px solid var(--r-border) !important;
   border-radius: 100px !important;
   font-size: 12px !important;
@@ -706,13 +706,13 @@ footer {
 .tier.featured .tier-btn {
   background: var(--r-gold) !important;
   border-color: var(--r-gold) !important;
-  color: #0B0A09 !important;
+  color: #241A13 !important;
 }
 
 .tier.featured .tier-cta:hover,
 .tier.featured .tier-btn:hover {
   opacity: 0.88 !important;
-  color: #0B0A09 !important;
+  color: #241A13 !important;
 }
 
 .studio-earnings-note {
@@ -1387,7 +1387,7 @@ footer {
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: #0B0A09 !important;
+  color: #241A13 !important;
   background: var(--r-gold) !important;
   padding: 15px 32px !important;
   border-radius: 100px !important;

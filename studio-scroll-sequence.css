@@ -29,7 +29,7 @@
 
 /* Page background always espresso */
 body {
-  background: #0B0A09 !important;
+  background: #241A13 !important;
   /* Reset overflow-x on body — overflow-x:hidden breaks position:sticky.
      Move horizontal clip to html so sticky scroll sequence works. */
   overflow-x: visible !important;
@@ -48,7 +48,7 @@ html {
   grid-template-rows: 1fr !important;
   gap: 0 !important;
   padding: 0 !important;
-  background: #0B0A09 !important;
+  background: #241A13 !important;
   overflow: hidden !important;
 }
 
@@ -115,14 +115,14 @@ html {
   height: 6px !important;
   border-radius: 50% !important;
   border: none !important;
-  background: rgba(255, 243, 176, 0.35) !important;
+  background: rgba(212,175,122,0.35) !important;
   cursor: pointer !important;
   padding: 0 !important;
   transition: background 0.3s, width 0.3s !important;
 }
 
 .hero-photo-dot.active {
-  background: var(--orange, #FF4D23) !important;
+  background: var(--orange, #D4AF7A) !important;
   width: 20px !important;
   border-radius: 3px !important;
 }
@@ -134,7 +134,7 @@ html {
   flex-direction: column !important;
   justify-content: center !important;
   padding: 100px 48px 48px 48px !important;
-  background: #0B0A09 !important;
+  background: #241A13 !important;
   z-index: 2 !important;
   overflow: visible !important;
 }
@@ -147,7 +147,7 @@ html {
   font-weight: 700 !important;
   line-height: 1.0 !important;
   letter-spacing: -0.04em !important;
-  color: var(--ink, #FFF3B0) !important;
+  color: var(--ink, #D4AF7A) !important;
   margin: 0 0 28px !important;
   text-transform: uppercase !important;
   /* Pull left to slightly overlap photo */
@@ -158,21 +158,21 @@ html {
 
 .hero-split-tagline .solid-line {
   display: block !important;
-  color: var(--ink, #FFF3B0) !important;
+  color: var(--ink, #D4AF7A) !important;
   font-style: normal !important;
 }
 
 .hero-split-tagline .italic-line {
   display: block !important;
   font-style: italic !important;
-  color: var(--orange, #FF4D23) !important;
+  color: var(--orange, #D4AF7A) !important;
   font-weight: 500 !important;
   font-size: 0.9em !important;
   letter-spacing: -0.02em !important;
 }
 
 .hero-split-tagline .orange-dot {
-  color: var(--orange, #FF4D23) !important;
+  color: var(--orange, #D4AF7A) !important;
 }
 
 /* Short headline upper-right */
@@ -182,7 +182,7 @@ html {
   font-weight: 500 !important;
   letter-spacing: 0.18em !important;
   text-transform: uppercase !important;
-  color: var(--orange, #FF4D23) !important;
+  color: var(--orange, #D4AF7A) !important;
   margin: 0 0 16px !important;
   display: flex !important;
   align-items: center !important;
@@ -194,13 +194,13 @@ html {
   display: inline-block !important;
   width: 20px !important;
   height: 1px !important;
-  background: var(--orange, #FF4D23) !important;
+  background: var(--orange, #D4AF7A) !important;
 }
 
 .hero-split-body {
   font-size: 14px !important;
   line-height: 1.75 !important;
-  color: rgba(255, 243, 176, 0.60) !important;
+  color: rgba(212,175,122,0.60) !important;
   max-width: 36ch !important;
   margin: 0 0 32px !important;
 }
@@ -213,14 +213,14 @@ html {
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.1em !important;
-  color: rgba(255, 243, 176, 0.75) !important;
+  color: rgba(212,175,122,0.75) !important;
   text-decoration: none !important;
   text-transform: uppercase !important;
   transition: color 0.2s !important;
 }
 
 .hero-text-panel-cta:hover {
-  color: var(--orange, #FF4D23) !important;
+  color: var(--orange, #D4AF7A) !important;
 }
 
 /* CTA button */
@@ -229,13 +229,13 @@ html {
   align-items: center !important;
   gap: 0 !important;
   text-decoration: none !important;
-  border: 1px solid rgba(255, 243, 176, 0.4) !important;
+  border: 1px solid rgba(212,175,122,0.4) !important;
   transition: border-color 0.25s !important;
   align-self: flex-start !important;
 }
 
 .hero-split-btn:hover {
-  border-color: var(--ink, #FFF3B0) !important;
+  border-color: var(--ink, #D4AF7A) !important;
 }
 
 .hero-split-btn-label {
@@ -244,15 +244,15 @@ html {
   font-weight: 500 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  color: var(--ink, #FFF3B0) !important;
+  color: var(--ink, #D4AF7A) !important;
   padding: 12px 20px !important;
 }
 
 .hero-split-btn-arr {
   width: 44px !important;
   height: 44px !important;
-  background: var(--ink, #FFF3B0) !important;
-  color: #0B0A09 !important;
+  background: var(--ink, #D4AF7A) !important;
+  color: #241A13 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -262,8 +262,8 @@ html {
 }
 
 .hero-split-btn:hover .hero-split-btn-arr {
-  background: var(--orange, #FF4D23) !important;
-  color: #fff !important;
+  background: var(--orange, #D4AF7A) !important;
+  color: #D4AF7A !important;
 }
 
 .hero-split-scroll-hint {
@@ -272,7 +272,7 @@ html {
   font-weight: 500 !important;
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
-  color: rgba(255, 243, 176, 0.35) !important;
+  color: rgba(212,175,122,0.35) !important;
   margin-top: 32px !important;
 }
 
@@ -286,7 +286,7 @@ html {
   /* Height controls total scroll distance for the sequence.
      JS will set this based on content. We set a base here. */
   height: 500vh;
-  background: #0B0A09;
+  background: #241A13;
 }
 
 /* Sticky scene that holds during the scroll */
@@ -295,14 +295,14 @@ html {
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: #0B0A09;
+  background: #241A13;
 }
 
 /* ── Breathing space background ── */
 .scroll-scene-bg {
   position: absolute;
   inset: 0;
-  background: #0B0A09;
+  background: #241A13;
   z-index: 0;
 }
 
@@ -396,7 +396,7 @@ html {
   line-height: 1.0;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #D4AF7A);
   margin-bottom: 0.08em;
 }
 
@@ -404,7 +404,7 @@ html {
   font-weight: 500;
   font-style: italic;
   font-size: clamp(32px, 4vw, 56px);
-  color: var(--orange, #FF4D23);
+  color: var(--orange, #D4AF7A);
   text-transform: none;
   letter-spacing: -0.02em;
   margin-bottom: 0.12em;
@@ -420,7 +420,7 @@ html {
   left: 0;
   right: 0;
   height: 180px;
-  background: linear-gradient(to top, #0B0A09 0%, transparent 100%);
+  background: linear-gradient(to top, #241A13 0%, transparent 100%);
   z-index: 10;
   pointer-events: none;
   opacity: 0;
@@ -443,7 +443,7 @@ html {
 /* Services intro block visible right after scroll sequence ends */
 .scroll-services-reveal {
   position: relative;
-  background: #0B0A09;
+  background: #241A13;
   padding: 96px 64px;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -465,7 +465,7 @@ html {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--orange, #FF4D23);
+  color: var(--orange, #D4AF7A);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -476,7 +476,7 @@ html {
   display: inline-block;
   width: 20px;
   height: 1px;
-  background: var(--orange, #FF4D23);
+  background: var(--orange, #D4AF7A);
 }
 
 .scroll-services-heading {
@@ -485,14 +485,14 @@ html {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.035em;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #D4AF7A);
   max-width: 20ch;
 }
 
 .scroll-services-para {
   font-size: 15px;
   line-height: 1.75;
-  color: rgba(255, 243, 176, 0.65);
+  color: rgba(212,175,122,0.65);
   max-width: 42ch;
 }
 
@@ -501,13 +501,13 @@ html {
   align-items: center;
   gap: 0;
   text-decoration: none;
-  border: 1px solid rgba(255, 243, 176, 0.35);
+  border: 1px solid rgba(212,175,122,0.35);
   transition: border-color 0.25s;
   align-self: flex-start;
 }
 
 .scroll-services-cta:hover {
-  border-color: var(--ink, #FFF3B0);
+  border-color: var(--ink, #D4AF7A);
 }
 
 .scroll-services-cta-label {
@@ -516,15 +516,15 @@ html {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink, #FFF3B0);
+  color: var(--ink, #D4AF7A);
   padding: 12px 20px;
 }
 
 .scroll-services-cta-arr {
   width: 42px;
   height: 42px;
-  background: var(--ink, #FFF3B0);
-  color: #0B0A09;
+  background: var(--ink, #D4AF7A);
+  color: #241A13;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -540,7 +540,7 @@ html {
   aspect-ratio: 3/4;
   border-radius: 16px;
   overflow: hidden;
-  background: #332520;
+  background: #241A13;
 }
 
 .scroll-services-image img {
