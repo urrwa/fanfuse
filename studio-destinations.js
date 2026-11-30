@@ -9,44 +9,35 @@
 
   /* ── Destination data ───────────────────────────────────────── */
   const DESTINATIONS = [
-    { name: 'Cyprus',  sub: 'Golden Coast',      img: 'ai-editorial-bodrum.webp' },
-    { name: 'Dubai',   sub: 'Rooftop Skyline',   img: 'ai-editorial-dubai.webp' },
-    { name: 'Bali',    sub: 'Jungle Villa',      img: 'ai-editorial-bali.webp' },
-    { name: 'Marbella',sub: 'Coastal Terrace',   img: 'ai-editorial-marbella.webp' },
-    { name: 'Ibiza',   sub: 'Sunset Cove',       img: 'ai-editorial-ibiza.webp' },
-    { name: 'Studio',  sub: 'Cinematic Set',     img: 'ai-editorial-production.webp' },
+    { name: 'Cyprus',   sub: 'Golden Coast',      img: 'ai-editorial-cyprus.webp' },
+    { name: 'Dubai',    sub: 'Rooftop Skyline',   img: 'ai-editorial-dubai.webp' },
+    { name: 'Bali',     sub: 'Jungle Villa',      img: 'ai-editorial-bali.webp' },
+    { name: 'Marbella', sub: 'Coastal Terrace',   img: 'ai-editorial-marbella.webp' },
+    { name: 'Ibiza',    sub: 'Sunset Cove',       img: 'ai-editorial-ibiza.webp' },
+    { name: 'Studio',   sub: 'Cinematic Set',     img: 'ai-editorial-studio.webp' },
   ];
 
-  const N = DESTINATIONS.length;
+  const N    = DESTINATIONS.length;      // 6
+  const STEP = 360 / N;                  // 60° per item
 
   /* ── Config ─────────────────────────────────────────────────── */
-  // Scroll runway per step (matches reference: ~327px)
   const PX_PER_STEP = 320;
-  // Extra runway at end so the last item lingers
   const LINGER_PX   = 300;
 
   /* ── Orbit geometry (responsive) ───────────────────────────── */
-  // Hex angles: thumbnails placed every 60° around a full circle
-  // Ref start: "top" thumb = -90°, then clockwise
-  const BASE_ANGLES_DEG = [-90, -30, 30, 90, 150, -150]; // deg — matches hex
-
   function orbitParams(vw, vh) {
-    // Orbit radius: scale with viewport, capped
-    const r = Math.min(vw * 0.38, vh * 0.33, 260);
-    // Center: horizontally centred, vertically ~54% from top
+    // Reference geometry from Framer source: cx=vw/2, cy≈vh*0.775, r≈vw*0.44
+    const r  = Math.min(vw * 0.44, 480);
     const cx = vw / 2;
-    const cy = vh * 0.52;
-    // Thumb sizes
+    const cy = vh * 0.775;
     const thumbNormal   = Math.max(52, Math.min(vw * 0.09, 72));
     const thumbSelected = thumbNormal * 1.38;
     return { r, cx, cy, thumbNormal, thumbSelected };
   }
 
   /* ── State ──────────────────────────────────────────────────── */
-  let currentIndex   = 0;   // 0-5
-  let orbitAngle     = 0;   // current accumulated rotation in degrees
-  let rafPending     = false;
-  let clickOverride  = false; // true when user clicked a thumb — suppress scroll override briefly
+  let currentIndex = 0;
+  let rafPending   = false;
 
   /* ── DOM refs ───────────────────────────────────────────────── */
   let section, sticky, bgSlides, thumbEls, nameEl, subEl, counterEl;
@@ -56,30 +47,26 @@
     section = document.getElementById('destinations');
     if (!section) return;
 
-    // Set section height to give enough scroll runway
-    const totalRunway = window.innerHeight + N * PX_PER_STEP + LINGER_PX;
-    section.style.height = totalRunway + 'px';
+    section.style.height = (window.innerHeight + N * PX_PER_STEP + LINGER_PX) + 'px';
 
-    sticky     = section.querySelector('.orbit-sticky');
-    bgSlides   = section.querySelectorAll('.orbit-bg-slide');
-    thumbEls   = section.querySelectorAll('.orbit-thumb');
-    nameEl     = section.querySelector('.orbit-destination-name');
-    subEl      = section.querySelector('.orbit-destination-sub');
-    counterEl  = section.querySelector('.orbit-counter');
+    sticky    = section.querySelector('.orbit-sticky');
+    bgSlides  = section.querySelectorAll('.orbit-bg-slide');
+    thumbEls  = section.querySelectorAll('.orbit-thumb');
+    nameEl    = section.querySelector('.orbit-destination-name');
+    subEl     = section.querySelector('.orbit-destination-sub');
+    counterEl = section.querySelector('.orbit-counter');
 
-    // Set initial active state
     setActive(0, true);
-    positionThumbs(true);
+    positionThumbs(0, true);
 
-    // Scroll listener
     window.addEventListener('scroll', onScroll, { passive: true });
-    // Resize listener
     window.addEventListener('resize', onResize, { passive: true });
 
-    // Click on thumbs
     thumbEls.forEach((el, i) => {
-      el.addEventListener('click', () => onThumbClick(i));
-      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') onThumbClick(i); });
+      el.addEventListener('click',   () => onThumbClick(i));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onThumbClick(i); }
+      });
     });
   }
 
@@ -95,33 +82,23 @@
     rafPending = false;
     if (!section) return;
 
-    const sectionTop  = section.getBoundingClientRect().top + window.scrollY;
-    const scrolled    = window.scrollY - sectionTop;
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const scrolled   = window.scrollY - sectionTop;
 
     if (scrolled < 0) {
-      // Above section — snap to first
       if (currentIndex !== 0) selectStep(0);
+      positionThumbs(0, false);
       return;
     }
 
-    // Calculate which step we're on
-    const rawStep = scrolled / PX_PER_STEP;
-    const step    = Math.min(Math.floor(rawStep), N - 1);
-    const frac    = rawStep - Math.floor(rawStep); // 0–1 within this step
+    // pos: continuous fractional index, clamped to [0, N-1]
+    const pos = Math.min(scrolled / PX_PER_STEP, N - 1);
 
-    // Target angle: each step rotates orbit by 60° clockwise
-    // The "top" position is always the selected one
-    const targetAngle = step * 60 + frac * 60;
+    positionThumbs(pos, false);
 
-    // Update orbit with smooth interpolation
-    orbitAngle = targetAngle;
-    positionThumbs(false);
-
-    // Active index: snap to nearest whole step
-    const snapped = Math.min(Math.round(rawStep), N - 1);
-    if (snapped !== currentIndex) {
-      selectStep(snapped);
-    }
+    // Snap active index
+    const snapped = Math.min(Math.round(pos), N - 1);
+    if (snapped !== currentIndex) selectStep(snapped);
   }
 
   /* ── Select a destination ───────────────────────────────────── */
@@ -132,22 +109,19 @@
   }
 
   function setActive(idx, instant) {
-    // BG crossfade
-    bgSlides.forEach((s, i) => {
-      s.classList.toggle('orbit-active', i === idx);
-    });
+    bgSlides.forEach((s, i) => s.classList.toggle('orbit-active', i === idx));
 
-    // Thumb classes
     thumbEls.forEach((el, i) => {
-      el.classList.toggle('orbit-selected', i === idx);
-      el.classList.toggle('orbit-back', false); // recalculated in positionThumbs
+      const sel = i === idx;
+      el.classList.toggle('orbit-selected', sel);
+      el.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      if (sel) el.setAttribute('aria-current', 'true');
+      else     el.removeAttribute('aria-current');
     });
 
-    // Title
     if (nameEl) {
       nameEl.classList.remove('orbit-visible');
       subEl && subEl.classList.remove('orbit-visible');
-      // Brief pause then show new title
       const delay = instant ? 0 : 60;
       setTimeout(() => {
         if (nameEl) nameEl.textContent = DESTINATIONS[idx].name;
@@ -157,14 +131,20 @@
       }, delay);
     }
 
-    // Counter
     if (counterEl) {
       counterEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
     }
   }
 
-  /* ── Position thumbnails around orbit ──────────────────────── */
-  function positionThumbs(instant) {
+  /* ── Position thumbnails using Framer reference formula ─────── */
+  //   offset  = (index - pos + N) % N   ; then wrap so |offset| ≤ N/2
+  //   angle   = (-90 + offset * STEP) * PI/180
+  //   x       = cx + r * cos(angle) - size/2
+  //   y       = cy + r * sin(angle) - size/2
+  //
+  // As pos increases by 1, item[n+1]'s offset shrinks toward 0 → arrives at top (-90°).
+  // No CSS rotate on button or img — positioning is entirely via left/top.
+  function positionThumbs(pos, instant) {
     if (!sticky || !thumbEls.length) return;
 
     const vw = sticky.clientWidth  || window.innerWidth;
@@ -172,92 +152,69 @@
     const { r, cx, cy, thumbNormal, thumbSelected } = orbitParams(vw, vh);
 
     thumbEls.forEach((el, i) => {
-      // Each thumb's base angle + current orbit rotation
-      const baseDeg  = BASE_ANGLES_DEG[i];
-      const finalDeg = baseDeg + orbitAngle;
-      const finalRad = (finalDeg * Math.PI) / 180;
+      // Relative offset from selected position, shortest-arc wrapped
+      let offset = (i - pos + N) % N;
+      if (offset > N / 2) offset -= N;         // −3 … +3
 
-      // Position on orbit
-      const tx = cx + r * Math.cos(finalRad);
-      const ty = cy + r * Math.sin(finalRad);
+      // Angle: -90° is "top". Offset -1 is 60° before top (clockwise next).
+      const angleDeg = -90 + offset * STEP;
+      const angleRad = angleDeg * Math.PI / 180;
 
-      const isSelected = (i === currentIndex);
+      const sinA = Math.sin(angleRad);
+      const isSelected = i === currentIndex;
 
-      // Which thumb is at the "top" (closest to -90°)?
-      // The one at baseDeg + orbitAngle ≈ -90°
-      const normalizedAngle = ((finalDeg % 360) + 360) % 360;
-      // "Back" = bottom half of orbit (sin > 0.3)
-      const sinA = Math.sin(finalRad);
+      // Depth: items on the near arc (sinA < 0) are in front
       const isBack = sinA > 0.3 && !isSelected;
-
       el.classList.toggle('orbit-back', isBack);
 
-      // Depth-based scale modifier: front=1.0, side=0.92, back=0.80
-      let depthScale = 1 - (sinA + 1) / 2 * 0.22; // range 0.78–1.0
+      // Size
+      let depthScale = 1 - (sinA + 1) / 2 * 0.22;
       if (isSelected) depthScale = 1;
-
       const size = isSelected ? thumbSelected : thumbNormal * depthScale;
 
-      // Counter-rotate the image inside to stay upright
-      // The orbit rotates by orbitAngle, so counter by -orbitAngle
-      const counterRotate = -orbitAngle;
+      // Position (top-left of thumb circle)
+      const x = cx + r * Math.cos(angleRad) - size / 2;
+      const y = cy + r * Math.sin(angleRad) - size / 2;
 
-      if (instant) {
-        el.style.transition = 'none';
-      } else {
-        el.style.transition = '';
-      }
+      if (instant) el.style.transition = 'none';
+      else         el.style.transition = '';
 
       el.style.width  = size + 'px';
       el.style.height = size + 'px';
-      // Position: top-left corner of the thumb
-      el.style.left = (tx - size / 2) + 'px';
-      el.style.top  = (ty - size / 2) + 'px';
-      // Counter-rotate inner image to keep it upright
-      const img = el.querySelector('img');
-      if (img) img.style.transform = `rotate(${counterRotate}deg)`;
+      el.style.left   = x + 'px';
+      el.style.top    = y + 'px';
+      // No rotation on button or img — orbit is positioned via left/top only
 
-      // z-index: selected on top, back behind
-      el.style.zIndex = isSelected ? 10 : isBack ? 1 : 5;
-
-      // Opacity handled by CSS classes, but reinforce for depth
-      if (!isSelected && !isBack) {
-        el.style.opacity = Math.max(0.55, 1 - (sinA + 1) / 2 * 0.35).toFixed(2);
-      } else {
-        el.style.opacity = '';
-      }
+      el.style.zIndex  = isSelected ? 10 : isBack ? 1 : 5;
+      el.style.opacity = (!isSelected && !isBack)
+        ? Math.max(0.55, 1 - (sinA + 1) / 2 * 0.35).toFixed(2)
+        : '';
     });
 
     if (instant) {
-      // Re-enable transitions after a frame
-      requestAnimationFrame(() => {
-        thumbEls.forEach(el => { el.style.transition = ''; });
-      });
+      requestAnimationFrame(() => thumbEls.forEach(el => { el.style.transition = ''; }));
     }
   }
 
   /* ── Thumb click ────────────────────────────────────────────── */
   function onThumbClick(idx) {
     if (idx === currentIndex) return;
-
-    clickOverride = true;
-
-    // Calculate the scroll position that would put this step in view
-    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const sectionTop   = section.getBoundingClientRect().top + window.scrollY;
     const targetScroll = sectionTop + idx * PX_PER_STEP;
-
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-
-    // After scroll settles, re-enable scroll control
-    setTimeout(() => { clickOverride = false; }, 800);
+    // Also update visual immediately so click feels responsive
+    selectStep(idx);
+    positionThumbs(idx, false);
   }
 
   /* ── Resize ─────────────────────────────────────────────────── */
   function onResize() {
     if (!section) return;
-    const totalRunway = window.innerHeight + N * PX_PER_STEP + LINGER_PX;
-    section.style.height = totalRunway + 'px';
-    positionThumbs(true);
+    section.style.height = (window.innerHeight + N * PX_PER_STEP + LINGER_PX) + 'px';
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const scrolled   = window.scrollY - sectionTop;
+    const pos = Math.max(0, Math.min(scrolled / PX_PER_STEP, N - 1));
+    positionThumbs(pos, true);
   }
 
   /* ── Boot ───────────────────────────────────────────────────── */

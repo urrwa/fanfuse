@@ -10,6 +10,10 @@
   /* JS sets height to: viewport-height + (6 destinations × 320px per step) */
   /* Height is set inline by JS */
   background: #241A13;
+  /* overflow-x:hidden on body can break position:sticky in Chromium;
+     clip on the section itself prevents horizontal scroll without creating
+     a new scroll container, keeping sticky functional. */
+  overflow-x: clip;
 }
 
 /* ---- Sticky viewport ---- */
@@ -99,10 +103,40 @@
   opacity: 0.75;
 }
 
-/* Selected state */
+/* Selected state — liquid glass ring (from reference Framer component) */
 .orbit-thumb.orbit-selected {
-  box-shadow: 0 0 0 2.5px #D4AF7A, 0 4px 24px rgba(0,0,0,0.7);
   opacity: 1;
+  /* Outer shadow depth */
+  box-shadow:
+    0 18px 40px rgba(0,0,0,0.30),
+    0 0 0 0.5px rgba(255,255,255,0.35);
+}
+
+/* Glass ring pseudo-element: backdrop blur + conic highlight + inset glints */
+.orbit-thumb.orbit-selected::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  /* Blur layer */
+  backdrop-filter: blur(3px) saturate(1.7) brightness(1.06);
+  -webkit-backdrop-filter: blur(3px) saturate(1.7) brightness(1.06);
+  background:
+    conic-gradient(
+      from 200deg,
+      rgba(255,255,255,0)    0deg,
+      rgba(255,255,255,0.22) 50deg,
+      rgba(255,255,255,0)    110deg,
+      rgba(255,255,255,0)    200deg,
+      rgba(255,255,255,0.12) 250deg,
+      rgba(255,255,255,0)    310deg
+    ),
+    rgba(255,255,255,0.05);
+  box-shadow:
+    inset  1.5px  2px  1px -0.5px rgba(255,255,255,0.75),
+    inset -1.5px -2px  1px -0.5px rgba(255,255,255,0.30),
+    inset  0     0    14px        rgba(255,255,255,0.18);
 }
 
 /* Back-of-orbit state (behind center, further away) */

@@ -601,7 +601,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </style>
 <link rel="stylesheet" href="studio-footer-reveal.css?v=palette-v4">
 <link rel="stylesheet" href="studio-silk-bg.css?v=palette-v4">
-<link rel="stylesheet" href="studio-destinations.css?v=destinations-v1"><!-- orbit-wheel destinations section -->
+<link rel="stylesheet" href="studio-destinations.css?v=destinations-v2"><!-- orbit-wheel destinations section -->
 <link rel="stylesheet" href="studio-brand-black.css?v=brand-black-v2"><!-- logo icon + black accents — loaded last to win cascade -->
 <!-- studio-process-floating.css removed: replaced by inline cube styles -->
 <!-- studio-services-palmer.css removed -->
@@ -836,34 +836,34 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 
     <!-- Full-bleed crossfade backgrounds -->
     <div class="orbit-bg-layer" aria-hidden="true">
-      <div class="orbit-bg-slide orbit-active" style="background-image:url('ai-editorial-bodrum.webp')"></div>
+      <div class="orbit-bg-slide orbit-active" style="background-image:url('ai-editorial-cyprus.webp')"></div>
       <div class="orbit-bg-slide" style="background-image:url('ai-editorial-dubai.webp')"></div>
       <div class="orbit-bg-slide" style="background-image:url('ai-editorial-bali.webp')"></div>
       <div class="orbit-bg-slide" style="background-image:url('ai-editorial-marbella.webp')"></div>
       <div class="orbit-bg-slide" style="background-image:url('ai-editorial-ibiza.webp')"></div>
-      <div class="orbit-bg-slide" style="background-image:url('ai-editorial-production.webp')"></div>
+      <div class="orbit-bg-slide" style="background-image:url('ai-editorial-studio.webp')"></div>
       <div class="orbit-bg-overlay"></div>
     </div>
 
-    <!-- Orbit thumbnails canvas -->
-    <div class="orbit-canvas" aria-hidden="true">
-      <button class="orbit-thumb orbit-selected" aria-label="Cyprus" tabindex="0">
-        <img src="ai-editorial-bodrum.webp" alt="Cyprus golden coast" width="87" height="87" loading="lazy">
+    <!-- Orbit thumbnails canvas — interactive; no aria-hidden -->
+    <div class="orbit-canvas">
+      <button class="orbit-thumb orbit-selected" aria-label="Cyprus" aria-pressed="true" aria-current="true" tabindex="0">
+        <img src="ai-editorial-cyprus.webp" srcset="ai-editorial-cyprus-640w.webp 640w, ai-editorial-cyprus.webp 1672w" sizes="87px" alt="Cyprus golden coast" width="87" height="87" loading="lazy">
       </button>
-      <button class="orbit-thumb" aria-label="Dubai" tabindex="0">
+      <button class="orbit-thumb" aria-label="Dubai" aria-pressed="false" tabindex="0">
         <img src="ai-editorial-dubai.webp" alt="Dubai rooftop skyline" width="64" height="64" loading="lazy">
       </button>
-      <button class="orbit-thumb" aria-label="Bali" tabindex="0">
+      <button class="orbit-thumb" aria-label="Bali" aria-pressed="false" tabindex="0">
         <img src="ai-editorial-bali.webp" alt="Bali jungle villa" width="64" height="64" loading="lazy">
       </button>
-      <button class="orbit-thumb" aria-label="Marbella" tabindex="0">
+      <button class="orbit-thumb" aria-label="Marbella" aria-pressed="false" tabindex="0">
         <img src="ai-editorial-marbella.webp" alt="Marbella coastal terrace" width="64" height="64" loading="lazy">
       </button>
-      <button class="orbit-thumb" aria-label="Ibiza" tabindex="0">
+      <button class="orbit-thumb" aria-label="Ibiza" aria-pressed="false" tabindex="0">
         <img src="ai-editorial-ibiza.webp" alt="Ibiza sunset cove" width="64" height="64" loading="lazy">
       </button>
-      <button class="orbit-thumb" aria-label="Studio" tabindex="0">
-        <img src="ai-editorial-production.webp" alt="Professional cinematic studio" width="64" height="64" loading="lazy">
+      <button class="orbit-thumb" aria-label="Studio" aria-pressed="false" tabindex="0">
+        <img src="ai-editorial-studio.webp" srcset="ai-editorial-studio-640w.webp 640w, ai-editorial-studio.webp 1672w" sizes="64px" alt="Professional cinematic studio set" width="64" height="64" loading="lazy">
       </button>
     </div>
 
@@ -877,6 +877,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
     <div class="orbit-title-wrap">
       <h2 class="orbit-destination-name orbit-visible">Cyprus</h2>
       <p class="orbit-destination-sub orbit-visible">Golden Coast</p>
+      <!-- JS replaces text on each step change -->
     </div>
 
   </div><!-- /.orbit-sticky -->
@@ -1520,7 +1521,7 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
 <script src="studio-approach.js?v=approach-v1" defer></script>
 <script src="studio-possibility.js?v=portrait-v1" defer></script>
 <script src="studio-footer-reveal.js?v=footer-reveal-v2" defer></script>
-<script src="studio-destinations.js?v=destinations-v1" defer></script>
+<script src="studio-destinations.js?v=destinations-v2" defer></script>
 <!-- studio-process-floating.js removed: replaced by cube-flow inline driver below -->
 <script>
 /* ── CubeFlow scroll driver v2 ── */
