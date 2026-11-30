@@ -7,9 +7,9 @@
 
 /* ── 1. Root colour tokens ── */
 :root {
-  --silk-bg: #161310;   /* base: deep burnt cognac */
-  --silk-mid: #211D19;   /* midtone warm mahogany   */
-  --silk-sheen:   #211D19;   /* highlight band          */
+  --silk-bg: #241A13;   /* base: deep burnt cognac */
+  --silk-mid: #241A13;   /* midtone warm mahogany   */
+  --silk-sheen:   #241A13;   /* highlight band          */
   --silk-glow: #3D3027;   /* brightest shimmer point */
 }
 
@@ -169,7 +169,7 @@ footer,
 }
 
 .studio-footer {
-  border-top: 1px solid rgba(199,177,138,.12) !important;
+  border-top: 1px solid rgba(212,175,122,.12) !important;
 }
 
 /* Tier cards — semi-transparent so silk shows through */
@@ -200,9 +200,9 @@ footer,
 #how .how-card-img { background: rgba(33,29,25,0.8) !important; }
 
 /* Apply modal — keep it slightly distinct but warm */
-.apply-sheet { background: #211D19 !important; }
+.apply-sheet { background: #241A13 !important; }
 
-/* ── 7. Fix #211D19 shades — unify to silk-bg ── */
+/* ── 7. Fix #241A13 shades — unify to silk-bg ── */
 /* These are set directly in component CSS files and beat the section overrides */
 #stats.studio-approach,
 .studio-footer-reveal .reveal-footer-base,
@@ -215,4 +215,4 @@ footer,
 
 /* possibility cream panels stay cream — only the dark ones get unified */
 #problem .possibility-identity,
-#problem .possibility-partnerships { background: #F4EFE6 !important; }
+#problem .possibility-partnerships { background: #D4AF7A !important; }

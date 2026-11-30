@@ -249,7 +249,7 @@
 ───────────────────────────────────────────────────────────── */
 .nav-brand:focus-visible,
 .nav-link:focus-visible {
-  outline: 2px solid var(--orange, #C7B18A) !important;
+  outline: 2px solid var(--orange, #D4AF7A) !important;
   outline-offset: 4px !important;
   border-radius: 4px !important;
 }

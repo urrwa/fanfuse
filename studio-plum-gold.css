@@ -1,35 +1,35 @@
 /* Warm espresso + butter cream + vermilion orange. Layout, photographs and approved film stay intact. */
 :root{
-  --paper:        #161310;   /* neutral espresso — primary background */
-  --ink:          #F4EFE6;   /* warm ivory — primary text */
-  --sage:         #F4EFE6;   /* mapped to ink for compat */
-  --sage-soft:    #29241F;   /* card surface 2 */
-  --accent:       #C7B18A;   /* muted champagne accent */
-  --gold:         #F4EFE6;   /* ivory — buttons, highlights */
-  --gold-light:   #EDE5D8;   /* soft warm ivory — hover states, labels */
-  --button-ink:   #161310;   /* espresso for text on ivory buttons */
-  --plum-card:    #211D19;   /* card surface — dark */
-  --plum-raised:  #29241F;   /* raised / featured surface */
-  --border:       #3A342E;   /* warm espresso border */
-  --studio-muted: rgba(244,239,230,0.60); /* dimmed ivory — secondary text */
-  --studio-soft:  rgba(244,239,230,0.40); /* softer ivory */
-  --studio-surface:#211D19;
-  --orange:       #C7B18A;   /* champagne accent — used sparingly */
+  --paper:        #241A13;   /* neutral espresso — primary background */
+  --ink:          #D4AF7A;   /* warm ivory — primary text */
+  --sage:         #D4AF7A;   /* mapped to ink for compat */
+  --sage-soft:    #241A13;   /* card surface 2 */
+  --accent:       #D4AF7A;   /* muted champagne accent */
+  --gold:         #D4AF7A;   /* ivory — buttons, highlights */
+  --gold-light:   #D4AF7A;   /* soft warm ivory — hover states, labels */
+  --button-ink:   #241A13;   /* espresso for text on ivory buttons */
+  --plum-card:    #241A13;   /* card surface — dark */
+  --plum-raised:  #241A13;   /* raised / featured surface */
+  --border:       #3D2E20;   /* warm espresso border */
+  --studio-muted: #A3917A;                /* taupe — secondary body copy */
+  --studio-soft:  rgba(163,145,122,0.70); /* softer taupe */
+  --studio-surface:#241A13;
+  --orange:       #D4AF7A;   /* champagne accent — used sparingly */
 }
 html,body{background:var(--paper);color:var(--ink)}
 ::selection{background:var(--gold);color:var(--button-ink)}
 .section-body,.body-copy,.studio-caption,.studio-trust-note,.studio-earnings-note{color:var(--studio-muted)}
 
 /* Nav */
-#nav{background:rgba(41,36,31,.40);border-color:rgba(244,239,230,.18);color:var(--ink)}
-#nav.scrolled{background:rgba(28,22,20,.96);color:var(--ink);border-color:rgba(244,239,230,.24);box-shadow:0 8px 30px rgba(0,0,0,.22)}
+#nav{background:rgba(36,26,19,.40);border-color:rgba(212,175,122,.18);color:var(--ink)}
+#nav.scrolled{background:rgba(36,26,19,.96);color:var(--ink);border-color:rgba(212,175,122,.24);box-shadow:0 8px 30px rgba(0,0,0,.22)}
 #nav .nav-cta,#nav.scrolled .nav-cta,#hero .hero-cta,#services .services-cta,#studio-footer .footer-apply{background:var(--gold);border-color:var(--gold);color:var(--button-ink)}
 #nav .nav-cta:hover,#nav.scrolled .nav-cta:hover,#hero .hero-cta:hover,#hero .hero-cta:active,#services .services-cta:hover,#services .services-cta:active,#studio-footer .footer-apply:hover,#studio-footer .footer-apply:active{background:var(--gold-light);border-color:var(--gold-light);color:var(--button-ink)}
 #hero .hero-cta-label{color:var(--button-ink)}
-#hero .hero-label{border-color:rgba(244,239,230,.4);background:rgba(41,36,31,.30);color:var(--ink)}
+#hero .hero-label{border-color:rgba(212,175,122,.4);background:rgba(36,26,19,.30);color:var(--ink)}
 
 /* Pause film button — warm brown, gold text */
-#hero .hero-motion-toggle{background:rgba(41,36,31,.88);color:var(--gold-light);border:1px solid rgba(244,239,230,.25)}
+#hero .hero-motion-toggle{background:rgba(36,26,19,.88);color:var(--gold-light);border:1px solid rgba(212,175,122,.25)}
 
 /* Mobile nav overlay */
 .nav-overlay,.nav-overlay-header{background:var(--paper);color:var(--ink)}
@@ -37,35 +37,35 @@ html,body{background:var(--paper);color:var(--ink)}
 .nav-overlay-link:hover,.nav-overlay-link[aria-current]{color:var(--gold-light)}
 
 /* Stats */
-#stats .stats-grid{background:var(--plum-card);border-color:rgba(244,239,230,.18);box-shadow:0 18px 45px rgba(0,0,0,.14)}
-#stats .stat-cell+.stat-cell::before{background:rgba(244,239,230,.14)}
+#stats .stats-grid{background:var(--plum-card);border-color:rgba(212,175,122,.18);box-shadow:0 18px 45px rgba(0,0,0,.14)}
+#stats .stat-cell+.stat-cell::before{background:rgba(212,175,122,.14)}
 #stats .stat-label{color:var(--gold-light)}
 #stats .stat-desc{color:var(--studio-muted)}
 
 /* Problem */
-#problem .prob-card,#problem .prob-card:last-child{background:var(--plum-card);border-color:rgba(244,239,230,.14)}
-#problem .prob-icon{background:#211D19;color:var(--gold-light)}
+#problem .prob-card,#problem .prob-card:last-child{background:var(--plum-card);border-color:rgba(212,175,122,.14)}
+#problem .prob-icon{background:#241A13;color:var(--gold-light)}
 #problem .prob-title{color:var(--ink)}
 #problem .prob-desc{color:var(--studio-muted)}
 
 /* About */
 #about .studio-visual{background:var(--plum-card)}
-#about .outlined-btn{background:transparent;border-color:#9B8563;color:var(--gold-light)}
+#about .outlined-btn{background:transparent;border-color:#A3917A;color:var(--gold-light)}
 #about .outlined-btn-txt{color:inherit}
 #about .outlined-btn:hover,#about .outlined-btn:active{background:var(--gold);border-color:var(--gold);color:var(--button-ink)}
 
 /* Services */
 #services{background:var(--paper);color:var(--ink)}
-#services .services-backdrops{background:#211D19}
+#services .services-backdrops{background:#241A13}
 #services .services-main-title em{color:var(--gold-light)}
-#services .services-face,#services .services-panel,#services .services-footer{background:var(--plum-card);color:var(--ink);border-color:rgba(244,239,230,.16)}
-#services .services-cap{background:#29241F;border-color:#5A4A3C}
+#services .services-face,#services .services-panel,#services .services-footer{background:var(--plum-card);color:var(--ink);border-color:rgba(212,175,122,.16)}
+#services .services-cap{background:#241A13;border-color:#5A4A3C}
 #services .services-panel-title{color:var(--ink)}
 #services .services-panel-number,#services .services-progress{color:var(--gold-light)}
 #services .services-panel-description{color:var(--studio-muted)}
-#services .services-footer{border-top-color:rgba(244,239,230,.12)}
-#services .services-arrow{background:#29241F;border-color:#5A4A3C;color:var(--gold-light)}
-#services .services-arrow:hover,#services .services-arrow:active{background:#211D19;border-color:var(--gold);color:var(--gold-light)}
+#services .services-footer{border-top-color:rgba(212,175,122,.12)}
+#services .services-arrow{background:#241A13;border-color:#5A4A3C;color:var(--gold-light)}
+#services .services-arrow:hover,#services .services-arrow:active{background:#241A13;border-color:var(--gold);color:var(--gold-light)}
 #services .services-tab[aria-selected="true"]::after{background:var(--gold)}
 #services .services-tab:focus-visible{outline-color:var(--gold-light)}
 
@@ -81,16 +81,16 @@ html,body{background:var(--paper);color:var(--ink)}
 #how .how-step-num{background:var(--gold);color:var(--button-ink)}
 
 /* Tiers */
-#tiers .tier{background:var(--plum-card);border-color:rgba(244,239,230,.14);color:var(--ink)}
+#tiers .tier{background:var(--plum-card);border-color:rgba(212,175,122,.14);color:var(--ink)}
 #tiers .tier.featured{background:var(--plum-raised);border-color:var(--gold)}
 #tiers .tier:hover{background:#42301C;border-color:var(--gold)}
 #tiers .tier.featured:hover{background:#523C22}
 #tiers .tier-tag{color:var(--gold-light)}
 #tiers .tier-name,#tiers .tier-price{color:var(--ink)}
 #tiers .tier-price sub,#tiers .tier-period,#tiers .tier-perks li{color:var(--studio-muted)}
-#tiers .tier-divider{background:rgba(244,239,230,.12)}
+#tiers .tier-divider{background:rgba(212,175,122,.12)}
 #tiers .tier-perks li::before{color:var(--gold-light)}
-#tiers .tier-btn{background:transparent;border-color:#9B8563;color:var(--gold-light)}
+#tiers .tier-btn{background:transparent;border-color:#A3917A;color:var(--gold-light)}
 #tiers .tier.featured .tier-btn,#tiers .tier-btn:hover,#tiers .tier-btn:active{background:var(--gold);border-color:var(--gold);color:var(--button-ink)}
 #tiers .tier-btn-txt{color:inherit}
 
@@ -98,12 +98,12 @@ html,body{background:var(--paper);color:var(--ink)}
 #spots .spot-film{background:var(--plum-card)}
 #spots .spots-arrow,#spots .spots-autoplay{background:var(--plum-card);color:var(--gold-light);border-color:#6A4830}
 #spots .spots-arrow:hover,#spots .spots-autoplay:hover,#spots .spots-autoplay:active,#spots .spots-arrow:active{background:var(--plum-raised);color:var(--gold-light);border-color:var(--gold)}
-#spots .spots-arrow:disabled{background:#29241F;color:#8A6840}
+#spots .spots-arrow:disabled{background:#241A13;color:#8A6840}
 #spots .spots-dot::after{background:#8A6840}
 #spots .spots-dot[aria-current="true"]::after{background:var(--gold)}
 
 /* Lifestyle / creator life */
-#lifestyle .creator-life-card{background:var(--plum-card);border-color:rgba(244,239,230,.14)}
+#lifestyle .creator-life-card{background:var(--plum-card);border-color:rgba(212,175,122,.14)}
 #lifestyle .creator-life-card::after{background:rgba(58,41,24,.97)}
 #lifestyle .creator-life-card.is-open{border-color:var(--gold)}
 #lifestyle .creator-life-card.is-open .creator-life-title,#lifestyle:not(.creator-life-enhanced) .creator-life-title{color:var(--ink)}
@@ -124,11 +124,11 @@ html,body{background:var(--paper);color:var(--ink)}
 
 /* Partners */
 #partners .split-layout{background:var(--plum-raised)}
-#partners .studio-sectors span{background:rgba(244,239,230,.06);color:var(--gold-light);border-color:rgba(244,239,230,.20)}
+#partners .studio-sectors span{background:rgba(212,175,122,.06);color:var(--gold-light);border-color:rgba(212,175,122,.20)}
 #partners .studio-trust-note{color:var(--studio-muted)}
 
 /* FAQ */
-#faq .fitem{background:var(--plum-card);border-color:rgba(244,239,230,.13)}
+#faq .fitem{background:var(--plum-card);border-color:rgba(212,175,122,.13)}
 #faq .fq-txt{color:var(--ink)}
 #faq .ftog,#faq .fq:hover .fq-txt{color:var(--gold-light)}
 #faq .fa-inner{color:var(--studio-muted)}
@@ -136,7 +136,7 @@ html,body{background:var(--paper);color:var(--ink)}
 /* Footer */
 #studio-footer{background:var(--paper);color:var(--ink)}
 #studio-footer::before{background-color:var(--plum-raised)}
-#studio-footer .footer-scene-shade{background:linear-gradient(90deg,rgba(28,22,20,.02),rgba(28,22,20,.04) 38%,rgba(28,22,20,.58) 72%,rgba(28,22,20,.72))}
+#studio-footer .footer-scene-shade{background:linear-gradient(90deg,rgba(36,26,19,.02),rgba(36,26,19,.04) 38%,rgba(36,26,19,.58) 72%,rgba(36,26,19,.72))}
 #studio-footer .footer-invitation h2 em{color:var(--gold-light)}
 #studio-footer .footer-wordmark,#studio-footer .footer-column h3{color:var(--ink)}
 #studio-footer .footer-wordmark span{color:var(--gold-light)}
@@ -149,15 +149,15 @@ html,body{background:var(--paper);color:var(--ink)}
 /* "real." italic in hero headline */
 .hero-headline em,.hero-headline i{color:var(--orange) !important}
 /* Step numbers or numbered counters */
-#how .how-step-num{background:var(--orange) !important;color:#fff !important}
+#how .how-step-num{background:var(--orange) !important;color:#241A13 !important}
 /* Active nav dot / progress indicator */
 #spots .spots-dot[aria-current="true"]::after{background:var(--orange) !important}
 /* Gold-mapped elements that should stay cream, not orange */
 #tiers .tier.featured .tier-btn,#tiers .tier-btn:hover,#tiers .tier-btn:active{background:var(--ink) !important;border-color:var(--ink) !important;color:var(--paper) !important}
 /* Button hover → orange */
-#nav .nav-cta:hover,#nav.scrolled .nav-cta:hover{background:var(--orange) !important;border-color:var(--orange) !important;color:#fff !important}
-#studio-footer .footer-apply:hover{background:var(--orange) !important;border-color:var(--orange) !important;color:#fff !important}
+#nav .nav-cta:hover,#nav.scrolled .nav-cta:hover{background:var(--orange) !important;border-color:var(--orange) !important;color:#241A13 !important}
+#studio-footer .footer-apply:hover{background:var(--orange) !important;border-color:var(--orange) !important;color:#241A13 !important}
 
 @media(max-width:800px){
-  #studio-footer .footer-scene-shade{background:linear-gradient(180deg,rgba(28,22,20,.01),rgba(28,22,20,.03) 29%,rgba(28,22,20,.38) 55%,rgba(28,22,20,.82))}
+  #studio-footer .footer-scene-shade{background:linear-gradient(180deg,rgba(36,26,19,.01),rgba(36,26,19,.03) 29%,rgba(36,26,19,.38) 55%,rgba(36,26,19,.82))}
 }
