@@ -130,7 +130,7 @@ body{background:#000;color:#fff;font-family:'Inter',sans-serif;font-size:15px;li
 /* Left cube: text card */
 .cube-left .cube-face{background:#241208;border:1px solid rgba(255,243,176,0.12);border-radius:4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:clamp(18px,2.5vw,32px)}
 .cube-step-num{font-family:'Syne',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.14em;color:rgba(255,243,176,0.5);margin:0 0 8px}
-.cube-step-label{font-family:'Syne',sans-serif;font-size:clamp(20px,3vw,38px);font-weight:400;line-height:1.1;letter-spacing:-0.03em;color:#fff3b0;margin:0 0 10px}
+.cube-step-label{font-family:'Syne',sans-serif;font-size:clamp(18px,2.6vw,32px);font-weight:400;line-height:1.1;letter-spacing:-0.03em;color:#fff3b0;margin:0 0 8px}
 .cube-step-category{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin:0 0 10px}
 .cube-step-desc{font-size:12px;line-height:1.65;color:rgba(255,255,255,0.55);margin:0}
 /* Tab nav — dots with labels for legibility */
@@ -166,15 +166,29 @@ body{background:#000;color:#fff;font-family:'Inter',sans-serif;font-size:15px;li
 @media(max-width:420px){
   :root{--cube-size:min(190px,47vw)}
   .cube-stage{gap:10px}
+  .cube-step-category{display:none}
+  .cube-left .cube-face{padding:14px}
+  .cube-step-label{font-size:clamp(16px,4.5vw,24px);margin-bottom:6px}
+  .cube-step-num{margin-bottom:6px}
 }
-/* Short-screen fallback: compress header to keep cube visible */
+/* Short-screen fallback: compress header on ALL short viewports */
 @media(max-height:700px){
-  .cube-header{padding-bottom:10px}
-  .cube-heading{font-size:clamp(22px,3.5vw,38px);margin-bottom:6px}
+  .cube-header{padding-bottom:8px}
   .cube-intro{display:none}
-  .cube-tabs{padding-top:10px}
-  :root{--cube-size:min(190px,34vw)}
-  .cube-viewport{padding-top:clamp(60px,7vh,80px)}
+  .cube-tabs{padding-top:8px}
+  .cube-viewport{padding-top:clamp(56px,7vh,76px)}
+}
+/* Wide+short desktop (e.g. 1318×676): keep cube ~260px, compact heading only */
+@media(max-height:700px) and (min-width:901px){
+  .cube-heading{font-size:clamp(22px,3vw,42px);margin-bottom:4px}
+  .cube-step-label{font-size:clamp(16px,2.2vw,28px);line-height:1.08;margin-bottom:6px}
+  .cube-left .cube-face{padding:clamp(14px,1.8vw,22px)}
+  .cube-step-desc{font-size:11px;line-height:1.6}
+}
+/* Narrow+short (mobile short): shrink cube more aggressively */
+@media(max-height:700px) and (max-width:900px){
+  .cube-heading{font-size:clamp(22px,5vw,34px);margin-bottom:4px}
+  :root{--cube-size:min(190px,40vw)}
 }
 @media(max-height:700px) and (max-width:700px){
   :root{--cube-size:min(170px,42vw)}
