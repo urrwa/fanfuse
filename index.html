@@ -601,7 +601,7 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
 </style>
 <link rel="stylesheet" href="studio-footer-reveal.css?v=palette-v4">
 <link rel="stylesheet" href="studio-silk-bg.css?v=palette-v4">
-<link rel="stylesheet" href="studio-destinations.css?v=destinations-v2"><!-- orbit-wheel destinations section -->
+<link rel="stylesheet" href="studio-destinations.css?v=destinations-v3"><!-- orbit-wheel destinations section -->
 <link rel="stylesheet" href="studio-brand-black.css?v=brand-black-v2"><!-- logo icon + black accents — loaded last to win cascade -->
 <!-- studio-process-floating.css removed: replaced by inline cube styles -->
 <!-- studio-services-palmer.css removed -->
@@ -842,28 +842,31 @@ html,body,.hero-opening,.bg-fade,section[id],.section-inner,footer{background-co
       <div class="orbit-bg-slide" style="background-image:url('ai-editorial-marbella.webp')"></div>
       <div class="orbit-bg-slide" style="background-image:url('ai-editorial-ibiza.webp')"></div>
       <div class="orbit-bg-slide" style="background-image:url('ai-editorial-studio.webp')"></div>
+      <!-- All 6 backgrounds are new wide cinematic images -->
       <div class="orbit-bg-overlay"></div>
     </div>
 
     <!-- Orbit thumbnails canvas — interactive; no aria-hidden -->
     <div class="orbit-canvas">
+      <!-- Glass ring spans: positioned by JS around the selected thumb, separate from img clip -->
+      <span class="orbit-ring" aria-hidden="true"></span>
       <button class="orbit-thumb orbit-selected" aria-label="Cyprus" aria-pressed="true" aria-current="true" tabindex="0">
-        <img src="ai-editorial-cyprus.webp" srcset="ai-editorial-cyprus-640w.webp 640w, ai-editorial-cyprus.webp 1672w" sizes="87px" alt="Cyprus golden coast" width="87" height="87" loading="lazy">
+        <img src="ai-editorial-cyprus.webp" srcset="ai-editorial-cyprus-640w.webp 640w, ai-editorial-cyprus.webp 1672w" sizes="140px" alt="Creator and film crew on limestone sea-cave cliffs, Cyprus golden coast" width="140" height="140" loading="lazy">
       </button>
       <button class="orbit-thumb" aria-label="Dubai" aria-pressed="false" tabindex="0">
-        <img src="ai-editorial-dubai.webp" alt="Dubai rooftop skyline" width="64" height="64" loading="lazy">
+        <img src="ai-editorial-dubai.webp" srcset="ai-editorial-dubai-640w.webp 640w, ai-editorial-dubai.webp 1672w" sizes="104px" alt="Creator filmed on a Dubai rooftop terrace with the Burj Khalifa at dusk" width="104" height="104" loading="lazy">
       </button>
       <button class="orbit-thumb" aria-label="Bali" aria-pressed="false" tabindex="0">
-        <img src="ai-editorial-bali.webp" alt="Bali jungle villa" width="64" height="64" loading="lazy">
+        <img src="ai-editorial-bali.webp" srcset="ai-editorial-bali-640w.webp 640w, ai-editorial-bali.webp 1672w" sizes="104px" alt="Creator filmed in a Bali jungle villa with infinity pool and tropical canopy" width="104" height="104" loading="lazy">
       </button>
       <button class="orbit-thumb" aria-label="Marbella" aria-pressed="false" tabindex="0">
-        <img src="ai-editorial-marbella.webp" alt="Marbella coastal terrace" width="64" height="64" loading="lazy">
+        <img src="ai-editorial-marbella.webp" srcset="ai-editorial-marbella-640w.webp 640w, ai-editorial-marbella.webp 1672w" sizes="104px" alt="Creator filmed on a Marbella limestone terrace overlooking the Mediterranean coast" width="104" height="104" loading="lazy">
       </button>
       <button class="orbit-thumb" aria-label="Ibiza" aria-pressed="false" tabindex="0">
-        <img src="ai-editorial-ibiza.webp" alt="Ibiza sunset cove" width="64" height="64" loading="lazy">
+        <img src="ai-editorial-ibiza.webp" srcset="ai-editorial-ibiza-640w.webp 640w, ai-editorial-ibiza.webp 1672w" sizes="104px" alt="Creator filmed at an Ibiza cove at golden hour with Es Vedrà rock in the distance" width="104" height="104" loading="lazy">
       </button>
       <button class="orbit-thumb" aria-label="Studio" aria-pressed="false" tabindex="0">
-        <img src="ai-editorial-studio.webp" srcset="ai-editorial-studio-640w.webp 640w, ai-editorial-studio.webp 1672w" sizes="64px" alt="Professional cinematic studio set" width="64" height="64" loading="lazy">
+        <img src="ai-editorial-studio.webp" srcset="ai-editorial-studio-640w.webp 640w, ai-editorial-studio.webp 1672w" sizes="104px" alt="Creator filmed in a professional cinematic studio with warm backdrop lighting" width="104" height="104" loading="lazy">
       </button>
     </div>
 
@@ -1521,7 +1524,7 @@ dialog.addEventListener('click',function(event){if(event.target!==dialog)return;
 <script src="studio-approach.js?v=approach-v1" defer></script>
 <script src="studio-possibility.js?v=portrait-v1" defer></script>
 <script src="studio-footer-reveal.js?v=footer-reveal-v2" defer></script>
-<script src="studio-destinations.js?v=destinations-v2" defer></script>
+<script src="studio-destinations.js?v=destinations-v3" defer></script>
 <!-- studio-process-floating.js removed: replaced by cube-flow inline driver below -->
 <script>
 /* ── CubeFlow scroll driver v2 ── */

@@ -73,18 +73,21 @@
 /* ---- Thumbnails ---- */
 .orbit-thumb {
   position: absolute;
-  /* size and position set by JS; transform-origin = center */
-  transform-origin: center center;
+  /* size and position set by JS */
   border-radius: 50%;
-  overflow: hidden;
+  overflow: hidden;           /* clips img to circle — keeps photo sharp */
   cursor: pointer;
+  border: none;
+  padding: 0;
+  background: transparent;
   transition:
-    width 0.45s cubic-bezier(.4,0,.2,1),
+    width  0.45s cubic-bezier(.4,0,.2,1),
     height 0.45s cubic-bezier(.4,0,.2,1),
+    left   0.45s cubic-bezier(.4,0,.2,1),
+    top    0.45s cubic-bezier(.4,0,.2,1),
     box-shadow 0.45s ease,
-    opacity 0.4s ease;
-  will-change: transform, width, height, opacity;
-  /* counter-rotation keeps thumb upright; set via JS inline style */
+    opacity    0.4s ease;
+  will-change: left, top, width, height, opacity;
 }
 
 .orbit-thumb img {
@@ -95,6 +98,7 @@
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+  border-radius: 50%;       /* redundant but explicit */
 }
 
 /* Normal state */
@@ -103,40 +107,62 @@
   opacity: 0.75;
 }
 
-/* Selected state — liquid glass ring (from reference Framer component) */
+/* Selected state — sharp image, deeper shadow only; ring handled by .orbit-ring */
 .orbit-thumb.orbit-selected {
   opacity: 1;
-  /* Outer shadow depth */
-  box-shadow:
-    0 18px 40px rgba(0,0,0,0.30),
-    0 0 0 0.5px rgba(255,255,255,0.35);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
 }
 
-/* Glass ring pseudo-element: backdrop blur + conic highlight + inset glints */
-.orbit-thumb.orbit-selected::after {
-  content: '';
+/* ---- Glass ring — separate sibling span, positioned by JS ---- */
+/* Sits BEHIND the selected thumb (z-index lower) so the img remains sharp.
+   Liquid-glass effect: backdrop-blur only on the donut area around the thumb.
+   Gold/brown tint to match brand palette #D4AF7A. */
+.orbit-ring {
   position: absolute;
-  inset: -4px;
-  border-radius: 50%;
   pointer-events: none;
-  /* Blur layer */
-  backdrop-filter: blur(3px) saturate(1.7) brightness(1.06);
-  -webkit-backdrop-filter: blur(3px) saturate(1.7) brightness(1.06);
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    width  0.45s cubic-bezier(.4,0,.2,1),
+    height 0.45s cubic-bezier(.4,0,.2,1),
+    left   0.45s cubic-bezier(.4,0,.2,1),
+    top    0.45s cubic-bezier(.4,0,.2,1),
+    opacity 0.35s ease;
+  /* Mask: show only the annular ring around the circle, not the center.
+     The inner transparent circle corresponds to the thumb size (set via JS custom property). */
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    transparent var(--ring-inner),
+    black calc(var(--ring-inner) + 1px)
+  );
+  mask-image: radial-gradient(
+    circle at center,
+    transparent var(--ring-inner),
+    black calc(var(--ring-inner) + 1px)
+  );
+  /* Liquid glass: blur + gold shimmer */
+  backdrop-filter: blur(4px) saturate(1.6) brightness(1.08);
+  -webkit-backdrop-filter: blur(4px) saturate(1.6) brightness(1.08);
   background:
     conic-gradient(
       from 200deg,
-      rgba(255,255,255,0)    0deg,
-      rgba(255,255,255,0.22) 50deg,
-      rgba(255,255,255,0)    110deg,
-      rgba(255,255,255,0)    200deg,
-      rgba(255,255,255,0.12) 250deg,
-      rgba(255,255,255,0)    310deg
+      rgba(212,175,122,0)    0deg,
+      rgba(212,175,122,0.28) 50deg,
+      rgba(212,175,122,0)    110deg,
+      rgba(212,175,122,0)    200deg,
+      rgba(212,175,122,0.14) 250deg,
+      rgba(212,175,122,0)    310deg
     ),
-    rgba(255,255,255,0.05);
+    rgba(212,175,122,0.06);
   box-shadow:
-    inset  1.5px  2px  1px -0.5px rgba(255,255,255,0.75),
-    inset -1.5px -2px  1px -0.5px rgba(255,255,255,0.30),
-    inset  0     0    14px        rgba(255,255,255,0.18);
+    inset  1.5px  2px  1px -0.5px rgba(212,175,122,0.70),
+    inset -1.5px -2px  1px -0.5px rgba(212,175,122,0.28),
+    inset  0     0    16px        rgba(212,175,122,0.14),
+    0 0 0 0.5px rgba(212,175,122,0.30);
+}
+
+.orbit-ring.orbit-ring-visible {
+  opacity: 1;
 }
 
 /* Back-of-orbit state (behind center, further away) */

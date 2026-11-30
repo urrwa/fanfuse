@@ -9,12 +9,12 @@
 
   /* ── Destination data ───────────────────────────────────────── */
   const DESTINATIONS = [
-    { name: 'Cyprus',   sub: 'Golden Coast',      img: 'ai-editorial-cyprus.webp' },
-    { name: 'Dubai',    sub: 'Rooftop Skyline',   img: 'ai-editorial-dubai.webp' },
-    { name: 'Bali',     sub: 'Jungle Villa',      img: 'ai-editorial-bali.webp' },
-    { name: 'Marbella', sub: 'Coastal Terrace',   img: 'ai-editorial-marbella.webp' },
-    { name: 'Ibiza',    sub: 'Sunset Cove',       img: 'ai-editorial-ibiza.webp' },
-    { name: 'Studio',   sub: 'Cinematic Set',     img: 'ai-editorial-studio.webp' },
+    { name: 'Cyprus',   sub: 'Golden Coast',    img: 'ai-editorial-cyprus.webp'   },
+    { name: 'Dubai',    sub: 'Rooftop Skyline', img: 'ai-editorial-dubai.webp'    },
+    { name: 'Bali',     sub: 'Jungle Villa',    img: 'ai-editorial-bali.webp'     },
+    { name: 'Marbella', sub: 'Coastal Terrace', img: 'ai-editorial-marbella.webp' },
+    { name: 'Ibiza',    sub: 'Sunset Cove',     img: 'ai-editorial-ibiza.webp'    },
+    { name: 'Studio',   sub: 'Cinematic Set',   img: 'ai-editorial-studio.webp'   },
   ];
 
   const N    = DESTINATIONS.length;      // 6
@@ -23,16 +23,31 @@
   /* ── Config ─────────────────────────────────────────────────── */
   const PX_PER_STEP = 320;
   const LINGER_PX   = 300;
+  // Annular ring gap around selected thumb (each side, px)
+  const RING_PAD    = 22;
 
-  /* ── Orbit geometry (responsive) ───────────────────────────── */
+  /* ── Orbit geometry ─────────────────────────────────────────── */
+  //
+  // User-verified at both 1296×676 and 638×676:
+  //   visible orbit radius ≈ 280px at both widths.
+  //   Safe formula: r = min(vw*0.44, vh*0.42)
+  //   cy ≈ 0.775 * vh  (keeps active top circle below 60px header)
+  //
+  // Thumb sizes (desktop reference: normal≈104, selected≈140, ring≈184):
+  //   normal   = clamp(64, vw*0.075, 104)   px
+  //   selected = normal * 1.35
+  //   ring     = selected + 2*RING_PAD
+  //
   function orbitParams(vw, vh) {
-    // Reference geometry from Framer source: cx=vw/2, cy≈vh*0.775, r≈vw*0.44
-    const r  = Math.min(vw * 0.44, 480);
-    const cx = vw / 2;
+    const r  = Math.min(vw * 0.44, vh * 0.42);
     const cy = vh * 0.775;
-    const thumbNormal   = Math.max(52, Math.min(vw * 0.09, 72));
-    const thumbSelected = thumbNormal * 1.38;
-    return { r, cx, cy, thumbNormal, thumbSelected };
+    const cx = vw / 2;
+
+    const thumbNormal   = Math.max(64, Math.min(104, vw * 0.075));
+    const thumbSelected = thumbNormal * 1.35;
+    const ringSize      = thumbSelected + RING_PAD * 2;
+
+    return { r, cx, cy, thumbNormal, thumbSelected, ringSize };
   }
 
   /* ── State ──────────────────────────────────────────────────── */
@@ -40,7 +55,7 @@
   let rafPending   = false;
 
   /* ── DOM refs ───────────────────────────────────────────────── */
-  let section, sticky, bgSlides, thumbEls, nameEl, subEl, counterEl;
+  let section, sticky, bgSlides, thumbEls, ringEl, nameEl, subEl, counterEl;
 
   /* ── Init ───────────────────────────────────────────────────── */
   function init() {
@@ -52,6 +67,7 @@
     sticky    = section.querySelector('.orbit-sticky');
     bgSlides  = section.querySelectorAll('.orbit-bg-slide');
     thumbEls  = section.querySelectorAll('.orbit-thumb');
+    ringEl    = section.querySelector('.orbit-ring');
     nameEl    = section.querySelector('.orbit-destination-name');
     subEl     = section.querySelector('.orbit-destination-sub');
     counterEl = section.querySelector('.orbit-counter');
@@ -66,6 +82,34 @@
       el.addEventListener('click',   () => onThumbClick(i));
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onThumbClick(i); }
+      });
+    });
+
+    // If page loaded with #destinations hash, align scroll once after layout settles.
+    // We use requestAnimationFrame × 2 + setTimeout to let fonts/images finish layout.
+    if (window.location.hash === '#destinations') {
+      alignToHashAfterLoad();
+    }
+  }
+
+  /* ── Hash alignment on initial load ────────────────────────── */
+  // Runs only once at load when hash is #destinations.
+  // Aligns section top to window top (scroll position = section.offsetTop),
+  // then ticks the initial orbit state. Does NOT hijack scroll afterward.
+  function alignToHashAfterLoad() {
+    // Two rAF + 120ms covers font-swap + image layout settle
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          if (!section) return;
+          const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+          // Only align if we're within a small margin of the section
+          const dist = Math.abs(window.scrollY - sectionTop);
+          if (dist < window.innerHeight * 1.5) {
+            window.scrollTo({ top: sectionTop, behavior: 'instant' });
+          }
+          tick();
+        }, 120);
       });
     });
   }
@@ -149,7 +193,7 @@
 
     const vw = sticky.clientWidth  || window.innerWidth;
     const vh = sticky.clientHeight || window.innerHeight;
-    const { r, cx, cy, thumbNormal, thumbSelected } = orbitParams(vw, vh);
+    const { r, cx, cy, thumbNormal, thumbSelected, ringSize } = orbitParams(vw, vh);
 
     thumbEls.forEach((el, i) => {
       // Relative offset from selected position, shortest-arc wrapped
@@ -183,16 +227,38 @@
       el.style.height = size + 'px';
       el.style.left   = x + 'px';
       el.style.top    = y + 'px';
-      // No rotation on button or img — orbit is positioned via left/top only
+      // No rotation on button or img
 
       el.style.zIndex  = isSelected ? 10 : isBack ? 1 : 5;
       el.style.opacity = (!isSelected && !isBack)
         ? Math.max(0.55, 1 - (sinA + 1) / 2 * 0.35).toFixed(2)
         : '';
+
+      // Position the glass ring around the selected thumb
+      if (isSelected && ringEl) {
+        const rx = cx + r * Math.cos(angleRad) - ringSize / 2;
+        const ry = cy + r * Math.sin(angleRad) - ringSize / 2;
+
+        if (instant) ringEl.style.transition = 'none';
+        else         ringEl.style.transition = '';
+
+        ringEl.style.width  = ringSize + 'px';
+        ringEl.style.height = ringSize + 'px';
+        ringEl.style.left   = rx + 'px';
+        ringEl.style.top    = ry + 'px';
+        ringEl.style.zIndex = '9'; // just below selected thumb (10)
+        // Inner mask radius = half the thumb size, as % of ring element
+        const innerPct = ((thumbSelected / 2) / (ringSize / 2) * 100).toFixed(1) + '%';
+        ringEl.style.setProperty('--ring-inner', innerPct);
+        ringEl.classList.add('orbit-ring-visible');
+      }
     });
 
     if (instant) {
-      requestAnimationFrame(() => thumbEls.forEach(el => { el.style.transition = ''; }));
+      requestAnimationFrame(() => {
+        thumbEls.forEach(el => { el.style.transition = ''; });
+        if (ringEl) ringEl.style.transition = '';
+      });
     }
   }
 
