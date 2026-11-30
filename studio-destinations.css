@@ -128,17 +128,19 @@
     left   0.45s cubic-bezier(.4,0,.2,1),
     top    0.45s cubic-bezier(.4,0,.2,1),
     opacity 0.35s ease;
-  /* Mask: show only the annular ring around the circle, not the center.
-     The inner transparent circle corresponds to the thumb size (set via JS custom property). */
+  /* Mask: expose only the annular donut around the thumb circle.
+     --ring-inner is set by JS in px (= thumbSelected/2), so the transparent
+     hole matches the sharp image circle exactly. Using px avoids the
+     radial-gradient farthest-corner %-scaling issue. */
   -webkit-mask-image: radial-gradient(
     circle at center,
     transparent var(--ring-inner),
-    black calc(var(--ring-inner) + 1px)
+    black calc(var(--ring-inner) + 2px)
   );
   mask-image: radial-gradient(
     circle at center,
     transparent var(--ring-inner),
-    black calc(var(--ring-inner) + 1px)
+    black calc(var(--ring-inner) + 2px)
   );
   /* Liquid glass: blur + gold shimmer */
   backdrop-filter: blur(4px) saturate(1.6) brightness(1.08);
@@ -283,10 +285,15 @@
 }
 
 /* ---- Mobile layout ---- */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  /* Push label/counter below the fixed nav (~60px) + section eyebrow gap (~52px) */
   .orbit-label,
   .orbit-counter {
+    top: 112px;
     font-size: 10px;
+  }
+  .orbit-intro {
+    top: 72px;    /* eyebrow sits just below nav */
   }
   .orbit-destination-name {
     font-size: clamp(1.6rem, 10vw, 2.4rem);

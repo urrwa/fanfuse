@@ -1,5 +1,5 @@
 /**
- * studio-destinations.js
+ * studio-destinations.js  v4
  * Orbit-wheel scroll animation for #destinations section.
  * Hexagonal orbit — 6 thumbnails, sticky viewport, scroll-driven rotation.
  * No external dependencies.
@@ -9,12 +9,12 @@
 
   /* ── Destination data ───────────────────────────────────────── */
   const DESTINATIONS = [
-    { name: 'Cyprus',   sub: 'Golden Coast',    img: 'ai-editorial-cyprus.webp'   },
-    { name: 'Dubai',    sub: 'Rooftop Skyline', img: 'ai-editorial-dubai.webp'    },
-    { name: 'Bali',     sub: 'Jungle Villa',    img: 'ai-editorial-bali.webp'     },
-    { name: 'Marbella', sub: 'Coastal Terrace', img: 'ai-editorial-marbella.webp' },
-    { name: 'Ibiza',    sub: 'Sunset Cove',     img: 'ai-editorial-ibiza.webp'    },
-    { name: 'Studio',   sub: 'Cinematic Set',   img: 'ai-editorial-studio.webp'   },
+    { name: 'Cyprus',   sub: 'Golden Coast',    img: 'orbit-cinematic-cyprus-20261130.webp'   },
+    { name: 'Dubai',    sub: 'Rooftop Skyline', img: 'orbit-cinematic-dubai-20261130.webp'    },
+    { name: 'Bali',     sub: 'Jungle Villa',    img: 'orbit-cinematic-bali-20261130.webp'     },
+    { name: 'Marbella', sub: 'Coastal Terrace', img: 'orbit-cinematic-marbella-20261130.webp' },
+    { name: 'Ibiza',    sub: 'Sunset Cove',     img: 'orbit-cinematic-ibiza-20261130.webp'    },
+    { name: 'Studio',   sub: 'Cinematic Set',   img: 'orbit-cinematic-studio-20261130.webp'   },
   ];
 
   const N    = DESTINATIONS.length;      // 6
@@ -28,15 +28,14 @@
 
   /* ── Orbit geometry ─────────────────────────────────────────── */
   //
-  // User-verified at both 1296×676 and 638×676:
-  //   visible orbit radius ≈ 280px at both widths.
-  //   Safe formula: r = min(vw*0.44, vh*0.42)
-  //   cy ≈ 0.775 * vh  (keeps active top circle below 60px header)
+  // Verified at 1296×676 and 638×676: visible radius ≈ 280px both widths.
+  //   r  = min(vw*0.44, vh*0.42)
+  //   cy = vh * 0.775   (keeps top circle below ~60px header)
   //
-  // Thumb sizes (desktop reference: normal≈104, selected≈140, ring≈184):
-  //   normal   = clamp(64, vw*0.075, 104)   px
+  // Thumb sizes:
+  //   normal   = clamp(64, vw*0.075, 104) px
   //   selected = normal * 1.35
-  //   ring     = selected + 2*RING_PAD
+  //   ring     = selected + 2*RING_PAD   (annular donut, masked center)
   //
   function orbitParams(vw, vh) {
     const r  = Math.min(vw * 0.44, vh * 0.42);
@@ -86,24 +85,19 @@
     });
 
     // If page loaded with #destinations hash, align scroll once after layout settles.
-    // We use requestAnimationFrame × 2 + setTimeout to let fonts/images finish layout.
+    // Uses 2×rAF + 120ms to let fonts/images settle. Does NOT hijack ordinary scrolling.
     if (window.location.hash === '#destinations') {
       alignToHashAfterLoad();
     }
   }
 
   /* ── Hash alignment on initial load ────────────────────────── */
-  // Runs only once at load when hash is #destinations.
-  // Aligns section top to window top (scroll position = section.offsetTop),
-  // then ticks the initial orbit state. Does NOT hijack scroll afterward.
   function alignToHashAfterLoad() {
-    // Two rAF + 120ms covers font-swap + image layout settle
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         setTimeout(() => {
           if (!section) return;
           const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-          // Only align if we're within a small margin of the section
           const dist = Math.abs(window.scrollY - sectionTop);
           if (dist < window.innerHeight * 1.5) {
             window.scrollTo({ top: sectionTop, behavior: 'instant' });
@@ -138,11 +132,11 @@
     // pos: continuous fractional index, clamped to [0, N-1]
     const pos = Math.min(scrolled / PX_PER_STEP, N - 1);
 
-    positionThumbs(pos, false);
-
-    // Snap active index
+    // FIX: snap index BEFORE positioning so ring/sizes use correct currentIndex
     const snapped = Math.min(Math.round(pos), N - 1);
     if (snapped !== currentIndex) selectStep(snapped);
+
+    positionThumbs(pos, false);
   }
 
   /* ── Select a destination ───────────────────────────────────── */
@@ -180,13 +174,12 @@
     }
   }
 
-  /* ── Position thumbnails using Framer reference formula ─────── */
-  //   offset  = (index - pos + N) % N   ; then wrap so |offset| ≤ N/2
+  /* ── Position thumbnails ────────────────────────────────────── */
+  //   offset  = (index - pos + N) % N ; wrap so |offset| ≤ N/2
   //   angle   = (-90 + offset * STEP) * PI/180
-  //   x       = cx + r * cos(angle) - size/2
-  //   y       = cy + r * sin(angle) - size/2
+  //   x       = cx + r*cos(angle) - size/2
+  //   y       = cy + r*sin(angle) - size/2
   //
-  // As pos increases by 1, item[n+1]'s offset shrinks toward 0 → arrives at top (-90°).
   // No CSS rotate on button or img — positioning is entirely via left/top.
   function positionThumbs(pos, instant) {
     if (!sticky || !thumbEls.length) return;
@@ -196,29 +189,24 @@
     const { r, cx, cy, thumbNormal, thumbSelected, ringSize } = orbitParams(vw, vh);
 
     thumbEls.forEach((el, i) => {
-      // Relative offset from selected position, shortest-arc wrapped
       let offset = (i - pos + N) % N;
       if (offset > N / 2) offset -= N;         // −3 … +3
 
-      // Angle: -90° is "top". Offset -1 is 60° before top (clockwise next).
       const angleDeg = -90 + offset * STEP;
       const angleRad = angleDeg * Math.PI / 180;
-
+      const cosA = Math.cos(angleRad);
       const sinA = Math.sin(angleRad);
-      const isSelected = i === currentIndex;
 
-      // Depth: items on the near arc (sinA < 0) are in front
-      const isBack = sinA > 0.3 && !isSelected;
+      const isSelected = i === currentIndex;
+      const isBack     = sinA > 0.3 && !isSelected;
       el.classList.toggle('orbit-back', isBack);
 
-      // Size
       let depthScale = 1 - (sinA + 1) / 2 * 0.22;
       if (isSelected) depthScale = 1;
       const size = isSelected ? thumbSelected : thumbNormal * depthScale;
 
-      // Position (top-left of thumb circle)
-      const x = cx + r * Math.cos(angleRad) - size / 2;
-      const y = cy + r * Math.sin(angleRad) - size / 2;
+      const x = cx + r * cosA - size / 2;
+      const y = cy + r * sinA - size / 2;
 
       if (instant) el.style.transition = 'none';
       else         el.style.transition = '';
@@ -227,17 +215,16 @@
       el.style.height = size + 'px';
       el.style.left   = x + 'px';
       el.style.top    = y + 'px';
-      // No rotation on button or img
 
       el.style.zIndex  = isSelected ? 10 : isBack ? 1 : 5;
       el.style.opacity = (!isSelected && !isBack)
         ? Math.max(0.55, 1 - (sinA + 1) / 2 * 0.35).toFixed(2)
         : '';
 
-      // Position the glass ring around the selected thumb
+      // Position glass ring around selected thumb
       if (isSelected && ringEl) {
-        const rx = cx + r * Math.cos(angleRad) - ringSize / 2;
-        const ry = cy + r * Math.sin(angleRad) - ringSize / 2;
+        const rx = cx + r * cosA - ringSize / 2;
+        const ry = cy + r * sinA - ringSize / 2;
 
         if (instant) ringEl.style.transition = 'none';
         else         ringEl.style.transition = '';
@@ -246,10 +233,12 @@
         ringEl.style.height = ringSize + 'px';
         ringEl.style.left   = rx + 'px';
         ringEl.style.top    = ry + 'px';
-        ringEl.style.zIndex = '9'; // just below selected thumb (10)
-        // Inner mask radius = half the thumb size, as % of ring element
-        const innerPct = ((thumbSelected / 2) / (ringSize / 2) * 100).toFixed(1) + '%';
-        ringEl.style.setProperty('--ring-inner', innerPct);
+        ringEl.style.zIndex = '9';
+
+        // FIX: use px not %; radial-gradient at farthest-corner means % > 50%
+        // would exceed element bounds. Use px = half thumb diameter.
+        const innerPx = (thumbSelected / 2).toFixed(1) + 'px';
+        ringEl.style.setProperty('--ring-inner', innerPx);
         ringEl.classList.add('orbit-ring-visible');
       }
     });
@@ -268,7 +257,6 @@
     const sectionTop   = section.getBoundingClientRect().top + window.scrollY;
     const targetScroll = sectionTop + idx * PX_PER_STEP;
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-    // Also update visual immediately so click feels responsive
     selectStep(idx);
     positionThumbs(idx, false);
   }
@@ -280,6 +268,9 @@
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
     const scrolled   = window.scrollY - sectionTop;
     const pos = Math.max(0, Math.min(scrolled / PX_PER_STEP, N - 1));
+    // FIX: sync selected index before positioning on resize
+    const snapped = Math.min(Math.round(pos), N - 1);
+    if (snapped !== currentIndex) selectStep(snapped);
     positionThumbs(pos, true);
   }
 
