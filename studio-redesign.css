@@ -25,7 +25,7 @@
   --r-gold-line:   rgba(212,175,122,0.22);
 
   /* Surfaces */
-  --r-border:      rgba(255,255,255,0.08);
+  --r-border:      rgba(212,175,122,0.08);
   --r-border-warm: rgba(212,175,122,0.16);
   --r-pill-bg:     rgba(28,20,18,0.85);
   --r-pill-border: rgba(212,175,122,0.14);
@@ -138,7 +138,7 @@ footer {
   height: 100% !important;
   padding: 0 14px 0 10px !important;
   text-decoration: none !important;
-  color: #FCFCFC !important;
+  color: #D4AF7A !important;
   flex-shrink: 0 !important;
   border-radius: 100px !important;
 }
@@ -169,7 +169,7 @@ footer {
   font-weight: 600 !important;
   line-height: 1 !important;
   letter-spacing: -0.1px !important;
-  color: #FCFCFC !important;
+  color: #D4AF7A !important;
   white-space: nowrap !important;
 }
 
@@ -237,7 +237,7 @@ footer {
 .nav-link:hover .bsl-t:not(.dup) { transform: translateY(-102%) !important; }
 .nav-link:hover .bsl-t.dup { transform: translateY(0) !important; }
 .nav-link:focus-visible {
-  outline: 2px solid #FCFCFC !important;
+  outline: 2px solid #D4AF7A !important;
   outline-offset: 2px !important;
 }
 
@@ -687,7 +687,7 @@ footer {
 .tier-cta,
 .tier-btn {
   color: var(--r-text) !important;
-  background: rgba(255,255,255,0.05) !important;
+  background: rgba(212,175,122,0.05) !important;
   border: 1px solid var(--r-border) !important;
   border-radius: 100px !important;
   font-size: 12px !important;

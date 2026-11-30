@@ -8,29 +8,29 @@
 #services .services-header{max-width:1080px;margin-bottom:32px}
 #services .services-header .eyebrow{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.11em;color:#f1f7f1;margin-bottom:16px}
 #services .services-header .eyebrow::before{background:currentColor}
-#services .services-main-title{font-family:'Inter','Manrope',sans-serif;font-size:clamp(2.25rem,4.1vw,3.6rem);font-weight:500;line-height:1.08;letter-spacing:-.055em;color:#fff;max-width:22ch;text-shadow:0 1px 18px rgba(10,29,20,.12)}
+#services .services-main-title{font-family:'Inter','Manrope',sans-serif;font-size:clamp(2.25rem,4.1vw,3.6rem);font-weight:500;line-height:1.08;letter-spacing:-.055em;color:#D4AF7A;max-width:22ch;text-shadow:0 1px 18px rgba(10,29,20,.12)}
 #services .services-main-title em{font-family:inherit;font-style:normal;font-weight:500;color:#e2eddf}
 #services .services-shell{max-width:1080px;gap:24px}
 #services .services-frame{filter:none}
-#services .services-face{border:1px solid rgba(255,255,255,.75);border-radius:22px 22px 0 0;background:#fff;box-shadow:0 14px 45px rgba(20,45,31,.12);color:#192d27}
+#services .services-face{border:1px solid rgba(212,175,122,.35);border-radius:22px 22px 0 0;background:#241A13;box-shadow:0 14px 45px rgba(0,0,0,.22);color:#192d27}
 #services .services-cap{background:#b7c9b6;border-color:#9eb49e}
-#services .services-panel{background:#fff;border:1px solid #dce5dd;border-radius:22px;color:#192d27;padding:34px 38px;column-gap:40px}
+#services .services-panel{background:#241A13;border:1px solid rgba(212,175,122,.18);border-radius:22px;color:#192d27;padding:34px 38px;column-gap:40px}
 #services.services-ready .services-face .services-panel{border-radius:inherit;background:transparent}
 #services .services-panel-number{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.07em;font-weight:500;color:#607c68}
 #services .services-panel-title{font-family:'Inter','Manrope',sans-serif;font-size:clamp(1.5rem,2.7vw,2.15rem);font-weight:500;letter-spacing:-.045em;line-height:1.13;color:#192d27}
 #services .services-panel-description{font-family:'Inter','Manrope',sans-serif;font-size:1rem;font-weight:400;line-height:1.65;color:#56655b;max-width:33ch}
-#services .services-footer{padding:16px 26px;background:#fff;border:1px solid rgba(255,255,255,.75);border-top:1px solid #e5ebe5;border-radius:0 0 22px 22px;box-shadow:0 14px 35px rgba(20,45,31,.05);color:#192d27}
-#services .services-cta{font-family:'Inter',sans-serif;font-size:.8125rem;font-weight:500;letter-spacing:0;color:#fff;background:#476956;border-radius:999px;padding:10px 19px;min-height:40px}
+#services .services-footer{padding:16px 26px;background:#241A13;border:1px solid rgba(212,175,122,.18);border-top:1px solid rgba(212,175,122,.12);border-radius:0 0 22px 22px;box-shadow:0 14px 35px rgba(20,45,31,.05);color:#192d27}
+#services .services-cta{font-family:'Inter',sans-serif;font-size:.8125rem;font-weight:500;letter-spacing:0;color:#241A13;background:#D4AF7A;border-radius:999px;padding:10px 19px;min-height:40px}
 #services .services-cta span{display:none}
-#services .services-cta:hover{color:#fff;background:#34533f}
+#services .services-cta:hover{color:#241A13;background:#D4AF7A}
 #services .services-progress{font-family:'Inter',sans-serif;color:#637568;letter-spacing:.04em;font-size:.75rem}
 #services .services-arrow{width:42px;height:42px;border-radius:50%;border-color:#dbe4dc;color:#294736;background:#f6f9f5}
 #services .services-arrow:hover{border-color:#94aa96;background:#e8efe5}
-#services .services-tab::after{background:rgba(255,255,255,.78)}
-#services .services-tab[aria-selected="true"]::after{background:#fff}
+#services .services-tab::after{background:rgba(212,175,122,.4)}
+#services .services-tab[aria-selected="true"]::after{background:#D4AF7A}
 #services .services-tab:hover::after{background:#d6e4d0}
 #services .services-arrow:focus-visible,#services .services-tab:focus-visible,#services .services-cta:focus-visible,#services .services-panel:focus-visible{outline:2px solid #476956;outline-offset:4px}
-#services .services-tab:focus-visible{outline-color:#fff}
+#services .services-tab:focus-visible{outline-color:#D4AF7A}
 
 /* The process is a real album in normal flow, rather than a black title wall. */
 #how{display:block;padding:clamp(80px,9vw,132px) 0 64px;background:#f7f9f7;border:0!important;color:#192d27}
@@ -61,7 +61,7 @@
 #how .how-tags{gap:7px;margin-bottom:10px}
 #how .how-tag{font-family:'Inter',sans-serif;font-size:.6875rem;font-weight:500;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;padding:0;border:0;color:#68806b}
 #how .how-tag+.how-tag::before{content:'·';padding-right:7px;color:#9eafa0}
-#how .how-step-num{position:absolute;top:15px;left:15px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;margin:0;background:#fff;color:#476956;font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:0;line-height:1}
+#how .how-step-num{position:absolute;top:15px;left:15px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;margin:0;background:#241A13;color:#D4AF7A;font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:0;line-height:1}
 #how .how-name{font-family:'Inter','Manrope',sans-serif;font-weight:500;font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.25;letter-spacing:-.035em;color:#21392a}
 #how .how-arr{display:none}
 

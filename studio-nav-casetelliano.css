@@ -10,9 +10,9 @@
  *   padding: 8px 16px 8px 8px, gap 16px
  *   brand link: height 48px, padding 8px, gap 8px
  *   icon: 32px white circle
- *   wordmark: Manrope 20px/22px weight 600 ls -.2px color #FCFCFC
+ *   wordmark: Manrope 20px/22px weight 600 ls -.2px color #D4AF7A
  *   divider: 1px × 24px translucent white, gap 32px each side
- *   nav links: Manrope 16px/17.6px weight 500 ls normal #FCFCFD
+ *   nav links: Manrope 16px/17.6px weight 500 ls normal #D4AF7A
  *              height 48px, horizontal padding 24px each side, titlecase
  *   natural width ~531-575px; NO Apply CTA or hamburger on desktop
  */
@@ -51,7 +51,7 @@
   align-items: center !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
-  color: #FCFCFC !important;
+  color: #D4AF7A !important;
   transition: background 0.25s ease !important;
   z-index: 999 !important;
 }
@@ -105,7 +105,7 @@
   font-weight: 600 !important;
   line-height: 22px !important;
   letter-spacing: -0.2px !important;
-  color: #FCFCFC !important;
+  color: #D4AF7A !important;
   white-space: nowrap !important;
 }
 
@@ -152,7 +152,7 @@
   line-height: 17.6px !important;
   letter-spacing: normal !important;
   text-transform: none !important;    /* titlecase: written as "Home / About / Contact" */
-  color: #FCFCFD !important;
+  color: #D4AF7A !important;
   text-decoration: none !important;
   white-space: nowrap !important;
   /* Keep existing rolling-hover bsl-t animation intact via overflow */
